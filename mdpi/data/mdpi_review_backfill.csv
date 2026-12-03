@@ -1,0 +1,4 @@
+timing,n,wos_also,wos_first,wos_later
+a: completed before feed (pre-2021),110896,0.346,0.19,0.156
+"b: 2021+, written >6 months after completion",123741,0.351,0.258,0.092
+c: written within 6 months (at the time),822708,0.398,0.17,0.228

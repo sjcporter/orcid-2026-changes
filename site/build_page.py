@@ -165,7 +165,40 @@ D["aff_stats"] = [["4 in 5", "affiliation strings agree with Dimensions when mat
                   ["2×", "agreement on the hard strings, with no whole name, once ORCID affiliations decide", "from 16–19% to 33–35%; over all strings, 83–84%"],
                   ["14.2M", "ways of writing 53k organisations", "training data for affiliation matching, collected through ORCID records"],
                   ["+44%", "more researcher–institution links when the system that wrote an item counts as an affiliation signal", "459k from the works, grants and other items institutions' systems write, against 318k from their affiliation entries"]]
-# Prompt history behind the dashboard and both posts (exported from the Claude Code session, private links removed).
+# MDPI follow-up (mdpi/): data for the fourth blog post.
+mdpi_rows = lambda f: list(csv.DictReader(open("mdpi/data/" + f)))
+CC = {"US": "United States", "IT": "Italy", "ES": "Spain", "PL": "Poland", "CN": "China", "GB": "United Kingdom", "PT": "Portugal",
+      "DE": "Germany", "BR": "Brazil", "JP": "Japan", "IN": "India", "KR": "South Korea", "RO": "Romania", "FR": "France", "AU": "Australia",
+      "RU": "Russia", "MX": "Mexico", "GR": "Greece", "CA": "Canada", "TW": "Taiwan", "CZ": "Czechia", "TR": "Türkiye", "EG": "Egypt",
+      "HR": "Croatia", "SA": "Saudi Arabia", "NL": "Netherlands", "DK": "Denmark", "SE": "Sweden", "BE": "Belgium", "CH": "Switzerland"}
+mc = mdpi_rows("mdpi_country.csv")
+top = sorted([r for r in mc if r["country"] != "(none)"], key=lambda r: -int(r["mdpi"]))[:18]
+top += [r for r in mc if r["country"] in ("DK", "NL", "BE")]
+xr = [r for r in mdpi_rows("mdpi_crossref_overlap.csv") if r["pub_year"].isdigit() and int(r["pub_year"]) >= 2016]
+D["mdpi"] = {
+    # [publisher, records with works, records with reviews], publishers' own integrations only
+    "pubs": [[r["publisher"], int(r["records_with_works"]), int(r["records_with_reviews"])]
+             for r in mdpi_rows("publisher_reach.csv") if not r["publisher"].startswith("Crossref")][:12],
+    # [publication year, % MDPI the only source, % another source but not Crossref, % also Crossref]
+    "xref": [[r["pub_year"], 100 * int(r["mdpi_alone"]) / int(r["mdpi_works"]), 100 * (int(r["not_crossref"]) - int(r["mdpi_alone"])) / int(r["mdpi_works"]),
+              100 * int(r["also_crossref"]) / int(r["mdpi_works"])] for r in xr],
+    "years": [[r["year"], int(r["works"]), int(r["reviews"]), int(r["sciprofiles_ids"])] for r in mdpi_rows("mdpi_created_by_year.csv")],
+    # [country, % of records with works MDPI writes to, % institutional or national systems write to]
+    "countries": sorted([[CC.get(r["country"], r["country"]), 100 * float(r["mdpi_reach"]), 100 * float(r["inst_reach"])] for r in top], key=lambda x: -x[1]),
+    "backfill": [[r["timing"].split(": ", 1)[1], int(r["n"]), 100 * (1 - float(r["wos_also"])), 100 * float(r["wos_first"]), 100 * float(r["wos_later"])]
+                 for r in mdpi_rows("mdpi_review_backfill.csv")],
+    "career": [[r["grp"], int(r["n"]), float(r["mean_age_now"]), int(r["median_age_now"]), 100 * float(r["le5y"]), 100 * float(r["gt15y"])]
+               for r in mdpi_rows("mdpi_reviewer_age.csv")],
+    "revc": [[CC.get(r["country"], r["country"]), int(r["mdpi_reviewers"]), float(r["pct_mdpi_rev"]), float(r["pct_wos_rev"]), float(r["pct_mdpi_authors"])]
+             for r in mdpi_rows("mdpi_reviewer_country.csv")][:12],
+    "senior": sorted([[CC.get(r["country"], r["country"]), int(r["authors"]), float(r["pct_authors_gt14"]), float(r["senior_authors_per_reviewer"])]
+                      for r in mdpi_rows("mdpi_author_senior_country.csv") if r["country"] not in ("", "(none)")], key=lambda x: -x[2]),
+}
+D["mdpi_stats"] = [["1.38M", "public ORCID records MDPI writes to", "4.04M works, 1.06M peer reviews and 434k SciProfiles IDs"],
+                   ["2.2×", "the reach of every institutional and national system combined", "works on 1.28M records, against 587k"],
+                   ["24.5%", "of MDPI's works on ORCID aren't also written by Crossref", "for 20.2%, MDPI is the only source"],
+                   ["121k", "researchers with MDPI reviews from MDPI's own feed", "87.6k via Web of Science; 33k get both"]]
+# Prompt history behind the dashboard and the posts (exported from the Claude Code session, private links removed).
 D["prompts"] = json.load(open("data/prompts.json"))
 html = open("site/page_template.html").read().replace("/*DATA*/null", json.dumps(D, separators=(",", ":")))
 

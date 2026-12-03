@@ -809,5 +809,286 @@
 "browser": 30,
 "other": 58
 }
+},
+"mdpi": {
+"turns": [
+{
+"date": "2026-12-03",
+"ts": "15:21",
+"kind": "prompt",
+"label": null,
+"user": "In tomorrows linkedIn post, I want to drill into the ORCID statements made by MDPI. Why is the connection being made, what function does it serve. Do the assertions only cover MDPI articles or do they cover the entire researchers record? Is MDPI acting like a CRIS system in regions that do not have CRIS systems. what is the average age of an MDPI record (as measure by publication age)",
+"ncom": 0,
+"reply": "MDPI writes only its own output to ORCID records: articles, preprints, reviews and SciProfiles IDs, never affiliations. So it isn't a CRIS, but in several countries it reaches far more records than all the institutional systems combined. I've drafted a LinkedIn post at `analysis/mdpi/linkedin_mdpi_draft.md`.\n\n**What MDPI writes, and what it's for.** In the 2026 file, MDPI's ORCID client has written to 1.38M public records:\n\n| Item | Count | What it is |\n|---|---|---|\n| Works | 4.04M | 3.87M MDPI journal articles (DOI prefix 10.3390) and 167k Preprints.org preprints (10.20944) |\n| Peer reviews | 1.06M | Every one convened by MDPI |\n| External IDs | 434k | SciProfiles IDs, MDPI's researcher profile service |\n\nIts job is to report what happened between MDPI and the researcher, at the time it happened. 98% of its works reach ORCID in the year they are published, and it doesn't add older papers later.\n\n**Why the connection is made.** I couldn't find MDPI documenting its integration. The researcher has to give MDPI's client permission to update their record, and MDPI then writes as it publishes. Only 7.5% of these iDs were created in the 30 days before MDPI's first write, so most authors are linking an iD they already had rather than creating one at submission.\n\n**Only MDPI's articles, or the whole record?** Only MDPI's. It writes nothing from other publishers and no affiliations. Its works are 6% of all works on the records it reaches.\n\n**Is it acting like a CRIS?** It doesn't do what a CRIS does: no employment and no record of the researcher's wider output. But in coverage it often fills the gap where institutions don't write to ORCID:\n- **Reach:** it writes works to 1.28M records, almost three times as many as the 745 institutional systems we identified combined (466k).\n- **No institution writing:** 93% of the records it reaches have no institutional system writing to them.\n- **MDPI is all there is:** for 14% of those records, MDPI's are the only works, and a third have no employment entry.\n\n| Country | Records with works that MDPI reaches | Institutional systems reach |\n|---|---|---|\n| Romania | 46% | 0.2% |\n| Greece | 45% | 4% |\n| Italy | 42% | 13% |\n| Poland | 34% | 8% |\n| Korea | 29% | 2% |\n| Saudi Arabia | 32% | 4% |\n| China | 20% | 1% |\n| UK | 13% | 30% |\n| Netherlands | 16% | 34% |\n| Denmark | 15% | 57% |\n\n**Average age by publication date.**\n- **Per work:** the average MDPI work is 3.0 years old (median 3).\n- **Per record:** the latest MDPI work on a record is 2.2 years old on average, and half the records hold just one MDPI work.\n- **Why so young:** MDPI only started writing in 2016 and doesn't backfill.\n\n**Caveats to keep in mind for the post:**\n- **National systems:** CIÊNCIAVITAE (Portugal) and other national systems don't count as institutional here, so Portugal's institutional figure is understated.\n- **Country:** each record's country is taken from its latest employment entry, or its address if it has none. 2.7M records have neither and are left out of the table.\n- **Earlier 701k figure:** the 701k from the earlier analysis was new works in the year, not MDPI's total.\n\nThe draft post stays neutral towards MDPI and ends with the institutional message: if your system isn't writing to your researchers' records, someone else's is, and it only tells its own part of the story.\n\nThe queries, CSVs and draft are in `analysis/mdpi/`. I've also updated the status file and saved a memory note.\n\nSources:\n- [MDPI reviewers page](https://www.mdpi.com/reviewers)\n- [SciProfiles help center](https://www.sciprofiles.com/help-center)\n- [ORCID peer review workflow](https://info.orcid.org/documentation/workflows/peer-review-workflow)",
+"work": {
+"bq": 18,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 10
+},
+"notes": 5,
+"images": []
+},
+{
+"date": "2026-12-03",
+"ts": "15:49",
+"kind": "prompt",
+"label": null,
+"user": "what information gets written to these profiles?",
+"ncom": 0,
+"reply": "MDPI writes basic citation metadata for its works, a dated \"reviewed for this MDPI journal\" line for each review, and a SciProfiles link. It writes no employment, education or organisation details about the researcher. These counts come from every item MDPI's client wrote in the 2026 file, and all of it is public.\n\n**Journal articles (3.87M)**\n- Title (never a subtitle).\n- Journal name, such as \"International Journal of Molecular Sciences\".\n- Type: journal-article.\n- Publication year and month, never the day.\n- The DOI, e.g. `10.3390/ijms24031911`, marked as identifying the work itself.\n- A link to the article on mdpi.com.\n\n**Preprints.org preprints (167k)**\n- Title, type (working-paper) and DOI.\n- Nothing else: no date, server name or link.\n\n**Peer reviews (1.06M)**\n- The journal reviewed for, identified by its ISSN (e.g. `issn:2032-6653`).\n- Role \"reviewer\" and type \"review\", on every one.\n- MDPI as the convening organisation, as a bare name with no ROR or other organisation ID.\n- The year and month the review was completed.\n- MDPI's internal ID for the review.\n- A link to the review on only 244 of the 1.06M, so these say \"reviewed for journal X in month Y\" and nothing about the manuscript.\n\n**Person identifier (434k)**\n- A SciProfiles ID and a link to the profile on sciprofiles.com.\n\n**Two things to know before posting:**\n- **The file we hold doesn't show everything.** We loaded the summaries part of the ORCID data file. It carries no contributor lists or citation details, and those live only in the full works files, which we haven't loaded. MDPI may send more, such as co-authors, which we can't see.\n- **No organisation data.** Nothing here records where the researcher works, which is why MDPI can't do a CRIS's job. Its works and reviews are an affiliation signal only indirectly: the DOI leads to Crossref metadata that may include an affiliation.\n\nThe query is `analysis/mdpi/mdpi_fields.sql` and its results are in `analysis/mdpi/mdpi_fields.json`.",
+"work": {
+"bq": 3,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 1
+},
+"notes": 1,
+"images": []
+},
+{
+"date": "2026-12-03",
+"ts": "15:53",
+"kind": "prompt",
+"label": null,
+"user": "is MDPI asserting the peer review records directly?",
+"ncom": 0,
+"reply": "Yes. All 1.06M MDPI review records are written by MDPI's own ORCID client. None of them name another organisation as the origin, so this is MDPI's own direct feed, not Web of Science or Publons acting for MDPI. That also settles what the web search couldn't confirm earlier.\n\n**When the feed started:** MDPI's first review records were created in January 2021, with about 37k that month. The reviews themselves go back to 2010, so MDPI loaded its reviewer history when it switched the feed on. That's different from its works, which it doesn't add retrospectively.\n\n**There is a second route.** Web of Science (its Researcher Profiles, Clarivate SSO and the older Publons clients) writes about 1.58M reviews for the same MDPI journals, matched by ISSN. Those come from reviewers who linked a Web of Science profile, which is the route MDPI's reviewer page describes.\n\nI counted each researcher, journal and completion year once:\n\n| Who writes the review record | Share |\n|---|---|\n| MDPI only | 37% |\n| Web of Science only | 44% |\n| Both | 19% |\n\nThat's 120.7k researchers with reviews from MDPI and 87.6k from Web of Science, with 33k getting both. A review in \"both\" may appear twice on the record, once from each source.\n\nThe count is approximate: a researcher with two reviews for one journal in a year counts once. It does show that MDPI's direct feed and the Web of Science route each cover reviewers the other misses.\n\n**For the post:**\n- Correct one line in the draft: MDPI does backfill reviews, just not works.\n- MDPI's 1.06M reviews are its direct feed. Reviews for MDPI journals on ORCID come to about 2.6M once Web of Science's are added.\n\nThe queries and results are in `analysis/mdpi/` (`mdpi_review_source`, `mdpi_review_issn`, `mdpi_review_overlap`).",
+"work": {
+"bq": 4,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 1
+},
+"notes": 1,
+"images": []
+},
+{
+"date": "2026-12-03",
+"ts": "15:55",
+"kind": "prompt",
+"label": null,
+"user": "do the reviews that MDPI loaded retrospectively also overlap with web of science?",
+"ncom": 0,
+"reply": "Only about a third do. The reviews MDPI loaded retrospectively overlap with Web of Science about as often as its current ones, so the backfill mostly added reviews that weren't already on ORCID.\n\nFor each review record MDPI wrote, I checked whether a Web of Science client also has a review for the same researcher, journal and completion year:\n\n| MDPI review records | Records | Web of Science also has one | Web of Science had it first | Web of Science added it later |\n|---|---|---|---|---|\n| Completed before the feed started (before 2021) | 111k | 35% | 19% | 16% |\n| Completed 2021 or later, written more than 6 months after | 124k | 35% | 26% | 9% |\n| Written within 6 months of the review | 823k | 40% | 17% | 23% |\n\n- **Already on ORCID:** about one in five of the pre-2021 reviews MDPI loaded were already there through Web of Science.\n- **New to ORCID:** about two-thirds of the backfill had no Web of Science equivalent.\n- **Duplicates:** where both sources hold a review, the researcher's record may show it twice.\n\nThe 35–40% is an upper bound. The match is on researcher, journal and year, not the individual review, because the summaries file doesn't say which manuscript was reviewed. A researcher who reviewed twice for a journal in a year, with only one of those reviews on Web of Science, still counts as a match.\n\nThe query and results are in `analysis/mdpi/` as `mdpi_review_backfill.sql` and `mdpi_review_backfill.csv`.",
+"work": {
+"bq": 1,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 1
+},
+"notes": 0,
+"images": []
+},
+{
+"date": "2026-12-03",
+"ts": "16:05",
+"kind": "prompt",
+"label": null,
+"user": "Ok so the message here is that researchers are 2 thirds more likely to record a peer review record on their ORCID from MDPI than publons?  What percentage of records form MDPI have MDPI peer review records?",
+"ncom": 0,
+"reply": "That message doesn't hold. The two-thirds figure is about MDPI's backfill: about 65% of the older reviews it loaded weren't already on ORCID through Web of Science. It doesn't compare how likely researchers are to have a review from each source.\n\nThe like-for-like comparison, for reviews of MDPI journals:\n\n| | MDPI's direct feed | Web of Science (including the old Publons) |\n|---|---|---|\n| Researchers with at least one review | 120.7k | 87.6k |\n| Researcher, journal and year combinations | 569k | 641k |\n\n- **By researchers:** MDPI's own feed puts reviews on about 38% more researchers' records than Web of Science does (120.7k against 87.6k).\n- **By review records:** Web of Science holds slightly more researcher, journal and year combinations, because its reviewers tend to record more reviews each.\n- **Overlap:** 33k researchers get reviews from both.\n\nA defensible line would be: \"More researchers get credit for MDPI reviews on ORCID through MDPI's own feed than through Web of Science, and about a quarter of them get it through both.\"\n\n**How many MDPI records have MDPI peer reviews?** 8.7%, or 120.7k of the 1.38M records MDPI writes to. Most of MDPI's reach comes from authors, not reviewers:\n\n- **Authors who also review:** 7.5% of records with MDPI works also have MDPI reviews (95.7k of 1.28M).\n- **Reviewers only:** 24.9k records have MDPI reviews and no MDPI works.\n\nThe query ran on the MDPI items sandbox table, so nothing new was saved to the repo.",
+"work": {
+"bq": 1,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 0
+},
+"notes": 0,
+"images": []
+},
+{
+"date": "2026-12-03",
+"ts": "16:07",
+"kind": "prompt",
+"label": null,
+"user": "ok -- what is the average publication age of a MDPI peer reviewer? and which countries do they come from?",
+"ncom": 0,
+"reply": "MDPI's reviewers are well into their careers: on average 16.5 years since their first publication (median 14). That's six years more than MDPI authors who don't review. I measured publication age as years since the earliest dated work on the researcher's ORCID record, from any source, so a sparse record will look younger than it is.\n\n**Publication age**\n\n| Group | Researchers | Average years since first publication | Median | First published 5 or fewer years ago | More than 15 years ago |\n|---|---|---|---|---|---|\n| Reviewers, via MDPI's feed | 120.7k | 16.5 | 14 | 6% | 45% |\n| Reviewers of MDPI journals, via Web of Science | 87.6k | 17.8 | 16 | 4% | 52% |\n| MDPI authors who don't review | 1.15M | 10.4 | 7 | 39% | 23% |\n\nAt their first MDPI review, reviewers were on average 12 years past their first publication (median 10). About 1.5% have an MDPI review dated before any publication on their record, which most likely means the record is missing their earlier work.\n\n**Countries of reviewers on MDPI's feed** (14% of reviewers have no country on their record)\n\n| Country | Reviewers | Share of MDPI-feed reviewers | Share of Web of Science reviewers of MDPI journals | Share of MDPI authors |\n|---|---|---|---|---|\n| US | 14.0k | 13.5% | 10.6% | 10.8% |\n| Italy | 9.4k | 9.1% | 7.4% | 6.7% |\n| Spain | 7.9k | 7.7% | 8.5% | 6.1% |\n| Poland | 7.1k | 6.9% | 4.0% | 3.8% |\n| China | 4.9k | 4.8% | 6.5% | 11.2% |\n| UK | 3.3k | 3.2% | 3.2% | 3.3% |\n| Portugal | 3.3k | 3.2% | 3.7% | 1.9% |\n| Germany | 3.3k | 3.2% | 3.0% | 3.7% |\n| Brazil | 2.6k | 2.6% | 3.7% | 3.6% |\n| Japan | 2.5k | 2.4% | 2.0% | 2.2% |\n\n- **Southern and eastern Europe:** Italy, Spain, Poland, Portugal, Romania and Greece all make up a larger share of MDPI's reviewers than of its authors. Those are largely the same countries where MDPI reaches far more records than institutional systems do.\n- **China:** it supplies 11% of MDPI authors but under 5% of reviewers on MDPI's feed. China's reviewers are also the earliest-career group in the table, at 12.1 years.\n- **Poland:** it makes up a much larger share of reviewers on MDPI's feed (6.9%) than of Web of Science reviewers (4.0%). That suggests Polish reviewers rely on MDPI's direct feed rather than Web of Science.\n\nThe researcher table is in the sandbox as `mdpi_people_2026`, and the results are in `analysis/mdpi/mdpi_reviewer_age.csv` and `analysis/mdpi/mdpi_reviewer_country.csv`.",
+"work": {
+"bq": 3,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 1
+},
+"notes": 1,
+"images": []
+},
+{
+"date": "2026-12-03",
+"ts": "16:13",
+"kind": "prompt",
+"label": null,
+"user": "ok can you also calculate the share of authors by country that are older than the median age of the reviewers",
+"ncom": 0,
+"reply": "Overall, 25% of MDPI authors who don't review are further into their careers than the median MDPI reviewer, who is 14 years past their first publication. That's about 288k researchers, or 2.4 for every reviewer on MDPI's own feed.\n\n\"Older\" means the earliest dated work on the record is more than 14 years ago, from any source. \"Authors\" means MDPI authors who don't review MDPI journals through either MDPI's feed or Web of Science. The table covers countries with at least 10,000 such authors.\n\n| Country | Authors who don't review | Older than reviewer median | Reviewers on MDPI's feed | Such authors per reviewer |\n|---|---|---|---|---|\n| **All** | 1,151k | **25.0%** | 118.6k | 2.4 |\n| China | 95.7k | 11.4% | 4.9k | 2.2 |\n| US | 88.2k | 29.9% | 13.6k | 1.9 |\n| Italy | 50.2k | 37.1% | 9.3k | 2.0 |\n| Spain | 45.2k | 44.8% | 7.9k | 2.6 |\n| Germany | 30.6k | 30.1% | 3.2k | 2.9 |\n| Brazil | 29.5k | 35.8% | 2.6k | 4.0 |\n| UK | 27.3k | 43.7% | 3.3k | 3.6 |\n| Poland | 26.7k | 39.8% | 7.1k | 1.5 |\n| Korea | 22.5k | 18.8% | 2.3k | 1.8 |\n| France | 18.3k | 49.4% | 2.2k | 4.2 |\n| Japan | 17.8k | 34.3% | 2.4k | 2.5 |\n| Australia | 17.2k | 47.6% | 2.2k | 3.8 |\n| Mexico | 16.2k | 33.6% | 1.8k | 3.1 |\n| India | 15.7k | 26.3% | 2.4k | 1.7 |\n| Türkiye | 15.5k | 24.6% | 1.1k | 3.5 |\n| Russia | 14.7k | 34.0% | 2.1k | 2.4 |\n| Canada | 13.7k | 33.3% | 1.5k | 3.0 |\n| Portugal | 13.6k | 49.4% | 3.3k | 2.0 |\n| Saudi Arabia | 10.5k | 20.8% | 1.0k | 2.2 |\n| Netherlands | 10.0k | 35.5% | 0.9k | 4.0 |\n| No country | 351.3k | 11.3% | 16.2k | 2.5 |\n\n- **Most senior author bases:** France, Portugal, Australia, Spain and the UK, where 44–49% of authors who don't review are past the reviewer median.\n- **Most early-career:** China (11%), Korea (19%) and Saudi Arabia (21%).\n- **Fewest senior non-reviewers per reviewer:** Poland (1.5), India, Korea, the US, Italy and Portugal. These are the countries whose senior MDPI authors are most often already reviewing through MDPI's feed.\n- **Most senior non-reviewers per reviewer:** France, Brazil, the Netherlands, Australia and the UK, at 3.6–4.2.\n\nThe \"no country\" group is the biggest single row, and only 11% of it is past 14 years. These are mostly sparse records, so their ages are probably understated.\n\nThe results are in `analysis/mdpi/mdpi_author_senior_country.csv`.",
+"work": {
+"bq": 1,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 0
+},
+"notes": 0,
+"images": []
+},
+{
+"date": "2026-12-03",
+"ts": "16:16",
+"kind": "prompt",
+"label": null,
+"user": "ok, lets see if we can put this into a claude artifact, focussing on intuitive ways to communicate the story.",
+"ncom": 0,
+"reply": "I've built \"MDPI on ORCID\" as a page that reads top to bottom: (private draft)\n\nI haven't seen it render yet. The page runs a self-check when it's open in a browser, and that hadn't happened by the time I finished, so this first look is the real test. Tell me if anything is clipped, overlapping or blank.\n\nIt's in seven parts, each a short paragraph and one picture:\n\n1. **What MDPI writes:** a bar for each kind of item. Beside it are two mock ORCID entries, an article and a review, with ticks for the fields MDPI fills and crosses for what it leaves out, such as where the author works.\n2. **Written as it happens:** columns for each year MDPI wrote to ORCID. The jump in 2021 is labelled \"Review feed starts\" and shows the older reviews it loaded at launch.\n3. **More records than every institution combined:** two grids of 100 squares. MDPI fills 15 and all institutional systems together fill 6. Below that, two dots per country compare MDPI with institutions. It shows 20 countries, with a button to show all of them.\n4. **So is MDPI acting as a CRIS?** A plain table comparing what an institutional system writes with what MDPI writes.\n5. **Peer review comes by two routes:**\n   - **Who wrote the review:** one bar split into MDPI only, both, and Web of Science only.\n   - **Late-loaded reviews:** bars showing how many reviews MDPI loaded late that Web of Science didn't already have.\n6. **Reviewers are further into their careers:** career-age bars for MDPI authors, MDPI's reviewers and Web of Science reviewers. A second chart sets each country's share of reviewers against its share of authors.\n7. **Experienced authors who don't review:** each country's share of authors past the median reviewer's career age.\n\nIt ends with the takeaway for institutions and a closed \"How these numbers were made\" note. Every number appears on the chart itself, so it still reads on a phone or in a screenshot, and pointing at a chart gives the detail.\n\n- **The data is fixed.** It's one file of aggregate counts from the 2026 analysis, with no iDs. It won't change unless I upload a new one. I didn't connect it live to BigQuery, because each reader would need access to the sandbox and every view would run fresh queries.\n- **Anyone who can open the page can read the data file.** It's private until you share it from the page's Share menu.\n- **Changes:** you can ask me for any change by name, such as a different chart, another country, or a print or PDF layout. From the page's Sources panel you can download the rows behind any number as CSV.\n\nI've added the link to the status file.",
+"work": {
+"bq": 1,
+"files": 3,
+"publish": 13,
+"browser": 0,
+"other": 12
+},
+"notes": 5,
+"images": []
+},
+{
+"date": "2026-12-03",
+"ts": "16:31",
+"kind": "comment",
+"label": "What MDPI writes",
+"user": "remove. not relevant",
+"ncom": 1,
+"reply": "I've removed the \"What MDPI writes\" section, as your comment asked, and resolved the thread. The page now opens with the headline, then \"Written as it happens\".\n\nWhile doing that I also fixed a fault the page's own check had found: on the career-age chart, the group names ran into the bars. Each name now sits above its bar, and the note under the chart explains that the bar is the median and the line is the mean. The page's check now passes.\n\nNone of the figures changed.",
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 7,
+"browser": 0,
+"other": 3
+},
+"notes": 2,
+"images": []
+},
+{
+"date": "2026-12-03",
+"ts": "16:36",
+"kind": "comment",
+"label": "What this means for institutions",
+"user": "remove",
+"ncom": 1,
+"reply": "I've removed the \"What this means for institutions\" section and resolved your comment. The page now ends with \"Experienced authors who don't review\", followed by the closed \"How these numbers were made\" note. No figures changed.",
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 4,
+"browser": 0,
+"other": 1
+},
+"notes": 0,
+"images": []
+},
+{
+"date": "2026-12-03",
+"ts": "16:37",
+"kind": "comment",
+"label": "What this means for institutions",
+"user": "END the piece on a reflection on what the MDPI ORCID integration adds",
+"ncom": 1,
+"reply": "The page now ends with a new section, \"What MDPI's integration adds\", just above the methods note. The page's check passes.\n\nIt makes four points:\n\n- **It keeps records current.** Its works come from the publisher itself, arrive in the year they're published and carry a DOI, on 1.38M records. For 14.1% of those records they are the only works.\n- **It makes reviewing visible.** 121k researchers have MDPI reviews on their records through its own feed. 65.4% of the reviews it loaded from before the feed began weren't on ORCID by any other route.\n- **It ties people to their papers.** A researcher has to give MDPI permission to write to their record, so each entry confirms which iD wrote which article.\n- **What it doesn't add is context.** It says nothing about where people work or about work published elsewhere, and it only covers the years MDPI has been writing.\n\nThe third point is reasoning from how ORCID permissions work, not something I measured in the data. The other figures come from the page's data file, like the rest of the page.\n\nYour comment thread already shows as resolved, so I left it as it is.",
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 4,
+"browser": 0,
+"other": 2
+},
+"notes": 1,
+"images": []
+},
+{
+"date": "2026-12-03",
+"ts": "16:38",
+"kind": "comment",
+"label": "MDPI on ORCID",
+"user": "add a section underneath on where MDPI sits in terms of records written by publisher integrations",
+"ncom": 1,
+"reply": "I've added a section under the opening paragraph, \"The biggest publisher integration on ORCID\", and resolved your comment. The page's check passes.\n\n| Publisher's own integrations | Records reached | What they write |\n|---|---|---|\n| MDPI | 1.31M | Works on 1.28M records, reviews on 121k |\n| Springer Nature | 1.02M | Reviews only |\n| Elsevier | 1.01M | Reviews only |\n| American Chemical Society | 173k | Reviews only |\n| PLOS | 148k | Reviews only |\n| Wiley | 109k | Reviews only |\n| AAAS (Science) | 81k | Works on 63k records |\n\n- **The point it makes:** MDPI is the only large publisher writing its own articles to ORCID records. The next one that writes works, AAAS, reaches 63k records.\n- **How other publishers' articles get there:** mostly through Crossref's auto-update. It adds works to 5.74M records when the DOI metadata carries the author's iD and the researcher has allowed it.\n- **The chart:** two bars per publisher, records with works and records with reviews, for the 12 publishers that reach the most records.\n\n**What counts as a publisher integration.** MDPI's figure here is 1.31M rather than the 1.38M in the opening line. This section counts only records with works or reviews, which leaves out records where MDPI wrote only a SciProfiles ID. Publishers running several integrations are combined: Springer Nature's three, Wiley's three and Oxford University Press's three. Crossref, Scopus and Web of Science aren't counted, because they write on publishers' behalf. A note under the chart says so.\n\nMy earlier classification of ORCID integrations had missed the review-only publisher ones, Elsevier Editorial and Springer Nature's Editorial Manager among them. I mapped those by hand from their names. The new figures are in their own data file on the page, and the query is `analysis/mdpi/publisher_reach.sql`.",
+"work": {
+"bq": 2,
+"files": 0,
+"publish": 8,
+"browser": 0,
+"other": 7
+},
+"notes": 4,
+"images": []
+},
+{
+"date": "2026-12-03",
+"ts": "16:41",
+"kind": "comment",
+"label": "2 comments",
+"user": "[ORCID Public Data File 2026]\nmake sure that each analysis has an expandable sql section\n\n[Where institutions are quiet, MDPI fills the record]\nflip this to include national systems. there arn't that many",
+"ncom": 2,
+"reply": "I've made both changes and resolved both comments, and the page's check passes.\n\n**National systems are now counted.** I added eight:\n- Portugal's CIÊNCIAVITAE and Authenticus\n- Poland's National Information Processing Institute\n- Peru's CONCYTEC\n- Taiwan's iAuthor\n- Japan's National Institute of Informatics\n- Registro de Producción Intelectual and the Higher Council for Science and Technology, which are smaller\n\nThat changes these figures:\n\n| Figure | Before | Now |\n|---|---|---|\n| Records with works reached by institutional and national systems | 466k | 587k |\n| MDPI's reach compared with theirs | 2.8× | 2.2× |\n| Of every 100 records with works, systems reach | 5.5 | 7.0 |\n| MDPI-reached records that no system writes to | 92.8% | 90.0% |\n\n| Country | Systems' reach before | Now |\n|---|---|---|\n| Portugal | 4.7% | 69% |\n| Peru | 5.5% | 25% |\n| Poland | 7.6% | 19% |\n| Japan | 4.8% | 16% |\n\nRomania, Greece and Korea barely move (now 0.4%, 4.3% and 2.0%). MDPI's own reach is unchanged at 15.3 in 100.\n\nThe headings, legend and note now say \"institutional and national systems\", and the methods note names the eight systems.\n\n**Each analysis now has a closed \"SQL behind this section\" panel.** It shows the queries in the order they run, each in a scrolling box. In those queries the sandbox table names read `your-project.your_dataset`, as in the public repo, while the ORCID tables keep their real names. The publisher list query is long, because it holds the list of 188 integrations.\n\n**LinkedIn draft:** I updated it to the new figures. It now says \"more than twice as many… (587k)\", and Portugal replaces Poland as the contrast country. I also added a line on MDPI being the only large publisher writing its own articles, and a note that reviews were loaded retrospectively. It's at `analysis/mdpi/linkedin_mdpi_draft.md`.",
+"work": {
+"bq": 2,
+"files": 0,
+"publish": 10,
+"browser": 0,
+"other": 8
+},
+"notes": 2,
+"images": []
+},
+{
+"date": "2026-12-03",
+"ts": "16:48",
+"kind": "comment",
+"label": "Records reached by each publisher's own integrations",
+"user": "we need a separate chart showing what percentage of mdpi works were not also written by the crossref integration",
+"ncom": 1,
+"reply": "About a quarter of MDPI's works (24.5%) are not also written to the same record by Crossref's auto-update. For 20.2%, MDPI is the only source of that DOI on the record: not Crossref, not the researcher, and no other system.\n\nThat's now a separate chart in the publisher section, under the heading \"How many of MDPI's works would ORCID have without it?\". I've resolved your comment and the page's check passes.\n\n- **How works are matched:** two works count as the same if they share a lower-cased DOI on the same record, using MDPI's own prefixes (10.3390 for journals, 10.20944 for Preprints.org).\n- **The chart:** one column per publication year from 2016 to 2026, split into MDPI as the only source, another source but not Crossref, and also written by Crossref.\n- **By year:** the share Crossref doesn't also write stays between about 22% and 27% every year, so this isn't an effect of old or new papers.\n- **Preprints:** they have no publication date, so they're left out of the chart. A note under it gives their figure, 25.2%.\n\nThe query is in the section's SQL panel and at `analysis/mdpi/mdpi_crossref_overlap.sql`.",
+"work": {
+"bq": 2,
+"files": 0,
+"publish": 7,
+"browser": 0,
+"other": 5
+},
+"notes": 3,
+"images": []
+},
+{
+"date": "2026-12-03",
+"ts": "16:53",
+"kind": "comment",
+"label": "2 comments",
+"user": "[Experienced authors who don't review]\nnote that this is within the population that we can see\n\n[Southern and eastern Europe review more than they publish]\nWithin the population that we can see in ORCID",
+"ncom": 2,
+"reply": "I've made both changes you asked for and resolved both comments. I didn't wait for the page to recheck itself this time; the edits only add text, and I didn't touch the charts or numbers.\n\n- **\"Experienced authors who don't review\":** a note under the heading now says this covers only what ORCID shows: MDPI authors with public ORCID records. An author counts as not reviewing when no review of an MDPI journal reaches their record, from MDPI's feed or from Web of Science. Reviews that never reached ORCID aren't counted.\n- **Reviewer countries chart:** the subtitle now starts \"Within the population we can see in ORCID\". It compares each country's share of reviewers whose MDPI reviews reach their public record with its share of MDPI authors with public records.\n- **Career-age chart in the same section:** I added the same scope to its note: the figures are for researchers with public ORCID records, and a reviewer is someone whose MDPI reviews reach that record.",
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 7,
+"browser": 0,
+"other": 1
+},
+"notes": 0,
+"images": []
+}
+],
+"total": {
+"bq": 38,
+"files": 3,
+"publish": 60,
+"browser": 0,
+"other": 53
+}
 }
 }

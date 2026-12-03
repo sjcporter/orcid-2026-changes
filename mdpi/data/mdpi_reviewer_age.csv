@@ -1,0 +1,4 @@
+grp,n,with_pub,mean_age_now,median_age_now,mean_age_at_first_review,median_at_first_review,review_before_any_pub,le5y,gt15y,no_country
+"MDPI authors, not reviewers",1152793,1151097,10.4,7,10.8,9,0.0,0.392,0.23,0.305
+MDPI reviewers (MDPI feed),120656,118589,16.5,14,12.1,10,0.015,0.064,0.446,0.143
+MDPI-journal reviewers (Web of Science),87633,87190,17.8,16,13.2,11,0.005,0.036,0.515,0.085
