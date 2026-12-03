@@ -376,7 +376,7 @@ details.sql .note { color: var(--muted); }
   </div>
 
   <div class="panel" id="panel-blog" role="tabpanel" aria-labelledby="tab-blog" hidden>
-    <nav class="postnav" aria-label="Posts"><a href="#blog-aff" data-post="blogAff">How could ORCID be used more effectively in affiliations matching?</a><a href="#blog-nsw" data-post="blogNsw">NSW universities and their research network</a><a href="#blog" data-post="blogText">Thirty million researchers: the 2026 release</a></nav>
+    <nav class="postnav" aria-label="Posts"><a href="#blog-mdpi" data-post="blogMdpi">MDPI on ORCID</a><a href="#blog-aff" data-post="blogAff">How could ORCID be used more effectively in affiliations matching?</a><a href="#blog-nsw" data-post="blogNsw">NSW universities and their research network</a><a href="#blog" data-post="blogText">Thirty million researchers: the 2026 release</a></nav>
     <article class="post" id="blogText">
       <div class="eyebrow">ORCID Public Data File 2026</div>
       <h1>Thirty million researchers, and who writes their records</h1>
@@ -492,6 +492,91 @@ WHERE REGEXP_CONTAINS(LOWER(u.url), r'bsky\.(app|social)')</code></pre>
       </ul>
       <p>The ORCID Public Data File is released by ORCID under CC0.</p>
     </article>
+    <article class="post" id="blogMdpi" hidden>
+      <div class="eyebrow">ORCID Public Data File 2026 · Follow-up</div>
+      <h1>MDPI on ORCID: the biggest publisher integration, and what it adds</h1>
+      <p class="lede">MDPI's ORCID integration has written to 1.38 million public ORCID records: 4.04 million works, 1.06 million peer reviews and 434 thousand links to SciProfiles, its researcher profile service. No other publisher's own integration reaches as many records, and none of the other large ones writes articles at all. What it writes is narrow: only MDPI's own articles and preprints, reviews for its own journals, and no affiliations. But in many countries where few institutions write to ORCID, MDPI is the system keeping researchers' records up to date, and a quarter of the works it writes would not otherwise be on the record from Crossref.</p>
+      <div class="stats" id="mdpiStats"></div>
+
+      <h2>1. The biggest publisher integration on ORCID</h2>
+      <p>Of all the integrations publishers run themselves, MDPI's reaches the most records: 1.31 million with works or reviews, ahead of Springer Nature (1.02 million) and Elsevier (1.01 million). Those two, like most large publishers, write only peer reviews, from their editorial systems. MDPI is the only large publisher writing its own articles to records: the next is AAAS (Science), with works on 63 thousand records.</p>
+      <figure class="chart">
+        <div class="legend" id="lgMdpiPub"></div>
+        <div class="canvas-wrap" style="height:380px"><canvas id="cMdpiPub" role="img" aria-label="Records reached by each publisher's own ORCID integrations, split into records with works and records with peer reviews"></canvas></div>
+        <figcaption>Records each publisher's own integrations have written works or peer reviews to, 2026 file. Publishers with several integrations are combined. Crossref's auto-update and indexes such as Scopus and Web of Science write on publishers' behalf and aren't counted here.</figcaption>
+      </figure>
+      <p>Most publishers' articles reach ORCID another way, through Crossref's auto-update, which adds a work to a record when the DOI metadata carries the author's iD and the researcher has allowed it. It writes works to 5.74 million records. Crossref also writes most MDPI articles to the same records. But 24.5% of the works MDPI writes aren't also written by Crossref, and for 20.2% MDPI is the only source of that DOI on the record: not Crossref, not the researcher, not any other system. The share is much the same in every publication year.</p>
+      <figure class="chart">
+        <div class="legend" id="lgMdpiXref"></div>
+        <div class="canvas-wrap" style="height:300px"><canvas id="cMdpiXref" role="img" aria-label="MDPI's works by publication year, by whether the same DOI is on the same record from Crossref or another source"></canvas></div>
+        <figcaption>MDPI's works by publication year, by whether the same DOI (lower-cased, MDPI's own prefixes) is on the same record from another source. Preprints carry no publication date and are left out; 25.2% of them aren't also written by Crossref.</figcaption>
+      </figure>
+      <!--SQL:mdpi/sql/publisher_reach.sql,mdpi/sql/mdpi_crossref_overlap.sql-->
+
+      <h2>2. Written as it happens</h2>
+      <p>Everything the integration writes is about MDPI: 3.87 million articles in its journals (DOI prefix 10.3390), 167 thousand preprints on Preprints.org (10.20944), 1.06 million reviews for its own journals, and the SciProfiles links. An article entry carries the title, journal, year and month, DOI and a link to mdpi.com. A review entry carries the journal's ISSN, the year and month the review was completed, and MDPI as the organisation, but not which manuscript was reviewed.</p>
+      <p>97.6% of MDPI articles reach ORCID in the year they are published, and MDPI doesn't go back for older ones, so its records are young: the average article on ORCID is 3.0 years old, the latest MDPI article on a record 2.2 years, and half the records hold a single MDPI article. Reviews started differently. When the review feed was switched on in January 2021, MDPI loaded reviewers' earlier reviews too, back to 2010.</p>
+      <figure class="chart">
+        <div class="legend" id="lgMdpiYear"></div>
+        <div class="canvas-wrap" style="height:260px"><canvas id="cMdpiYear" role="img" aria-label="Works, peer reviews and SciProfiles IDs MDPI wrote to ORCID, by the year each was written"></canvas></div>
+        <figcaption>Items MDPI wrote to ORCID, by the year each was created. The 2026 file runs to October 2026.</figcaption>
+      </figure>
+      <!--SQL:mdpi/sql/mdpi_items.sql,mdpi/sql/mdpi_kinds.sql,mdpi/sql/mdpi_fields.sql,mdpi/sql/mdpi_created_by_year.sql,mdpi/sql/mdpi_summary.sql-->
+
+      <h2>3. More records than every institutional and national system combined</h2>
+      <p>Of every 100 ORCID records with works, MDPI writes to 15.3. All 745 institutional systems and 8 national systems we identified, together, write to 7.0: MDPI reaches 1.28 million records with works, against 587 thousand. 90% of the records MDPI reaches get nothing from an institutional or national system. On 14% of them, MDPI's articles are the only works on the record, and a third have no employment entry at all.</p>
+      <figure class="chart">
+        <div class="legend" id="lgMdpiCountry"></div>
+        <div class="canvas-wrap" style="height:560px"><canvas id="cMdpiCountry" role="img" aria-label="For each country, the share of ORCID records with works that MDPI writes to and the share institutional or national systems write to"></canvas></div>
+        <figcaption>Share of each country's ORCID records with works that MDPI writes to, against the share any institutional or national system writes to. The 18 countries MDPI reaches most, plus Denmark, the Netherlands and Belgium for comparison. A record's country is its latest employment entry, or its address where it has none.</figcaption>
+      </figure>
+      <p>Where institutions are quiet, MDPI fills the record: in Romania it reaches 46% of records with works, against 0.4% for institutional and national systems, in Greece 45% against 4%, in South Korea 29% against 2% and in Italy 42% against 13%. Where a national or institutional system is active, the picture flips: Portugal, with CIÊNCIAVITAE, 26% against 69%; Denmark 15% against 57%; the UK 13% against 30%.</p>
+      <!--SQL:mdpi/sql/mdpi_baseline.sql,mdpi/sql/national_ids.sql,mdpi/sql/mdpi_reach_total.sql,mdpi/sql/mdpi_country.sql,mdpi/sql/mdpi_records.sql-->
+
+      <h2>4. So is MDPI acting as a CRIS?</h2>
+      <p>In reach, often yes. In what it records, no. A research information system tells ORCID who works where and what they produced, wherever they published it. MDPI tells ORCID what happened at MDPI.</p>
+      <div class="table-wrap"><table id="tMdpiCris"></table></div>
+
+      <h2>5. Peer review comes by two routes</h2>
+      <p>All 1.06 million MDPI review records are written by MDPI's own client, with no other organisation named as the origin. Reviews for the same journals also reach ORCID through Web of Science, where reviewers can link a profile: about 1.58 million records from its integrations. MDPI's own feed puts reviews on 121 thousand researchers' records, and Web of Science on 87.6 thousand; 33 thousand get both, so the same review can appear twice. Counting each researcher, journal and year of review once, 37% are on ORCID only through MDPI, 44% only through Web of Science and 19% through both.</p>
+      <p>The reviews MDPI loaded when its feed began mostly added something new: 65% of those completed before 2021 have no Web of Science equivalent.</p>
+      <div class="table-wrap"><table id="tMdpiBackfill"></table></div>
+      <p class="notes">MDPI's review records by when they were written, and whether a Web of Science integration holds a review for the same researcher, journal and year. The data file doesn't say which manuscript was reviewed, so this overlap is an upper bound.</p>
+      <!--SQL:mdpi/sql/mdpi_review_source.sql,mdpi/sql/mdpi_review_issn.sql,mdpi/sql/mdpi_review_overlap.sql,mdpi/sql/mdpi_review_backfill.sql-->
+
+      <h2>6. Reviewers are further into their careers</h2>
+      <p>These figures are within the population we can see: researchers with public ORCID records, where a reviewer is someone whose MDPI reviews reach that record. Only 8.7% of the records MDPI reaches carry an MDPI review; most of its reach is authors. Its reviewers are a median 14 years past their first publication, against 7 for MDPI authors who don't review.</p>
+      <div class="table-wrap"><table id="tMdpiCareer"></table></div>
+      <p class="notes">Years since the earliest dated work on the record, from any source, so a sparse record looks younger than its owner is.</p>
+      <p>Southern and eastern Europe make up more of MDPI's reviewers than of its authors. Italy, Spain, Poland, Portugal, Romania and Greece all have a larger share of the reviewers on MDPI's feed than of MDPI authors, while China supplies 11% of authors but under 5% of reviewers. Poland's share of reviewers on MDPI's feed (6.9%) is well above its share of Web of Science reviewers of MDPI journals (4.0%).</p>
+      <div class="table-wrap"><table id="tMdpiRevCountry"></table></div>
+      <p class="notes">Within public ORCID records. Share of reviewers whose MDPI reviews reach their record through MDPI's feed, of Web of Science reviewers of MDPI journals, and of MDPI authors. 14% of reviewers have no country on their record and are left out.</p>
+      <!--SQL:mdpi/sql/mdpi_reviewers.sql,mdpi/sql/mdpi_reviewer_share.sql,mdpi/sql/mdpi_reviewer_age.sql,mdpi/sql/mdpi_reviewer_country.sql-->
+
+      <h2>7. Experienced authors who don't review</h2>
+      <p>Again within public ORCID records: an author counts as not reviewing when no review of an MDPI journal reaches their record, from MDPI's feed or from Web of Science, so reviews that never reached ORCID aren't counted. On that basis, 25% of MDPI authors who don't review are further into their careers than the median reviewer, more than 14 years past their first publication: about 2.4 for every reviewer on MDPI's feed. France, Portugal, Australia, Spain and the UK have the most experienced pools; China, South Korea and Saudi Arabia the least.</p>
+      <figure class="chart">
+        <div class="canvas-wrap" style="height:520px"><canvas id="cMdpiSenior" role="img" aria-label="Share of MDPI authors who don't review that are more than 14 years past their first publication, by country"></canvas></div>
+        <figcaption>MDPI authors who don't review, more than 14 years since first publication, by country (countries with at least 10,000 such authors). The tooltip gives how many there are for each reviewer on MDPI's feed.</figcaption>
+      </figure>
+      <!--SQL:mdpi/sql/mdpi_reviewers.sql,mdpi/sql/mdpi_author_senior.sql-->
+
+      <h2>What MDPI's integration adds</h2>
+      <p>For a large part of the ORCID registry, MDPI's integration is what keeps records current. It adds works that come from the publisher itself, arrive in the year they are published and carry a DOI, on 1.38 million records. For 14% of them, those are the only works the record holds, and a fifth of MDPI's works have no other source on the record.</p>
+      <p>It makes reviewing visible. 121 thousand researchers have MDPI reviews on their records through its own feed, and 65% of the reviews it loaded from before the feed began weren't on ORCID by any other route.</p>
+      <p>It ties people to their papers. A researcher has to give MDPI permission to write to their record, so each entry is a confirmed link between an iD and an article, the link that downstream systems rely on to tell one author from another.</p>
+      <p>What it doesn't add is context. It says nothing about where people work, nothing about work published elsewhere, and only covers the years MDPI has been writing. The integration fills a record with one publisher's evidence. Making that record a full picture of a career still depends on the researcher and their institution.</p>
+
+      <h2>Method and caveats</h2>
+      <ul>
+        <li>Public records in the ORCID Public Data File 2026 only, so ORCID-side counts are lower bounds. MDPI's items are everything written by its member integration (client APP-WRQOUAK78G5F7GMD). Queries and aggregate outputs are in <a href="https://github.com/sjcporter/orcid-2026-changes/tree/main/mdpi" target="_blank" rel="noopener">mdpi/ in the repository</a>; tables that hold individual iDs are not published.</li>
+        <li>Publisher integrations are the 149 publisher and journal-platform clients classified in the first post, plus review-only integrations mapped by name (Elsevier Editorial, Springer Nature's Editorial Manager and others), grouped by publisher. Crossref's auto-update, Scopus and Web of Science write on publishers' behalf and aren't counted as publisher integrations.</li>
+        <li>Institutional systems are the 745 integrations run by a university, hospital or research institute, as in the affiliations post. National systems are CIÊNCIAVITAE and Authenticus (Portugal), the National Information Processing Institute (Poland), CONCYTEC (Peru), iAuthor (Taiwan), the National Institute of Informatics (Japan) and two smaller ones. A record is reached if the system wrote any item to it in the 2026 file.</li>
+        <li>Works are matched across sources on the same record by lower-cased DOI. Reviews are matched on researcher, journal (ISSN) and completion year, because the file doesn't name the manuscript, so review overlaps are upper bounds.</li>
+        <li>Publication age is measured from the earliest dated work on the record, from any source. Countries come from the latest employment entry, or the record's address.</li>
+      </ul>
+      <p>The ORCID Public Data File is released by ORCID under CC0.</p>
+    </article>
     <article class="post" id="blogAff" hidden>
       <div class="eyebrow">ORCID Public Data Files 2024–2026 · Follow-up</div>
       <h1>How could ORCID be used more effectively in affiliations matching?</h1>
@@ -593,7 +678,7 @@ WHERE REGEXP_CONTAINS(LOWER(u.url), r'bsky\.(app|social)')</code></pre>
   </div>
 
   <div class="panel" id="panel-prompts" role="tabpanel" aria-labelledby="tab-prompts" hidden>
-    <nav class="postnav" aria-label="Sessions"><a href="#prompts" data-sess="release">The 2026 release: dashboard and blog</a><a href="#prompts-nsw" data-sess="nsw">NSW universities follow-up</a></nav>
+    <nav class="postnav" aria-label="Sessions"><a href="#prompts" data-sess="release">The 2026 release: dashboard and blog</a><a href="#prompts-nsw" data-sess="nsw">NSW universities follow-up</a><a href="#prompts-mdpi" data-sess="mdpi">MDPI follow-up</a></nav>
     <div class="pr">
       <header id="prHead"></header>
       <div class="pr-controls" role="toolbar" aria-label="Filter the history">
@@ -714,6 +799,23 @@ table("tAffDict", [["Strings paired with the record's organisations"], ["Variant
   ["Linked through Dimensions", "Crossref, author's iD", "Crossref, surname only"].flatMap(run => [[`<i>${run}</i>`, "", "", ""],
     ...AM.dict.filter(r => r[0] === run).map(r => [dictRule[r[1]], k(r[2]), p0(r[3]), p0(r[4])])]));
 
+// MDPI post: stats, tables.
+const MD = D.mdpi;
+document.getElementById("mdpiStats").innerHTML = D.mdpi_stats.map(s => `<div class="stat"><b>${s[0]}</b><span>${s[1]}</span><em>${s[2]}</em></div>`).join("");
+table("tMdpiCris", [[""], ["An institutional or national system"], ["MDPI"]], [
+  ["Where the researcher works", "Yes, often with dates", "Never"],
+  ["Outputs", "Everything the institution knows about", "MDPI articles and preprints only"],
+  ["Peer review", "Rarely", "MDPI journals only"],
+  ["When it writes", "On a sync or a schedule", "At publication or review"]]);
+table("tMdpiBackfill", [["MDPI review records"], ["Records", "n"], ["Not via Web of Science", "n"], ["Web of Science had it first", "n"], ["Web of Science added it later", "n"]],
+  MD.backfill.map(r => [r[0][0].toUpperCase() + r[0].slice(1), fmt(r[1]), Math.round(r[2]) + "%", Math.round(r[3]) + "%", Math.round(r[4]) + "%"]));
+const careerName = { "MDPI authors, not reviewers": "MDPI authors who don't review", "MDPI reviewers (MDPI feed)": "Reviewers, via MDPI's feed", "MDPI-journal reviewers (Web of Science)": "Reviewers of MDPI journals, via Web of Science" };
+table("tMdpiCareer", [["Group"], ["Researchers", "n"], ["Median years", "n"], ["Mean years", "n"], ["5 years or fewer", "n"], ["More than 15", "n"]],
+  ["MDPI authors, not reviewers", "MDPI reviewers (MDPI feed)", "MDPI-journal reviewers (Web of Science)"].map(g => MD.career.find(r => r[0] === g))
+    .map(r => [careerName[r[0]], k(r[1]), r[3], r[2].toFixed(1), Math.round(r[4]) + "%", Math.round(r[5]) + "%"]));
+table("tMdpiRevCountry", [["Country"], ["Reviewers on MDPI's feed", "n"], ["Share of them", "n"], ["Share of Web of Science reviewers", "n"], ["Share of MDPI authors", "n"]],
+  MD.revc.map(r => [r[0], fmt(r[1]), r[2].toFixed(1) + "%", r[3].toFixed(1) + "%", r[4].toFixed(1) + "%"]));
+
 let charts = [];
 function draw() {
   charts.forEach(c => c.destroy()); charts = [];
@@ -794,6 +896,33 @@ function draw() {
     data: { labels: AF.links.map(r => r[0][0].toUpperCase() + r[0].slice(1)), datasets: [{ label: "Links", data: AF.links.map(r => r[1]), backgroundColor: AF.links.map((r, i) => i ? (i === 4 ? css("--hi") : acc) : acc2) }] },
     options: hopts(v => k(v), c => `${fmt(c.raw)} links`) }));
 
+  // MDPI post charts.
+  const mPub = [["Records with works", acc], ["Records with peer reviews", acc2]];
+  document.getElementById("lgMdpiPub").innerHTML = mPub.map(m => `<span><i style="background:${m[1]}"></i>${m[0]}</span>`).join("");
+  charts.push(new Chart(document.getElementById("cMdpiPub"), { type: "bar",
+    data: { labels: MD.pubs.map(r => r[0]), datasets: mPub.map((m, i) => ({ label: m[0], data: MD.pubs.map(r => r[i + 1]), backgroundColor: m[1] })) },
+    options: hopts(v => k(v), c => `${c.dataset.label}: ${fmt(c.raw)}`) }));
+  const mX = [["MDPI is the only source", acc, 1], ["Not Crossref, but the researcher or another source", fade(acc, .45), 2], ["Also written by Crossref", css("--c-crossref"), 3]];
+  document.getElementById("lgMdpiXref").innerHTML = mX.map(m => `<span><i style="background:${m[1]}"></i>${m[0]}</span>`).join("");
+  charts.push(new Chart(document.getElementById("cMdpiXref"), { type: "bar",
+    data: { labels: MD.xref.map(r => r[0]), datasets: mX.map(m => ({ label: m[0], data: MD.xref.map(r => +r[m[2]].toFixed(1)), backgroundColor: m[1] })) },
+    options: { ...base, plugins: { ...base.plugins, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.raw}%` } } },
+      scales: { y: { stacked: true, max: 100, grid: { color: rule }, ticks: { callback: v => v + "%" } }, x: { stacked: true, grid: { display: false } } } } }));
+  const mY = [["Works", acc, 1], ["Peer reviews", acc2, 2], ["SciProfiles IDs", css("--c-crossref"), 3]];
+  document.getElementById("lgMdpiYear").innerHTML = mY.map(m => `<span><i style="background:${m[1]}"></i>${m[0]}</span>`).join("");
+  charts.push(new Chart(document.getElementById("cMdpiYear"), { type: "bar",
+    data: { labels: MD.years.map(r => r[0]), datasets: mY.map(m => ({ label: m[0], data: MD.years.map(r => r[m[2]]), backgroundColor: m[1] })) },
+    options: { ...base, scales: { y: { stacked: true, grid: { color: rule }, ticks: { callback: v => k(v) } }, x: { stacked: true, grid: { display: false } } } } }));
+  const mC = [["MDPI", acc], ["Institutional and national systems", acc2]];
+  document.getElementById("lgMdpiCountry").innerHTML = mC.map(m => `<span><i style="background:${m[1]}"></i>${m[0]}</span>`).join("");
+  charts.push(new Chart(document.getElementById("cMdpiCountry"), { type: "bar",
+    data: { labels: MD.countries.map(r => r[0]), datasets: mC.map((m, i) => ({ label: m[0], data: MD.countries.map(r => +r[i + 1].toFixed(1)), backgroundColor: m[1] })) },
+    options: hopts(v => v + "%", c => `${c.dataset.label}: ${c.raw}% of records with works`) }));
+  charts.push(new Chart(document.getElementById("cMdpiSenior"), { type: "bar",
+    data: { labels: MD.senior.map(r => r[0]), datasets: [{ label: "Past the reviewers' median", data: MD.senior.map(r => r[2]), backgroundColor: acc }] },
+    options: { ...hopts(v => v + "%", c => { const r = MD.senior[c.dataIndex]; return `${r[2]}% of ${fmt(r[1])} authors who don't review; ${r[3]} for each reviewer on MDPI's feed`; }),
+      scales: { ...hopts(v => v + "%").scales, x: { ...hopts(v => v + "%").scales.x, max: 60 } } } }));
+
   const cls = D.classes.filter(r => r[1] + r[2] > 1000);
   hbar("cClasses", cls.map(r => r[0]), cls.map(r => r[1]), cls.map(r => r[2]), "Oct 2024–Oct 2025", "Oct 2025–Oct 2026");
   const ic = D.inst_countries.slice(0, 12);
@@ -807,7 +936,7 @@ if (window.Chart) {
 } else {
   document.querySelectorAll(".canvas-wrap").forEach(w => { w.style.height = "auto"; w.innerHTML = '<p class="notes">The chart library did not load. The tables on this page carry the same figures.</p>'; });
 }
-// Tabs: #blog, #blog-nsw and #blog-aff open a post, #prompts and #prompts-nsw a prompt history; any other hash (a dashboard section) opens the dashboard and scrolls to it.
+// Tabs: #blog, #blog-nsw, #blog-aff and #blog-mdpi open a post, #prompts, #prompts-nsw and #prompts-mdpi a prompt history; any other hash (a dashboard section) opens the dashboard and scrolls to it.
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 function show(id, focus) {
   tabs.forEach(t => { const on = t.id === id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
@@ -817,11 +946,13 @@ tabs.forEach((t, i) => {
   t.addEventListener("click", () => {
     if (t.id === "tab-prompts") showSess(sess);
     show(t.id);
-    history.replaceState(null, "", t.id === "tab-blog" ? "#" + (post === "blogNsw" ? "blog-nsw" : post === "blogAff" ? "blog-aff" : "blog") : t.id === "tab-prompts" ? (sess === "nsw" ? "#prompts-nsw" : "#prompts") : "#");
+    history.replaceState(null, "", t.id === "tab-blog" ? "#" + POST_HASH[post] : t.id === "tab-prompts" ? "#" + SESS_HASH[sess] : "#");
     scrollTo(0, 0); });
   t.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) tabs[(i + d + tabs.length) % tabs.length].click(), tabs[(i + d + tabs.length) % tabs.length].focus(); });
 });
 let post = "blogText";
+const POST_HASH = { blogText: "blog", blogNsw: "blog-nsw", blogAff: "blog-aff", blogMdpi: "blog-mdpi" };
+const SESS_HASH = { release: "prompts", nsw: "prompts-nsw", mdpi: "prompts-mdpi" };
 function showPost(id) {
   post = id;
   document.querySelectorAll(".post").forEach(a => a.hidden = a.id !== id);
@@ -838,7 +969,9 @@ const SESS = {
   release: { eyebrow: "Prompt history · 3–6 November 2026", title: "How the dashboard and the 2026 release post were made", span: "across two working days",
     lede: "From “what has changed in the new ORCID file?” to this dashboard, the SQL behind every figure, the first blog post and the public repository." },
   nsw: { eyebrow: "Prompt history · 10 November 2026", title: "How the NSW universities post was made", span: "about an hour",
-    lede: "From “broaden the Sydney work” to the three-snapshot network, the NSW post and its LinkedIn version. It reused the staff definition and network method from a Sydney-only analysis earlier in the same session." }
+    lede: "From “broaden the Sydney work” to the three-snapshot network, the NSW post and its LinkedIn version. It reused the staff definition and network method from a Sydney-only analysis earlier in the same session." },
+  mdpi: { eyebrow: "Prompt history · 3 December 2026", title: "How the MDPI post was made", span: "one afternoon",
+    lede: "From “drill into the ORCID statements made by MDPI” to the analysis, a draft page shaped by comments, and this post. It reused the institutional-systems tables from the affiliations post." }
 };
 let sess = "release", prFilter = "all";
 function prApply() { document.querySelectorAll("#prLog .pr-turn").forEach(li => li.hidden = prFilter !== "all" && li.dataset.kind !== prFilter); }
@@ -880,8 +1013,9 @@ document.getElementById("prOnly").addEventListener("click", e => {
 });
 function route() {
   const h = location.hash.slice(1);
-  if (h === "prompts" || h === "prompts-nsw") { showSess(h === "prompts" ? "release" : "nsw"); return scrollTo(0, 0); }
-  if (h === "blog" || h === "blog-nsw" || h === "blog-aff") { showPost({ "blog": "blogText", "blog-nsw": "blogNsw", "blog-aff": "blogAff" }[h]); return scrollTo(0, 0); }
+  const sk = Object.keys(SESS_HASH).find(key => SESS_HASH[key] === h), pk = Object.keys(POST_HASH).find(key => POST_HASH[key] === h);
+  if (sk) { showSess(sk); return scrollTo(0, 0); }
+  if (pk) { showPost(pk); return scrollTo(0, 0); }
   show("tab-dash");
   const el = h && document.getElementById(h);
   if (el) requestAnimationFrame(() => el.scrollIntoView());
