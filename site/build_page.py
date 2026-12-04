@@ -194,6 +194,13 @@ D["mdpi"] = {
     "senior": sorted([[CC.get(r["country"], r["country"]), int(r["authors"]), float(r["pct_authors_gt14"]), float(r["senior_authors_per_reviewer"])]
                       for r in mdpi_rows("mdpi_author_senior_country.csv") if r["country"] not in ("", "(none)")], key=lambda x: -x[2]),
 }
+# Reviews per researcher from each publisher's own integrations: {publisher: [% of reviewers per bin]}, bins in order.
+HB = ["1", "2", "3-5", "6-10", "11-20", "21-50", "51-100", "101+"]
+hist = mdpi_rows("review_histogram.csv")
+htot = {r["publisher"]: int(r["reviewers"]) for r in hist if r["bin"] == "ALL"}
+D["mdpi"]["hist_bins"] = [b.replace("-", "–") for b in HB]
+D["mdpi"]["hist"] = {p: [100 * int(next(r for r in hist if r["publisher"] == p and r["bin"] == b)["reviewers"]) / htot[p] for b in HB]
+                     for p in ("MDPI", "Springer Nature", "Elsevier")}
 D["mdpi_stats"] = [["1.38M", "public ORCID records MDPI writes to", "4.04M works, 1.06M peer reviews and 434k SciProfiles IDs"],
                    ["2.2×", "the reach of every institutional and national system combined", "works on 1.28M records, against 587k"],
                    ["24.5%", "of MDPI's works on ORCID aren't also written by Crossref", "for 20.2%, MDPI is the only source"],

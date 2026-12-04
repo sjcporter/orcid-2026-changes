@@ -542,7 +542,14 @@ WHERE REGEXP_CONTAINS(LOWER(u.url), r'bsky\.(app|social)')</code></pre>
       <p>The reviews MDPI loaded when its feed began mostly added something new: 65% of those completed before 2021 have no Web of Science equivalent.</p>
       <div class="table-wrap"><table id="tMdpiBackfill"></table></div>
       <p class="notes">MDPI's review records by when they were written, and whether a Web of Science integration holds a review for the same researcher, journal and year. The data file doesn't say which manuscript was reviewed, so this overlap is an upper bound.</p>
-      <!--SQL:mdpi/sql/mdpi_review_source.sql,mdpi/sql/mdpi_review_issn.sql,mdpi/sql/mdpi_review_overlap.sql,mdpi/sql/mdpi_review_backfill.sql-->
+      <h3>How many reviews each reviewer has</h3>
+      <p>MDPI's reviewing looks more like Elsevier's than Springer Nature's. Counting the reviews each researcher has on their record from each publisher's own integration, a small group of frequent reviewers does most of the work at MDPI and Elsevier: 10.3% of MDPI's reviewers have more than 20 reviews, and they hold 62% of its review records (Elsevier: 8.7% and 56%). At Springer Nature only 2.3% have more than 20, holding 25%. MDPI also has many one-off reviewers: 37% have a single review, against 30% at Elsevier and 47% at Springer Nature. Its reviewers average 8.8 reviews, but the median is 2; the 90th percentile is 21, against 18 for Elsevier and 8 for Springer Nature.</p>
+      <figure class="chart">
+        <div class="legend" id="lgMdpiHist"></div>
+        <div class="canvas-wrap" style="height:300px"><canvas id="cMdpiHist" role="img" aria-label="Share of each publisher's reviewers by how many reviews they have on their ORCID record from that publisher, for MDPI, Springer Nature and Elsevier"></canvas></div>
+        <figcaption>Reviewers by the number of reviews on their public ORCID record from each publisher's own integration (Springer Nature's three combined), 2026 file: MDPI 121k reviewers, Springer Nature 1.02M, Elsevier 1.01M. These count only reviews sent through each feed, so they show how each feed is used as much as how much people review.</figcaption>
+      </figure>
+      <!--SQL:mdpi/sql/mdpi_review_source.sql,mdpi/sql/mdpi_review_issn.sql,mdpi/sql/mdpi_review_overlap.sql,mdpi/sql/mdpi_review_backfill.sql,mdpi/sql/review_histogram.sql-->
 
       <h2>6. Reviewers are further into their careers</h2>
       <p>These figures are within the population we can see: researchers with public ORCID records, where a reviewer is someone whose MDPI reviews reach that record. Only 8.7% of the records MDPI reaches carry an MDPI review; most of its reach is authors. Its reviewers are a median 14 years past their first publication, against 7 for MDPI authors who don't review.</p>
@@ -913,6 +920,12 @@ function draw() {
   charts.push(new Chart(document.getElementById("cMdpiYear"), { type: "bar",
     data: { labels: MD.years.map(r => r[0]), datasets: mY.map(m => ({ label: m[0], data: MD.years.map(r => r[m[2]]), backgroundColor: m[1] })) },
     options: { ...base, scales: { y: { stacked: true, grid: { color: rule }, ticks: { callback: v => k(v) } }, x: { stacked: true, grid: { display: false } } } } }));
+  const mH = [["MDPI", acc], ["Elsevier", css("--hi")], ["Springer Nature", acc2]];
+  document.getElementById("lgMdpiHist").innerHTML = mH.map(m => `<span><i style="background:${m[1]}"></i>${m[0]}</span>`).join("");
+  charts.push(new Chart(document.getElementById("cMdpiHist"), { type: "bar",
+    data: { labels: MD.hist_bins, datasets: mH.map(m => ({ label: m[0], data: MD.hist[m[0]].map(v => +v.toFixed(1)), backgroundColor: m[1] })) },
+    options: { ...base, plugins: { ...base.plugins, tooltip: { callbacks: { title: c => c[0].label + " reviews", label: c => `${c.dataset.label}: ${c.raw}% of reviewers` } } },
+      scales: { y: { beginAtZero: true, grid: { color: rule }, ticks: { callback: v => v + "%" } }, x: { grid: { display: false }, title: { display: true, text: "Reviews on the record from that publisher" } } } } }));
   const mC = [["MDPI", acc], ["Institutional and national systems", acc2]];
   document.getElementById("lgMdpiCountry").innerHTML = mC.map(m => `<span><i style="background:${m[1]}"></i>${m[0]}</span>`).join("");
   charts.push(new Chart(document.getElementById("cMdpiCountry"), { type: "bar",
