@@ -201,6 +201,13 @@ htot = {r["publisher"]: int(r["reviewers"]) for r in hist if r["bin"] == "ALL"}
 D["mdpi"]["hist_bins"] = [b.replace("-", "–") for b in HB]
 D["mdpi"]["hist"] = {p: [100 * int(next(r for r in hist if r["publisher"] == p and r["bin"] == b)["reviewers"]) / htot[p] for b in HB]
                      for p in ("MDPI", "Springer Nature", "Elsevier")}
+# Reviewer profile by year the review was completed (pub_reviewer_profile_by_year.csv), 2019-2026, years with 2,000+ reviewers.
+trend = [r for r in mdpi_rows("pub_reviewer_profile_by_year.csv") if 2019 <= int(r["yr"]) and int(r["reviewers"]) >= 2000]
+D["mdpi"]["trend_years"] = [str(y) for y in range(2019, 2027)]
+D["mdpi"]["trend"] = {p: {k: [next((float(r[k]) * (100 if k not in ("reviews_per_reviewer", "reviewers") else 1) for r in trend if r["publisher"] == p and r["yr"] == y), None)
+                              for y in D["mdpi"]["trend_years"]]
+                          for k in ("reviewers", "reviews_per_reviewer", "over20_in_year", "cn", "south_east_eu6", "emerging12", "early_career_le5")}
+                      for p in ("MDPI", "Springer Nature", "Elsevier")}
 D["mdpi_stats"] = [["1.38M", "public ORCID records MDPI writes to", "4.04M works, 1.06M peer reviews and 434k SciProfiles IDs"],
                    ["2.2×", "the reach of every institutional and national system combined", "works on 1.28M records, against 587k"],
                    ["24.5%", "of MDPI's works on ORCID aren't also written by Crossref", "for 20.2%, MDPI is the only source"],

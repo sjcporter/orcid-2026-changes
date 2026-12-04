@@ -11,6 +11,7 @@ The fourth post: what MDPI's ORCID integration writes to public records in the O
 - **More records than every institutional and national system combined.** MDPI writes works to 1.28M records with works, against 587k for 745 institutional systems and 8 national systems together (2.2×). 90% of the records MDPI reaches get nothing from such a system, and for 14% MDPI's are the only works. Romania 46% against 0.4%, Greece 45% against 4%, Italy 42% against 13%; Portugal 26% against 69%, Denmark 15% against 57%.
 - **Peer review by two routes.** Reviews of MDPI journals reach 121k researchers through MDPI's own feed and 87.6k through Web of Science; 33k get both. 65% of the reviews MDPI loaded from before its feed began have no Web of Science equivalent.
 - **A few frequent reviewers do most of it**, as at Elsevier. 10.3% of MDPI's reviewers have more than 20 reviews from its feed and hold 62% of its review records (Elsevier 8.7% and 56%, Springer Nature 2.3% and 25%); 37% have a single review. Median 2, mean 8.8, 90th percentile 21 (`review_histogram.sql`).
+- **MDPI's reviewing has concentrated over time; Springer Nature's hasn't.** By year of review, MDPI's feed carries about 20k reviewers a year since 2023 (77k in 2021), with 7.8 reviews each in 2025 against 3.0 in 2021. Springer Nature: 270–290k a year, about two each. Elsevier (feed from 2023): growing, 3.3 to 4.9 each. China's share of reviewers is rising and southern and eastern Europe's falling at all three (`pub_reviewers.sql`, `pub_reviewer_profile_by_year.sql`).
 - **Reviewers are further into their careers** (within public ORCID records): a median 14 years since first publication, against 7 for MDPI authors who don't review. 25% of those authors are past the reviewers' median, 2.4 for every reviewer on MDPI's feed.
 
 ## Layout
@@ -19,7 +20,7 @@ The fourth post: what MDPI's ORCID integration writes to public records in the O
   - `mdpi_items.sql` builds the item table (every item MDPI's client wrote) and the per-record table.
   - `mdpi_baseline.sql`, `national_ids.sql`, `mdpi_reach_total.sql`, `mdpi_country.sql` give reach against institutional and national systems. The institutional systems table (`orcid_inst_pairs`) is built by `aff/sql/inst_pairs.sql`.
   - `publisher_reach.sql` ranks publishers' own integrations; `mdpi_crossref_overlap.sql` compares MDPI's works with Crossref's auto-update on the same record (DOIs lower-cased).
-  - `mdpi_review_*.sql` cover the review routes and the late-loaded reviews, and `review_histogram.sql` the reviews per reviewer for MDPI, Springer Nature and Elsevier; `mdpi_reviewers.sql` builds the researcher table used by `mdpi_reviewer_*.sql` and `mdpi_author_senior.sql`.
+  - `mdpi_review_*.sql` cover the review routes and the late-loaded reviews, `review_histogram.sql` the reviews per reviewer for MDPI, Springer Nature and Elsevier, and `pub_reviewers.sql` with `pub_reviewer_profile_by_year.sql` how their reviewers change by year (`reviewer_profile_by_year.sql` is the MDPI-only version); `mdpi_reviewers.sql` builds the researcher table used by `mdpi_reviewer_*.sql` and `mdpi_author_senior.sql`.
 - `data/` – aggregate outputs, one CSV per query. No table here holds individual iDs; the iDs in `publisher_reach.sql` and `mdpi_review_issn.csv` are organisations' source accounts.
 
 ## Definitions
