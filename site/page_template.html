@@ -549,7 +549,17 @@ WHERE REGEXP_CONTAINS(LOWER(u.url), r'bsky\.(app|social)')</code></pre>
         <div class="canvas-wrap" style="height:300px"><canvas id="cMdpiHist" role="img" aria-label="Share of each publisher's reviewers by how many reviews they have on their ORCID record from that publisher, for MDPI, Springer Nature and Elsevier"></canvas></div>
         <figcaption>Reviewers by the number of reviews on their public ORCID record from each publisher's own integration (Springer Nature's three combined), 2026 file: MDPI 121k reviewers, Springer Nature 1.02M, Elsevier 1.01M. These count only reviews sent through each feed, so they show how each feed is used as much as how much people review.</figcaption>
       </figure>
-      <!--SQL:mdpi/sql/mdpi_review_source.sql,mdpi/sql/mdpi_review_issn.sql,mdpi/sql/mdpi_review_overlap.sql,mdpi/sql/mdpi_review_backfill.sql,mdpi/sql/review_histogram.sql-->
+      <h3>How the reviewer profile has changed</h3>
+      <p>Counting reviews by the year they were completed, MDPI's reviewing has become steadily more concentrated. About 77 thousand researchers have MDPI reviews from 2021 on their record, against about 20 thousand a year since 2023 (14 thousand in 2026 to October). Each now has more: 7.8 reviews in 2025, against 3.0 in 2021, and 10% had more than 20 reviews in the year, against 1%. That is MDPI's own pattern. Springer Nature's feed has carried 270–290 thousand reviewers a year since 2020, each with about two reviews. Elsevier's feed only began in 2023, with no earlier reviews loaded; its reviewer numbers are growing, and reviews per reviewer rose from 3.3 to 4.9, the same direction as MDPI but much milder.</p>
+      <figure class="chart">
+        <div class="legend" id="lgMdpiTrend"></div>
+        <div class="canvas-wrap" style="height:280px"><canvas id="cMdpiTrend" role="img" aria-label="Reviews per reviewer by year the review was completed, for MDPI, Springer Nature and Elsevier, 2019 to 2026"></canvas></div>
+        <figcaption>Reviews per reviewer from each publisher's own integration, by year the review was completed. Years with at least 2,000 reviewers; 2026 runs to October. MDPI's 2021 figure includes the earlier reviews it loaded when its feed began.</figcaption>
+      </figure>
+      <p>Who reviews is shifting at all three publishers. China's share of reviewers is rising (MDPI 3% in 2021 to 8% in 2026, Springer Nature 7% to 11%, Elsevier 14% in 2023 to 17%), and the share from Italy, Spain, Poland, Portugal, Greece and Romania is falling. MDPI still draws more than twice as many of its reviewers from those six countries as the other two (22% in 2026, against 9–10%). Its share from twelve emerging research countries jumped from 3% to about 12% in 2022 and has held there, close to Springer Nature's and Elsevier's 9–10%. The share of reviewers within five years of their first publication is falling at all three, which may partly come from measuring career age on today's records.</p>
+      <div class="table-wrap"><table id="tMdpiTrend"></table></div>
+      <p class="notes">Share of reviewers with a country on their record, by year the review was completed. Six countries: Italy, Spain, Poland, Portugal, Greece and Romania. Twelve emerging countries: Saudi Arabia, Egypt, Pakistan, Iran, Iraq, Türkiye, Malaysia, Thailand, Indonesia, Bangladesh, Vietnam and Nigeria. Reviews sent through each publisher's feed only, so a change can reflect who connects their record as much as who reviews.</p>
+      <!--SQL:mdpi/sql/mdpi_review_source.sql,mdpi/sql/mdpi_review_issn.sql,mdpi/sql/mdpi_review_overlap.sql,mdpi/sql/mdpi_review_backfill.sql,mdpi/sql/review_histogram.sql,mdpi/sql/pub_reviewers.sql,mdpi/sql/pub_reviewer_profile_by_year.sql-->
 
       <h2>6. Reviewers are further into their careers</h2>
       <p>These figures are within the population we can see: researchers with public ORCID records, where a reviewer is someone whose MDPI reviews reach that record. Only 8.7% of the records MDPI reaches carry an MDPI review; most of its reach is authors. Its reviewers are a median 14 years past their first publication, against 7 for MDPI authors who don't review.</p>
@@ -820,6 +830,10 @@ const careerName = { "MDPI authors, not reviewers": "MDPI authors who don't revi
 table("tMdpiCareer", [["Group"], ["Researchers", "n"], ["Median years", "n"], ["Mean years", "n"], ["5 years or fewer", "n"], ["More than 15", "n"]],
   ["MDPI authors, not reviewers", "MDPI reviewers (MDPI feed)", "MDPI-journal reviewers (Web of Science)"].map(g => MD.career.find(r => r[0] === g))
     .map(r => [careerName[r[0]], k(r[1]), r[3], r[2].toFixed(1), Math.round(r[4]) + "%", Math.round(r[5]) + "%"]));
+const TY = ["2021", "2023", "2025", "2026"], tIdx = TY.map(y => MD.trend_years.indexOf(y)), tp = v => v == null ? "–" : v.toFixed(1) + "%";
+table("tMdpiTrend", [["Share of reviewers"], ...TY.map(y => [y === "2026" ? "2026 (to Oct)" : y, "n"])],
+  [["China", "cn"], ["Six southern and eastern European countries", "south_east_eu6"], ["Twelve emerging countries", "emerging12"], ["5 years' career or less", "early_career_le5"]]
+    .flatMap(([label, key]) => [[`<i>${label}</i>`, "", "", "", ""], ...["MDPI", "Springer Nature", "Elsevier"].map(p => [p, ...tIdx.map(i => tp(MD.trend[p][key][i]))])]));
 table("tMdpiRevCountry", [["Country"], ["Reviewers on MDPI's feed", "n"], ["Share of them", "n"], ["Share of Web of Science reviewers", "n"], ["Share of MDPI authors", "n"]],
   MD.revc.map(r => [r[0], fmt(r[1]), r[2].toFixed(1) + "%", r[3].toFixed(1) + "%", r[4].toFixed(1) + "%"]));
 
@@ -926,6 +940,11 @@ function draw() {
     data: { labels: MD.hist_bins, datasets: mH.map(m => ({ label: m[0], data: MD.hist[m[0]].map(v => +v.toFixed(1)), backgroundColor: m[1] })) },
     options: { ...base, plugins: { ...base.plugins, tooltip: { callbacks: { title: c => c[0].label + " reviews", label: c => `${c.dataset.label}: ${c.raw}% of reviewers` } } },
       scales: { y: { beginAtZero: true, grid: { color: rule }, ticks: { callback: v => v + "%" } }, x: { grid: { display: false }, title: { display: true, text: "Reviews on the record from that publisher" } } } } }));
+  document.getElementById("lgMdpiTrend").innerHTML = mH.map(m => `<span><i style="background:${m[1]}"></i>${m[0]}</span>`).join("");
+  charts.push(new Chart(document.getElementById("cMdpiTrend"), { type: "line",
+    data: { labels: MD.trend_years, datasets: mH.map(m => ({ label: m[0], data: MD.trend[m[0]].reviews_per_reviewer, borderColor: m[1], backgroundColor: m[1], pointRadius: 3, borderWidth: 2.5, spanGaps: false })) },
+    options: { ...base, interaction: { mode: "index", intersect: false }, plugins: { ...base.plugins, tooltip: { callbacks: { label: c => c.raw == null ? `${c.dataset.label}: no feed` : `${c.dataset.label}: ${c.raw.toFixed(1)} reviews per reviewer` } } },
+      scales: { y: { beginAtZero: true, grid: { color: rule } }, x: { grid: { display: false } } } } }));
   const mC = [["MDPI", acc], ["Institutional and national systems", acc2]];
   document.getElementById("lgMdpiCountry").innerHTML = mC.map(m => `<span><i style="background:${m[1]}"></i>${m[0]}</span>`).join("");
   charts.push(new Chart(document.getElementById("cMdpiCountry"), { type: "bar",
