@@ -706,7 +706,7 @@ WHERE REGEXP_CONTAINS(LOWER(u.url), r'bsky\.(app|social)')</code></pre>
         <button type="button" id="prOnly" aria-pressed="false">Prompts only</button>
       </div>
       <ol class="pr-log" id="prLog"></ol>
-      <p class="notes">This analysis, the dashboard and both posts were built with Claude Code (Anthropic). These are the prompts typed and the comments left on the drafts, each followed by Claude’s final reply for that turn, unedited apart from removing links to private drafts and local file paths. Replies are working notes: some figures and wording changed in later turns, and the published page is the reference. The work line counts tool calls in each turn. Times are London time.</p>
+      <p class="notes">This analysis, the dashboard and both posts were built with Claude Code (Anthropic). These are the prompts typed and the comments left on the drafts, each followed by Claude’s final reply for that turn, unedited apart from removing links to private drafts and local file paths. Replies are working notes: some figures and wording changed in later turns, and the published page is the reference. The work line counts tool calls in each turn. Claude working time adds up the time from each prompt, comment or background result to Claude’s last message in reply, so it leaves out the time between turns. Times are London time.</p>
     </div>
   </div>
 
@@ -1002,8 +1002,8 @@ const SESS = {
     lede: "From “what has changed in the new ORCID file?” to this dashboard, the SQL behind every figure, the first blog post and the public repository." },
   nsw: { eyebrow: "Prompt history · 10 November 2026", title: "How the NSW universities post was made", span: "about an hour",
     lede: "From “broaden the Sydney work” to the three-snapshot network, the NSW post and its LinkedIn version. It reused the staff definition and network method from a Sydney-only analysis earlier in the same session." },
-  mdpi: { eyebrow: "Prompt history · 3 December 2026", title: "How the MDPI post was made", span: "one afternoon",
-    lede: "From “drill into the ORCID statements made by MDPI” to the analysis, a draft page shaped by comments, and this post. It reused the institutional-systems tables from the affiliations post." }
+  mdpi: { eyebrow: "Prompt history · 3–4 December 2026", title: "How the MDPI post was made", span: "an afternoon and a morning",
+    lede: "From “drill into the ORCID statements made by MDPI” to the analysis, a draft page shaped by comments, this post and its LinkedIn carousel. It reused the institutional-systems tables from the affiliations post." }
 };
 let sess = "release", prFilter = "all";
 function prApply() { document.querySelectorAll("#prLog .pr-turn").forEach(li => li.hidden = prFilter !== "all" && li.dataset.kind !== prFilter); }
@@ -1011,9 +1011,11 @@ function showSess(key) {
   sess = key;
   document.querySelectorAll("[data-sess]").forEach(a => a.dataset.sess === key ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const S = D.prompts[key], M = SESS[key], T = S.turns, first = T[0], last = T[T.length - 1];
-  const when = first.date === last.date ? `${first.ts}–${last.ts}` : `${+first.date.slice(8)}–${+last.date.slice(8)} Nov`;
+  const mon = new Date(last.date + "T12:00:00Z").toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" });
+  const when = first.date === last.date ? `${first.ts}–${last.ts}` : `${+first.date.slice(8)}–${+last.date.slice(8)} ${mon}`;
+  const mins = S.minutes >= 60 ? `${Math.floor(S.minutes / 60)} h ${S.minutes % 60} min` : `${S.minutes} min`;
   const facts = [[T.filter(t => t.kind === "prompt").length, "typed prompts"], [T.reduce((n, t) => n + t.ncom, 0), "comments on drafts"],
-                 [S.total.bq, "BigQuery queries"], [S.total.files, "files written or edited"], [when, M.span]];
+                 [S.total.bq, "BigQuery queries"], [S.total.files, "files written or edited"], [mins, "Claude working time"], [when, M.span]];
   document.getElementById("prHead").innerHTML = `<p class="eyebrow">${M.eyebrow}</p><h1>${M.title}</h1><p class="lede">${M.lede}</p>
     <ul class="facts">${facts.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join("")}</ul>`;
   let n = 0, day = null;
