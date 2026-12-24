@@ -1,0 +1,57 @@
+grp,gap_band,pairs,pct_same_journal
+American Chemical Society (ACS),01 1-7d,85312,12.7
+American Chemical Society (ACS),02 8-14d,45313,15.2
+American Chemical Society (ACS),03 15-28d,51347,18.6
+American Chemical Society (ACS),04 29-56d,50204,23.2
+American Chemical Society (ACS),05 57-91d,29609,27.8
+American Chemical Society (ACS),06 92-182d,28436,30.8
+American Chemical Society (ACS),07 183-365d,12214,31.0
+American Chemical Society (ACS),08 366d+,1795,26.2
+Elsevier,01 1-7d,1063469,21.2
+Elsevier,02 8-14d,589075,27.2
+Elsevier,03 15-28d,702723,37.1
+Elsevier,04 29-56d,665744,49.9
+Elsevier,05 57-91d,338460,52.1
+Elsevier,06 92-182d,288781,45.8
+Elsevier,07 183-365d,135056,35.8
+Elsevier,08 366d+,39158,29.6
+MDPI,01 1-7d,53941,20.1
+MDPI,02 8-14d,33132,21.3
+MDPI,03 15-28d,27539,21.2
+MDPI,04 29-56d,14809,18.0
+MDPI,05 57-91d,6513,15.7
+MDPI,06 92-182d,5726,13.4
+MDPI,07 183-365d,2922,11.4
+MDPI,08 366d+,780,8.3
+Oxford University Press (OUP),01 1-7d,11885,45.6
+Oxford University Press (OUP),02 8-14d,8268,49.1
+Oxford University Press (OUP),03 15-28d,11868,52.5
+Oxford University Press (OUP),04 29-56d,13747,58.7
+Oxford University Press (OUP),05 57-91d,8259,59.5
+Oxford University Press (OUP),06 92-182d,7892,56.0
+Oxford University Press (OUP),07 183-365d,3746,46.2
+Oxford University Press (OUP),08 366d+,968,40.9
+Public Library of Science (PLoS),01 1-7d,5242,0.0
+Public Library of Science (PLoS),02 8-14d,3407,0.0
+Public Library of Science (PLoS),03 15-28d,4917,5.6
+Public Library of Science (PLoS),04 29-56d,11656,46.4
+Public Library of Science (PLoS),05 57-91d,8286,46.8
+Public Library of Science (PLoS),06 92-182d,9298,43.2
+Public Library of Science (PLoS),07 183-365d,6069,41.5
+Public Library of Science (PLoS),08 366d+,1263,32.5
+Springer Nature,01 1-7d,62145,1.8
+Springer Nature,02 8-14d,38652,2.5
+Springer Nature,03 15-28d,55761,7.2
+Springer Nature,04 29-56d,115683,40.0
+Springer Nature,05 57-91d,81115,42.4
+Springer Nature,06 92-182d,93212,40.8
+Springer Nature,07 183-365d,59437,38.5
+Springer Nature,08 366d+,15135,29.6
+Wiley,01 1-7d,52404,4.3
+Wiley,02 8-14d,29500,7.0
+Wiley,03 15-28d,32699,10.5
+Wiley,04 29-56d,29603,15.1
+Wiley,05 57-91d,15967,17.1
+Wiley,06 92-182d,15536,17.9
+Wiley,07 183-365d,7386,17.0
+Wiley,08 366d+,1900,14.6

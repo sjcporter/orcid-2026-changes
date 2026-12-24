@@ -1,0 +1,89 @@
+publisher,year,articles,open_reviews,pct_open,pct_via_integration
+American Chemical Society (ACS),2018,54791,169031,102.8,99.6
+American Chemical Society (ACS),2019,58041,183136,105.2,99.6
+American Chemical Society (ACS),2020,60705,197005,108.2,99.7
+American Chemical Society (ACS),2021,63013,199524,105.5,99.6
+American Chemical Society (ACS),2022,63033,207048,109.5,99.6
+American Chemical Society (ACS),2023,66985,210920,105.0,99.6
+American Chemical Society (ACS),2024,75556,232156,102.4,99.6
+American Chemical Society (ACS),2025,83527,244823,97.7,99.4
+Elsevier,2018,507432,87384,5.7,0.4
+Elsevier,2019,529855,110439,6.9,3.2
+Elsevier,2020,598631,144752,8.1,5.5
+Elsevier,2021,627877,146649,7.8,6.6
+Elsevier,2022,635762,151429,7.9,6.8
+Elsevier,2023,655836,1126946,57.3,96.3
+Elsevier,2024,742051,2283772,102.6,98.9
+Elsevier,2025,809358,2747714,113.2,99.1
+Frontiers,2018,29326,4786,5.4,0.1
+Frontiers,2019,33471,4913,4.9,0.7
+Frontiers,2020,47288,7539,5.3,1.6
+Frontiers,2021,82680,12052,4.9,0.8
+Frontiers,2022,120044,17122,4.8,0.4
+Frontiers,2023,82869,9949,4.0,0.5
+Frontiers,2024,66995,8394,4.2,0.2
+Frontiers,2025,79970,8889,3.7,0.6
+Institute of Electrical and Electronics Engineers (IEEE),2018,57691,18783,10.9,0.0
+Institute of Electrical and Electronics Engineers (IEEE),2019,66673,35093,17.5,0.1
+Institute of Electrical and Electronics Engineers (IEEE),2020,73807,60453,27.3,0.2
+Institute of Electrical and Electronics Engineers (IEEE),2021,74674,69445,31.0,0.2
+Institute of Electrical and Electronics Engineers (IEEE),2022,75651,76090,33.5,0.4
+Institute of Electrical and Electronics Engineers (IEEE),2023,82174,97754,39.7,0.4
+Institute of Electrical and Electronics Engineers (IEEE),2024,96105,124147,43.1,0.0
+Institute of Electrical and Electronics Engineers (IEEE),2025,107665,148050,45.8,0.1
+MDPI,2018,66070,49503,25.0,23.3
+MDPI,2019,107715,88940,27.5,31.3
+MDPI,2020,161763,160883,33.2,52.5
+MDPI,2021,236344,352727,49.7,79.2
+MDPI,2022,295461,376104,42.4,52.8
+MDPI,2023,280288,388275,46.2,48.8
+MDPI,2024,238440,311623,43.6,50.9
+MDPI,2025,261771,334364,42.6,53.7
+Oxford University Press (OUP),2018,58482,8931,5.1,3.1
+Oxford University Press (OUP),2019,59692,11380,6.4,6.9
+Oxford University Press (OUP),2020,67105,18508,9.2,25.9
+Oxford University Press (OUP),2021,66478,19814,9.9,24.1
+Oxford University Press (OUP),2022,61645,18218,9.9,10.7
+Oxford University Press (OUP),2023,62567,32953,17.6,59.6
+Oxford University Press (OUP),2024,64167,54382,28.3,72.0
+Oxford University Press (OUP),2025,66450,66064,33.1,76.6
+Public Library of Science (PLoS),2018,21147,3897,6.1,0.1
+Public Library of Science (PLoS),2019,18674,10959,19.6,75.1
+Public Library of Science (PLoS),2020,19800,30411,51.2,94.4
+Public Library of Science (PLoS),2021,20213,38223,63.0,96.5
+Public Library of Science (PLoS),2022,20252,42679,70.2,93.1
+Public Library of Science (PLoS),2023,19271,48213,83.4,92.2
+Public Library of Science (PLoS),2024,21601,65165,100.6,95.0
+Public Library of Science (PLoS),2025,24291,65775,90.3,95.6
+SAGE Publications,2018,75695,17005,7.5,0.0
+SAGE Publications,2019,79137,24718,10.4,1.6
+SAGE Publications,2020,88434,36539,13.8,3.5
+SAGE Publications,2021,89938,41840,15.5,4.3
+SAGE Publications,2022,87550,42894,16.3,6.0
+SAGE Publications,2023,83796,50595,20.1,5.6
+SAGE Publications,2024,85850,57073,22.2,5.2
+SAGE Publications,2025,89493,65078,24.2,5.5
+Springer Nature,2018,301493,87376,9.7,0.2
+Springer Nature,2019,318390,229902,24.1,86.2
+Springer Nature,2020,349307,544011,51.9,94.8
+Springer Nature,2021,389476,620152,53.1,93.4
+Springer Nature,2022,398832,560285,46.8,92.6
+Springer Nature,2023,402079,551980,45.8,91.3
+Springer Nature,2024,467986,581462,41.4,90.1
+Springer Nature,2025,538633,588180,36.4,87.5
+Taylor & Francis,2018,136309,20695,5.1,0.1
+Taylor & Francis,2019,151426,27578,6.1,0.4
+Taylor & Francis,2020,156452,52525,11.2,0.6
+Taylor & Francis,2021,157912,68761,14.5,0.5
+Taylor & Francis,2022,145461,81419,18.7,0.2
+Taylor & Francis,2023,139747,98126,23.4,0.3
+Taylor & Francis,2024,150532,108412,24.0,0.9
+Taylor & Francis,2025,165401,125734,25.3,9.0
+Wiley,2018,204448,40623,6.6,0.1
+Wiley,2019,210792,64745,10.2,24.0
+Wiley,2020,230681,109463,15.8,38.2
+Wiley,2021,231441,134089,19.3,43.7
+Wiley,2022,225115,154439,22.9,47.6
+Wiley,2023,228840,177412,25.8,49.4
+Wiley,2024,246805,224137,30.3,50.7
+Wiley,2025,273867,244360,29.7,52.3

@@ -696,7 +696,7 @@ WHERE REGEXP_CONTAINS(LOWER(u.url), r'bsky\.(app|social)')</code></pre>
   </div>
 
   <div class="panel" id="panel-prompts" role="tabpanel" aria-labelledby="tab-prompts" hidden>
-    <nav class="postnav" aria-label="Sessions"><a href="#prompts" data-sess="release">The 2026 release: dashboard and blog</a><a href="#prompts-nsw" data-sess="nsw">NSW universities follow-up</a><a href="#prompts-mdpi" data-sess="mdpi">MDPI follow-up</a></nav>
+    <nav class="postnav" aria-label="Sessions"><a href="#prompts" data-sess="release">The 2026 release: dashboard and blog</a><a href="#prompts-nsw" data-sess="nsw">NSW universities follow-up</a><a href="#prompts-mdpi" data-sess="mdpi">MDPI follow-up</a><a href="#prompts-pr" data-sess="pr">Peer review registration</a></nav>
     <div class="pr">
       <header id="prHead"></header>
       <div class="pr-controls" role="toolbar" aria-label="Filter the history">
@@ -969,7 +969,7 @@ if (window.Chart) {
 } else {
   document.querySelectorAll(".canvas-wrap").forEach(w => { w.style.height = "auto"; w.innerHTML = '<p class="notes">The chart library did not load. The tables on this page carry the same figures.</p>'; });
 }
-// Tabs: #blog, #blog-nsw, #blog-aff and #blog-mdpi open a post, #prompts, #prompts-nsw and #prompts-mdpi a prompt history; any other hash (a dashboard section) opens the dashboard and scrolls to it.
+// Tabs: #blog, #blog-nsw, #blog-aff and #blog-mdpi open a post, #prompts, #prompts-nsw, #prompts-mdpi and #prompts-pr a prompt history; any other hash (a dashboard section) opens the dashboard and scrolls to it.
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 function show(id, focus) {
   tabs.forEach(t => { const on = t.id === id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
@@ -985,7 +985,7 @@ tabs.forEach((t, i) => {
 });
 let post = "blogText";
 const POST_HASH = { blogText: "blog", blogNsw: "blog-nsw", blogAff: "blog-aff", blogMdpi: "blog-mdpi" };
-const SESS_HASH = { release: "prompts", nsw: "prompts-nsw", mdpi: "prompts-mdpi" };
+const SESS_HASH = { release: "prompts", nsw: "prompts-nsw", mdpi: "prompts-mdpi", pr: "prompts-pr" };
 function showPost(id) {
   post = id;
   document.querySelectorAll(".post").forEach(a => a.hidden = a.id !== id);
@@ -1004,7 +1004,9 @@ const SESS = {
   nsw: { eyebrow: "Prompt history · 10 November 2026", title: "How the NSW universities post was made", span: "about an hour",
     lede: "From “broaden the Sydney work” to the three-snapshot network, the NSW post and its LinkedIn version. It reused the staff definition and network method from a Sydney-only analysis earlier in the same session." },
   mdpi: { eyebrow: "Prompt history · 3–4 December 2026", title: "How the MDPI post was made", span: "an afternoon and a morning",
-    lede: "From “drill into the ORCID statements made by MDPI” to the analysis, a draft page shaped by comments, this post and its LinkedIn carousel. It reused the institutional-systems tables from the affiliations post." }
+    lede: "From “drill into the ORCID statements made by MDPI” to the analysis, a draft page shaped by comments, this post and its LinkedIn carousel. It reused the institutional-systems tables from the affiliations post." },
+  pr: { eyebrow: "Prompt history · 12–24 December 2026", title: "How the peer review post was made", span: "an evening, a morning and a return visit",
+    lede: "From “benchmarking ORCID Peer Review assertions” to a draft post on how publishers register peer review: the benchmark, review rounds, shared identifiers and a check against submissions, shaped by comments on the draft." }
 };
 let sess = "release", prFilter = "all";
 function prApply() { document.querySelectorAll("#prLog .pr-turn").forEach(li => li.hidden = prFilter !== "all" && li.dataset.kind !== prFilter); }

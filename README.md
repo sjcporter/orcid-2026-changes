@@ -36,6 +36,7 @@ A comparison of the ORCID Public Data File 2026 (snapshot of 14 October 2026) wi
 | `docs/index.html`, `docs/img/` | The built dashboard and the images its NSW post uses |
 | `blog/post.md` | The blog post |
 | `nsw/` | The NSW universities follow-up: queries, scripts, outputs and pictures |
+| `peerreview/` | Draft post on how publishers register peer review: queries, scripts, aggregate outputs and the post source |
 
 ## Reproducing
 

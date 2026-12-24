@@ -1298,5 +1298,587 @@
 "other": 111
 },
 "minutes": 50
+},
+"pr": {
+"turns": [
+{
+"date": "2026-12-12",
+"ts": "21:26",
+"kind": "prompt",
+"label": null,
+"user": "For this weeks post, I want to look at benchmarking ORCID Peer Review assertions. ORCID have begun an intitiative to make peer review assertions opt out rather than opt in. Whilst this initiative will unfold over the next year, can we benchmark today what percentage of peer reviews are currently open assertions. Lets make the following assumptions. 1) that any peer reviewed paper has two peer reveiews. 2) the number of peer reviews on a persons record should account for double assertions made directly by the publisher as well as publons. 2) we can get a count of the number of peer reviewed articles from Dimensions-ai.data_analytcs.publications document classification type =  Peer Reveiw  (or the all caps equivalent). Lets benchmark the major publishers, then look for any journals that but the trend towards fully open peer review today.  \n\nYou will first need me to login to google bigquery",
+"ncom": 0,
+"mins": 0.2,
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 0
+},
+"notes": 0,
+"reply": "Before I can query anything, please log in to BigQuery by typing `! gcloud auth login`.\n\nHere's how I plan to build the benchmark, so you can correct it while you log in:\n\n1. **Expected reviews.** For each publisher, I'll count peer-reviewed articles in Dimensions and multiply by 2, per your first assumption. I'll use `dimensions-ai.data_analytics.publications`, filtering on the document classification \"peer review\" in whichever capitalisation the table uses. I'll check the field name and its values first.\n2. **Open review assertions.** These are the peer review items on public ORCID records. ORCID groups each review by journal ISSN, and I'll use that ISSN to attach the review to a journal and publisher in Dimensions.\n3. **Double assertions.** When the publisher's own integration and Publons/Web of Science both report a review, it should count once. I'll match these the way I did for MDPI, on reviewer, ISSN and completion year. Because ORCID doesn't name the manuscript, this is the only match available, so the deduplication is approximate.\n4. **Benchmark.** Open assertions ÷ expected reviews, by publisher and by year. I'll compare a review's completion year with the article's publication year, over a recent window such as 2020–2025, and look at the newest year separately.\n5. **Journals already near fully open.** I'll look for journals at or close to 100%, and set a minimum size so small journals don't top the list by chance.\n\nThree caveats will apply throughout:\n- Only reviews on public records are visible, so the percentages are a minimum.\n- A review is usually completed a year or so before the article is published, so I'll present it as a ratio over the same years, not a match of individual papers.\n- Two reviews per paper probably understates the true number, which pushes the percentages up.\n\nOnce you've logged in, I'll check the Dimensions fields and dry-run every query before running it.",
+"images": []
+},
+{
+"date": "2026-12-12",
+"ts": "21:26",
+"kind": "action",
+"label": "Ran in the terminal",
+"user": "! gcloud auth login",
+"ncom": 0,
+"mins": 2.2,
+"work": {
+"bq": 10,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 1
+},
+"notes": 1,
+"reply": "The Dimensions journal table has 126k journals and 26.7M peer-reviewed articles for 2020–2025. Next I'll attach each ORCID review to its journal and remove double assertions.",
+"images": []
+},
+{
+"date": "2026-12-12",
+"ts": "21:29",
+"kind": "prompt",
+"label": null,
+"user": "make sure to match on both issn and essn",
+"ncom": 0,
+"mins": 2.8,
+"work": {
+"bq": 7,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 1
+},
+"notes": 0,
+"reply": "I have a first benchmark, and both ISSN and eISSN are now in the match. Your ISSN point turned up a bug in my journal table: every journal without a print ISSN, so every online-only journal, had dropped out. With all four ISSN fields from Dimensions and the bug fixed, 97.8% of ORCID review items match a journal, up from 74%. Most of the rest are Review Commons items, which have no ISSN.\n\n**Overall, 2020–2025:** 18.3M open peer review assertions against 53.3M expected reviews (2 × 26.7M peer-reviewed articles), or **34%**. Removing reviews reported both by the publisher and by Web of Science takes out 1.31M duplicates.\n\n**By publisher, 2020–2025**\n\n| Publisher | Peer-reviewed articles | Open reviews | % of expected | Mainly reported by |\n|---|---|---|---|---|\n| Elsevier | 3.97M | 6.60M | 83% | its own integration (92%) |\n| Springer Nature | 2.47M | 3.45M | 70% | its own integration (92%) |\n| MDPI | 1.47M | 1.92M | 65% | its own integration (57%) |\n| Wiley | 1.27M | 1.04M | 41% | half its integration, half Web of Science |\n| Taylor & Francis | 0.81M | 0.54M | 33% | Web of Science (98%) |\n| IEEE | 0.50M | 0.58M | 57% | Web of Science (~100%) |\n| SAGE | 0.48M | 0.29M | 31% | Web of Science (95%) |\n| Frontiers | 0.47M | 0.06M | 7% | Web of Science |\n| ACS | 0.40M | 1.29M | 162% | its own integration |\n| OUP | 0.34M | 0.21M | 31% | mixed |\n| PLOS | 0.12M | 0.29M | 118% | its own integration |\n\n**Two groups stand out:**\n- **Publishers with their own integration** (Elsevier, Springer Nature, ACS, PLOS, MDPI) are already at 56–174% of expected each recent year. Elsevier went from 12% to 174% after its feed started in 2023. For these publishers, assertions already behave much as opt-out would.\n- **Publishers that rely on Web of Science**, where the reviewer opts in through Publons, sit between 6% and 69%: Frontiers 6%, Taylor & Francis 42%, SAGE 39%, IEEE 69% in 2025. These are where ORCID's move to opt-out has the most room to change things.\n\n**The \"2 reviews per paper\" assumption breaks down.** Ratios above 100% show that publisher integrations assert reviews of rejected manuscripts and probably each review round, but the denominator counts only published papers. The ratio goes up to 17 reviews per published article at European Heart Journal, which rejects most of what it receives. So for integration publishers the percentage is a measure of reviewing load, not the share of reviews made open. I'd present it as \"open assertions per expected review\" and treat 100% as roughly saturated, not as a ceiling. I couldn't detect review rounds, because the review identifiers are opaque UUIDs.\n\n**Journals at or near fully open in 2024–2025** (2,923 journals with at least 500 peer-reviewed articles)\n- 900 are at 100% or more of expected: 618 are Elsevier's, 134 Springer Nature's, 49 ACS's, and 23 Wiley's.\n- The highest are mostly high-rejection journals:\n  - European Heart Journal: 17 reviews per published article\n  - Engineering Applications of Artificial Intelligence: 12.8\n  - European Journal of Cardio-Thoracic Surgery: 12.3\n\n  Almost all of their reviews (97–100%) come from the publisher's integration.\n- At the other end, 634 journals (22%) have no open review assertions at all.\n\n**Other things I found:**\n- No peer review on ORCID is added by researchers themselves. Only member organisations can write peer review items, so every review arrives through an integration or through Web of Science.\n- \"Peer-reviewed article\" here means Dimensions' RESEARCH_ARTICLE and REVIEW_ARTICLE journal articles. Dimensions has no \"peer review\" document type.\n- A review counts in the year it was completed, and an article in the year it was published.\n- Only public records are visible, so the open counts are a minimum.\n\n**Files:** the SQL and CSVs are in `analysis/peerreview/`: `pr_items.sql`, `dim_journals.sql`, `pr_dedup.sql`, `pr_publishers.sql`, `pr_publisher_years.sql` and `pr_journals.sql`. They build three sandbox tables, `pr_items_2026`, `pr_dim_journals` and `pr_dedup_2026`. The largest scan was 8.6 GB, for the Dimensions journal table.\n\nTo make \"fully open\" more meaningful, I could rank journals by the share of their reviewers who have any assertion, or compare each Web of Science-only publisher with the integration publishers in the same subject.",
+"images": []
+},
+{
+"date": "2026-12-12",
+"ts": "21:33",
+"kind": "prompt",
+"label": null,
+"user": "how are you calculating reviews per published article?",
+"ncom": 0,
+"mins": 0.2,
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 0
+},
+"notes": 0,
+"reply": "It's a simple ratio for each journal over 2024–2025, taken from `pr_journals.sql`:\n\n**Reviews per published article = open ORCID reviews ÷ peer-reviewed articles**\n\n**The top line (open ORCID reviews)** counts:\n- every peer review item on a public ORCID record whose completion year is 2024 or 2025,\n- attached to the journal through the ISSN in the review's group ID. That ISSN is matched against the journal's print ISSN, eISSN, source ISSN and source eISSN in Dimensions. If an ISSN belongs to more than one Dimensions journal, the review goes to the one with the most articles.\n- with double assertions removed. For each reviewer, journal and year, I count each source's items separately and keep the largest. So 3 items from the publisher and 2 from Web of Science count as 3 reviews, not 5.\n\n**The bottom line (peer-reviewed articles)** is the Dimensions publications for that journal with type `article` and classification RESEARCH_ARTICLE or REVIEW_ARTICLE, published in 2024 or 2025.\n\n**The percentage of expected reviews** is the same top line divided by 2 × articles. So the 17 reviews per article at European Heart Journal gives 844%.\n\n**Why the ratio can run so high** (none of this is checked yet):\n1. **Reviews of rejected manuscripts.** These are on reviewers' records, but the papers never appear in the article count. This is probably the main reason at high-rejection journals like European Heart Journal.\n2. **Review rounds.** If the integration writes a separate item for each round (first submission, R1, R2), one paper produces several reviews. I couldn't test this, because the identifiers are opaque UUIDs.\n3. **Timing.** A review completed in late 2025 is often for a paper published in 2026, which is outside the article window. Over two years this mostly cancels out.\n4. **ISSN collisions or a narrow article count.** If a journal's ISSN also covers another title, or Dimensions classes some of its papers differently, the numbers won't line up. This could inflate individual journals more than the publisher totals.\n5. **What deduplication doesn't remove.** It only catches a review reported twice for the same reviewer, journal and year. A reviewer who genuinely reviewed three papers for one journal in a year correctly counts as 3. But if Web of Science and the publisher reported the same reviews in different years, both copies would survive.\n\nI'd check the top journals before they go in the post. For European Heart Journal, that means looking at items per reviewer per year, how many items come from each source, and whether the ISSN matches only that journal. That would show whether the 17 is real reviewing load or comes from points 2 or 4. Shall I run it?",
+"images": []
+},
+{
+"date": "2026-12-12",
+"ts": "21:37",
+"kind": "prompt",
+"label": null,
+"user": "I don't think ORCID workflows support review rounds. you can check their documentation.\n\n\nI didn't even consider rejected reviews, but it makes sense that they would be there also.  In that case, that are the list of journals with the highest rejection rates?",
+"ncom": 0,
+"mins": 0.9,
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 6
+},
+"notes": 0,
+"reply": "You're right about rounds. ORCID's documentation says a peer review item records the review activity, not what was reviewed. Each review has its own identifier, and reviews that share an identifier are grouped together, which stops the same review being recorded twice ([peer review workflow](https://info.orcid.org/documentation/workflows/peer-review-workflow/)). The page doesn't mention rounds or revisions. It also confirms the rejected-manuscripts point: the organisation asks to post a review \"once the review has been completed\", with nothing about the editorial decision ([support article](https://support.orcid.org/hc/en-us/articles/360006971333-Peer-Reviews)). So reviews of rejected manuscripts should be on records. The documentation doesn't ask for the outcome, and the 2026 file doesn't contain it.\n\n**There's no rejection data in either dataset.** But if each review item is one reviewer's review of one manuscript, we can estimate rejection after review:\n\n- **Manuscripts reviewed per published article** = reviews per article ÷ 2 reviewers per manuscript.\n- **Implied rejection after review** = 1 − 1 ÷ manuscripts reviewed per article.\n\nI only used the 1,078 journals where at least 90% of reviews come through the publisher's own integration, so their counts are close to complete. Journals that depend on Web of Science only show the reviewers who opted in, so they would look as if they reject almost nothing.\n\n**Journals with the highest implied rejection after review, 2024–2025** (at least 500 peer-reviewed articles)\n\n| Journal | Publisher | Articles | Manuscripts reviewed per article | Implied rejection after review |\n|---|---|---|---|---|\n| European Heart Journal | OUP | 599 | 8.4 | 88% |\n| Engineering Applications of Artificial Intelligence | Elsevier | 4,955 | 6.4 | 84% |\n| European Journal of Cardio-Thoracic Surgery | OUP | 644 | 6.1 | 84% |\n| International Journal of Plasticity | Elsevier | 524 | 4.9 | 80% |\n| European Journal of Preventive Cardiology | OUP | 566 | 4.6 | 78% |\n| Computers & Electrical Engineering | Elsevier | 1,465 | 4.6 | 78% |\n| Energy Strategy Reviews | Elsevier | 705 | 4.5 | 78% |\n| Information Processing & Management | Elsevier | 648 | 4.3 | 77% |\n| Journal of Retailing and Consumer Services | Elsevier | 806 | 4.1 | 76% |\n| ISA Transactions | Elsevier | 1,033 | 4.0 | 75% |\n| Biomedical Signal Processing and Control | Elsevier | 2,640 | 4.0 | 75% |\n| Measurement | Elsevier | 4,267 | 3.8 | 74% |\n| Rheumatology International | Springer Nature | 514 | 3.6 | 72% |\n\nThe full list is in `implied_rejection.csv`.\n\n**What this measures and what it doesn't:**\n- **It excludes desk rejection.** Manuscripts rejected without review never produce a review, so the true overall rejection rate is higher. EHJ's published acceptance rate is in single figures, which fits 88% rejection after review on top of desk rejection.\n- **It underestimates.** Reviewers without a public ORCID record, or who decline the publisher's request, aren't counted. A journal with complete coverage would look even more selective.\n- **The figures depend on assuming two reviewers per manuscript.** With three reviewers, EHJ's 8.4 manuscripts per article becomes 5.6, and its implied rejection falls from 88% to 82%. The order of journals doesn't change.\n- **Publishers are uneven.** Elsevier fills the list because its integration covers almost every journal, so its numbers are the most complete. Publishers without an integration can't be estimated this way at all.\n- **One possible distortion:** a manuscript rejected by one journal and then transferred within the same publisher gets reviewed again. This could add to the count for publishers that run transfer systems.\n\nFor the post, this turns the \"more than 100%\" problem into a finding: in journals with full integrations, a reviewer's ORCID record shows much more reviewing than the published literature would suggest, because most of what reviewers review is never published in that journal.\n\nThe script is `analysis/peerreview/implied_rejection.py`. It works from the CSV I already had, so it ran no new BigQuery query.\n\nSources:\n- [Peer Review workflow – ORCID](https://info.orcid.org/documentation/workflows/peer-review-workflow/)\n- [Peer Reviews – ORCID Support](https://support.orcid.org/hc/en-us/articles/360006971333-Peer-Reviews)",
+"images": []
+},
+{
+"date": "2026-12-12",
+"ts": "21:40",
+"kind": "prompt",
+"label": null,
+"user": "How do these figures relate to reported rejection rates for these journals if they are indeed published?",
+"ncom": 0,
+"mins": 0.8,
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 8
+},
+"notes": 0,
+"reply": "Mostly they can't be checked yet: of the journals at the top of my list, only European Heart Journal has a published acceptance rate, and that one doesn't fit my estimate well.\n\n**European Heart Journal** is the only journal with an official figure:\n- A 2012 ESC editorial said submissions had passed 3,500 a year and acceptance had fallen to about 12% ([ESC journal family editorial](https://pmc.ncbi.nlm.nih.gov/articles/PMC3760551/), [30th anniversary editorial](https://www.researchgate.net/publication/45650792_Editorial_Happy_birthday_European_Heart_Journal_In_30_years_from_Cinderella_to_centre_stage)).\n- More recent estimates of 8–15% come from commercial guides, not from the journal ([Manusights](https://manusights.com/journals/european-heart-journal)). One of them claims about 70% desk rejection, which I couldn't verify.\n- A directory says the journal no longer publishes a rate ([journalmetrics.org](https://www.journalmetrics.org/journal/european-heart-journal)).\n\n**The other journals publish nothing I could find.**\n- Engineering Applications of Artificial Intelligence, the European Journal of Cardio-Thoracic Surgery, the International Journal of Plasticity, the European Journal of Preventive Cardiology, Measurement, Biomedical Signal Processing and Control and ISA Transactions all lack an acceptance rate on their publisher pages.\n- Third-party sites list the figure as \"not published\" or show placeholders.\n- EAAI's page says papers that break its formatting rules are desk-rejected, but not how often ([Elsevier](https://shop.elsevier.com/journals/engineering-applications-of-artificial-intelligence/0952-1976)).\n\n**How European Heart Journal compares with my estimate.** I estimated 88% rejection after review. That's close to the reported overall rejection (88–92%), but it should be much lower, because desk-rejected papers are never reviewed. Here's the arithmetic:\n\n| | Reported figures | What ORCID shows (2024–25) |\n|---|---|---|\n| Submissions a year | about 3,000–3,500 | (not visible) |\n| Published research articles a year | about 300 (Dimensions) | about 300 |\n| If about 70% are desk-rejected | about 1,000 manuscripts reviewed a year | |\n| Reviews a year at 2 reviewers per manuscript | about 2,000 | **about 5,050** |\n| Reviews a year at 3 reviewers per manuscript | about 3,000 | **about 5,050** |\n\nSo ORCID shows **1.7–2.5 times more reviews than the reported figures predict**, even before counting reviewers who have no public ORCID record. Possible explanations, roughly from most to least likely:\n\n1. **Each re-review is its own item.** You're right that ORCID has no concept of rounds. But in Editorial Manager each invitation to review a revision is a separate completed review with its own identifier, so it would arrive in ORCID as a separate item. \"No rounds in the ORCID model\" may still mean one item per round in practice.\n2. **More reviewers per paper.** A top cardiology journal may use three or more reviewers, plus a statistical reviewer.\n3. **The desk-rejection figure is wrong.** If far fewer papers are desk-rejected than 70%, more are reviewed. The 70% figure is unverified.\n4. **Records from other ESC journals.** If EHJ's ISSN is attached to reviews for sister journals such as EHJ Case Reports, the count would be too high. I haven't checked this.\n\n**This can be tested in the data.** If revision rounds are separate items, the same reviewer will have pairs of reviews for the same journal completed a few weeks or months apart. Unrelated manuscripts would be spread more evenly through the year. My review table only stores the completion year, so I'd need to rebuild it with month and day, which means scanning the review section of the ORCID file again (about 3.5 GB). The test would show whether \"reviews per published article\" measures rejection, rounds or both.\n\nShall I run it? Until then, I wouldn't present the implied rejection rates as rejection rates in the post.\n\nSources:\n- [Welcome to the ESC journal family – PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC3760551/)\n- [Happy birthday European Heart Journal – ResearchGate](https://www.researchgate.net/publication/45650792_Editorial_Happy_birthday_European_Heart_Journal_In_30_years_from_Cinderella_to_centre_stage)\n- [European Heart Journal guide – Manusights](https://manusights.com/journals/european-heart-journal)\n- [European Heart Journal – journalmetrics.org](https://www.journalmetrics.org/journal/european-heart-journal)\n- [Engineering Applications of Artificial Intelligence – Elsevier](https://shop.elsevier.com/journals/engineering-applications-of-artificial-intelligence/0952-1976)\n- [International Journal of Plasticity – journalmetrics.org](https://www.journalmetrics.org/journal/international-journal-of-plasticity)\n- [European Journal of Cardio-Thoracic Surgery – About](https://academic.oup.com/ejcts/pages/About)\n- [European Journal of Preventive Cardiology – About](https://academic.oup.com/EURJPC/pages/About)",
+"images": []
+},
+{
+"date": "2026-12-12",
+"ts": "21:42",
+"kind": "prompt",
+"label": null,
+"user": "yes, run the review rounds test",
+"ncom": 0,
+"mins": 2.2,
+"work": {
+"bq": 4,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 1
+},
+"notes": 1,
+"reply": "**Revision rounds explain only a small part of European Heart Journal's high count.** The test also showed that my article count is too small, which is a bigger problem.\n\n**1. How I had to time the reviews.** Few publishers send the completion date beyond the year:\n- MDPI sends full dates, and OUP sends the month on 96% of items.\n- Elsevier sends a full date on 4%, and Springer Nature, ACS and Web of Science send none.\n\nSo I timed each review by the date it was written to ORCID instead. For each reviewer, I put their 2024–2025 integration reviews in that order and measured how often the next review is for the same journal, by the gap between the two.\n\n**2. The results.** A share of the next review being for the same journal:\n\n| Gap to next review | 1–7 days | 15–28 days | 29–56 days | 57–91 days | 92–182 days | 183–365 days | over a year |\n|---|---|---|---|---|---|---|---|\n| Elsevier | 21% | 37% | 50% | **52%** | 46% | 36% | 30% |\n| OUP | 46% | 53% | 59% | **60%** | 56% | 46% | 41% |\n| European Heart Journal | 34% | 46% | 47% | **51%** | 51% | 42% | 47% |\n| ACS | 13% | 19% | 23% | 28% | 31% | 31% | 26% |\n| MDPI | 20% | 21% | 18% | 16% | 13% | 11% | 8% |\n| Springer Nature | 2% | 7% | 40% | 42% | 41% | 39% | 30% |\n\n**3. What it shows:**\n- **Elsevier and OUP have a hump at one to three months.** That's when revisions come back, so it fits a reviewer re-reviewing the same manuscript and each round arriving as a separate item. Measured against the long-gap share, the extra pairs are roughly 5–10% of items, so rounds exist but are small.\n- **European Heart Journal's hump is mild.** It can't account for 1.7–2.5 times more reviews than the published figures predict.\n- **ACS and MDPI show no hump.** MDPI's share falls steadily with the gap, which looks like ordinary reviewer habit, with no sign of rounds.\n- **For Springer Nature and PLOS the test doesn't work.** Almost no consecutive pairs fall at the same journal within four weeks, which suggests they write reviews to ORCID in batches rather than as each one is completed.\n\n**4. The checks on European Heart Journal:**\n- **The reviews are clean.** All 10,064 of its 2024–2025 review items come through one ISSN and OUP's Editorial Manager integration, from 2,921 reviewers. No other journal's reviews are mixed in.\n- **The article count is too small.** In 2024–2025, Dimensions has 465 research articles and 134 review articles for EHJ. My count included only those. But the journal also published 410 articles with no classification, 572 editorials and 357 other items, and many of those are probably peer reviewed too, for example research letters.\n\nIf the 410 unclassified articles are added, EHJ has 17 reviews per article under my original count and 10 with the unclassified ones added. Adding the editorials as well brings it to about 6, which is much closer to the published acceptance figures.\n\n**5. What this changes in the benchmark.**\n- **Unclassified articles.** Across Dimensions, about 4.5M journal articles from 2020–2025 (around 15%) have no classification. My count of peer-reviewed articles left them all out, so **every publisher and journal ratio is too high**.\n- **The likely explanations for the remaining gap**, in order:\n  1. articles missing from the count (unclassified, and probably some editorials and letters)\n  2. more than two reviewers per manuscript at top journals\n  3. less desk rejection than the unverified 70% figure\n  4. revision rounds, a smaller share.\n\n**What I suggest next:**\n- Rerun the benchmark counting unclassified journal articles as peer-reviewed, and show both versions so the effect is visible. That takes one rebuild of the Dimensions journal table, about 8.6 GB.\n- Drop the implied rejection rates from the post. Instead, say that ORCID review records capture reviews of rejected manuscripts, so assertions can exceed two per published paper.\n- Keep the rounds finding as a caveat: Elsevier and OUP probably record some revision reviews as separate items, adding roughly 5–10%.\n\nThe SQL and CSVs are in `analysis/peerreview/`: `pr_items_dated.sql`, `pr_rounds_test.sql` (with `pr_rounds_publishers.csv` and `pr_rounds_ehj.csv`), `ehj_check.sql` and `ehj_dim_types.csv`. They used one new sandbox table, `pr_items_dated_2026`. The largest scan was 2.9 GB.",
+"images": []
+},
+{
+"date": "2026-12-12",
+"ts": "21:47",
+"kind": "prompt",
+"label": null,
+"user": "yes, rerun with unclassified articles included.\nand research the journals to see if they have any guidance on how many peer reviewers. Could 3 be the more natural number to use?",
+"ncom": 0,
+"mins": 4.5,
+"work": {
+"bq": 4,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 4
+},
+"notes": 2,
+"reply": "**Yes, 3 reviews per published article is the better number.** Publisher policies say 2, but that's the minimum needed to accept a paper. The evidence on how many reviews are actually written points to about 3.\n\n**What publishers say**\n- **Most set two as a minimum:**\n  - Elsevier: \"at least two external and independent reviewers\"\n  - Taylor & Francis: \"a minimum of two independent expert referee reports\"\n  - MDPI: \"At least two review reports are collected for each manuscript\"\n  - BMJ, SAGE, IEEE, RSC and Frontiers also say at least two.\n  - European Heart Journal: submissions are \"typically sent to at least two reviewers\".\n- **PLOS ONE needs only one**, \"preferably two\".\n- **Several quote 2–3 or more as typical practice:**\n  - Nature: \"two or three referees\"\n  - Scientific Reports and Cell: 2–3\n  - Communications Biology: 3\n  - ACS: \"two to four reviewers per article submission\"\n  - The IEEE Computer Society recommends inviting at least three.\n- **Some medical journals add a statistical reviewer**, including NEJM and the European Journal of Cardio-Thoracic Surgery.\n- **Not found:** Wiley, OUP, The Lancet, JAMA, EAAI and the International Journal of Plasticity publish no number.\n\n**What the studies measure**\n- **Publons' Global State of Peer Review (2018)**, using ScholarOne data:\n  - It found **2.7 completed reviews per manuscript sent to review**.\n  - Its global model assumes **3 reviews per published paper** (two in the first round, one in the second) **and 2 per rejected paper**.\n- Other studies put reviewers per manuscript at **2.3–2.9**. They include a biomedical model (2.5 per round) and open-review medical journals (median 2). A Nature-family analysis reportedly gives 2.9, though I couldn't check that figure.\n- Publons ranks engineering, computer science and geosciences as the most review-intensive fields, and clinical medicine among the least. Chemistry sits at 2–3.\n\n**Our own data agrees.** For the 1,133 journals with near-complete publisher integrations, the median is **2.9 reviews per published article**, almost exactly Publons' figure of 3. One part doesn't fit, though. If reviews of rejected papers were fully counted, Publons' model would predict about 4–5 per published paper at a 50% acceptance rate. So even the integration journals probably miss a share of reviewers, through no public ORCID record or not opting in. A 3-reviewer benchmark is therefore slightly generous to publishers, not harsh.\n\n**With 3 reviews per published article (all articles, 2020–2025):**\n\n| | % of expected reviews that are open on ORCID |\n|---|---|\n| **All publishers** | **19.7%** |\n| ACS | 104% |\n| PLOS | 77% |\n| Elsevier | 54% |\n| Springer Nature | 45% |\n| MDPI | 44% |\n| IEEE | 38% |\n| Wiley | 24% |\n| Taylor & Francis | 20% |\n| SAGE | 19% |\n| OUP | 18% |\n| Frontiers | 4% |\n\nSo the headline would be: **about one in five peer reviews is openly asserted on ORCID today**. Coverage is near-complete where a publisher runs its own integration, and in single figures where reviewers have to opt in through Web of Science. On the journal side, 523 of 3,468 journals already reach 3 per article.\n\nI'd use 3 as the main figure, give 2 as a sensitivity check in the method section, and cite the Publons model as the reason. Shall I go ahead and build the post on that basis?\n\nI've also updated your status file for the peer review and Wei Wang work.\n\n**Sources**\n- [Elsevier special-issue ethics guidance](https://www.elsevier.com/subject/computer-science/special-issue-proposal/ethics-issues)\n- [Springer peer review policy](https://www.springer.com/cn/editorial-policies/peer-review-policy-process)\n- [Nature: getting published](https://www.nature.com/nature/authors/get_published/)\n- [Scientific Reports editorial process](https://www.nature.com/srep/about/editorial-process)\n- [Communications Biology referee guide](https://www.nature.com/commsbio/referees/guide-to-referees)\n- [Taylor & Francis: managing peer review](https://editorresources.taylorandfrancis.com/managing-peer-review-process/)\n- [MDPI editorial process](https://www.mdpi.com/editorial_process)\n- [Frontiers review decisions (2016)](https://www.frontiersin.org/news/2016/09/20/the-review-process-making-decisions-on-manuscripts)\n- [PLOS manuscript evaluation](https://explore.plos.org/editor-resources/manuscript-evaluation)\n- [ACS: what is peer review](https://axial.acs.org/publishing/what-is-peer-review)\n- [IEEE peer review process](https://journals.ieeeauthorcenter.ieee.org/submit-your-article-for-peer-review/about-the-peer-review-process/)\n- [IEEE Computer Society editor guidance](https://www.computer.org/publications/author-resources/peer-review/journals/editor)\n- [SAGE editorial independence](https://www.sagepub.com/journals/editorial-policies/editorial-independence-at-sage)\n- [IOP review process](https://publishingsupport.iopscience.iop.org/authoring-for-journals/review-process-journals)\n- [RSC: a closer look at peer review](https://rsc.org/journals-books-databases/author-and-reviewer-hub/authors-information/a-closer-look-at-peer-review)\n- [BMJ peer review process](https://authors.bmj.com/policies/peer-review-process/)\n- [European Heart Journal instructions](https://academic.oup.com/eurheartj/pages/General_Instructions)\n- [EJCTS author guidelines](https://academic.oup.com/ejcts/pages/Manuscript_Instructions)\n- [Cell: how journals choose reviewers](https://crosstalk.cell.com/blog/how-journals-choose-reviewers)\n- [Publons Global State of Peer Review 2018](https://publons.com/static/Publons-Global-State-Of-Peer-Review-2018.pdf)\n- [Kovanis et al. 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5104353/)\n- [Makarem et al. 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10249818/)",
+"images": []
+},
+{
+"date": "2026-12-12",
+"ts": "21:54",
+"kind": "prompt",
+"label": null,
+"user": "oh, another question. are hashes on peer reveiws unique, or are they shared with peer reveiwers that reviewed the same paper?",
+"ncom": 0,
+"mins": 0.7,
+"work": {
+"bq": 2,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 0
+},
+"notes": 0,
+"reply": "For almost every source the identifiers are unique to one reviewer: no identifier value appears on more than one ORCID record. A few small sources do share them. AIP Publishing's hashes look like one per manuscript.\n\n| Source | Identifier type | Identifier values | Values on more than one record |\n|---|---|---|---|\n| Elsevier | source-work-id (UUID) | 8.46M | **0** |\n| Springer Nature (Editorial Manager) | UUID | 3.12M | 1 |\n| ACS | ACS-yy-number | 1.90M | 0 |\n| MDPI | number | 1.06M | 0 |\n| Nature Publishing Group, Wiley, PLOS, OUP, BMJ | UUID | 0.1–0.6M each | 0 |\n| Web of Science (both clients) | other-id | 9.2M | 0.03% (2,887 values, on 2–7 records) |\n| **AIP Publishing** | 21-character hash | 125k | **25.9%** (32,259 values) |\n| **GEMS** | 21-character hash | 44k | **8.5%** |\n| F1000 | review DOI | 29k | 4.1% |\n\n**What the exceptions mean:**\n- **AIP Publishing.** 26% of its hashes appear on 2–6 different reviewers' records: 28,880 on two records, 3,039 on three and 340 on 4–6. The counts follow typical reviewer numbers, which suggests the hash is generated from the manuscript, not the individual review. Shares never reach 100% because co-reviewers without a public ORCID record can't appear.\n- **GEMS** follows the same pattern on a smaller scale.\n- **F1000.** Its shared DOIs probably come from jointly written review reports, where one report DOI is credited to each co-reviewer.\n- **Web of Science.** The few shared values are probably co-reviewed reports too, though at 0.03% they barely matter.\n\n**For our analysis:**\n- **Deduplication is unaffected.** I never matched on these identifiers, so the dedup didn't merge different reviewers who reviewed the same paper. Matching on them would have gone wrong only for AIP and GEMS.\n- **The big publishers don't let you link co-reviewers.** Elsevier, Springer Nature, ACS and the others issue a separate identifier per review. That fits ORCID's guidance that a review identifier shouldn't be traceable to the paper unless the review is open.\n- **AIP gives a small direct measurement of reviewers per manuscript.** Treating each hash as a manuscript, its 125k manuscripts show 1.3 reviewers each on average. That's a minimum, because it only counts reviewers with public ORCID records who opted in. If you take all of AIP's reviewers to be on ORCID, it implies that roughly a third to a half of AIP's reviewers appear. I haven't verified that the hash comes from the manuscript ID; that is inferred from the sharing pattern.\n\nThe query and results are `pr_id_sharing.sql` and `.csv` in `analysis/peerreview/`. The query scanned 3.0 GB.",
+"images": []
+},
+{
+"date": "2026-12-12",
+"ts": "22:22",
+"kind": "prompt",
+"label": null,
+"user": "ok, the AIP Publishing figures are really interesting. This means that we can potentially draw a peer review network. Also, we can calculate how often peer reveiwers of the same article are also coauthors.  We should also check to see if the AIP Publishing identifiers are within ORCID guidlines.",
+"ncom": 0,
+"mins": 4.1,
+"work": {
+"bq": 8,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 4
+},
+"notes": 2,
+"reply": "AIP's identifiers are per manuscript *version*, not per review, and that answers the earlier question about revision rounds. The co-reviewer network can be drawn. Co-reviewers of the same manuscript are **22 times more likely to be co-authors** than random reviewers of the same journal. There's also a guidelines problem, which needs thinking about before anything is published.\n\n**1. What AIP's identifiers are**\n- **They behave like manuscript identifiers.** Reviewers who share an identifier always share the journal (100%), and 97% share the completion year. Each reviewer's item is written to ORCID on a different day, as their own review is completed.\n- **A revision gets a new identifier.** 7,082 pairs of reviewers share more than one identifier. 99% of those repeats are at the same journal, and 85% fall within 90 days, peaking at 31–90 days. That's a revised manuscript going back to the same reviewers.\n- **So at AIP, each revision round is a separate review item on ORCID.** That's direct evidence of rounds. It supports the small rise we saw in the timing test for Elsevier and OUP, and it should go in the benchmark's caveats.\n\n**2. ORCID's guidance.** I'd call AIP outside the spirit of the guidance, rather than in breach of a firm rule.\n- **Uniqueness.** ORCID says the review identifier is \"a unique, preferably resolvable identifier provided by the source of the review itself\". AIP labels its identifiers as identifying the review itself, but they're shared between reviewers of the same submission.\n- **Privacy.** ORCID recommends that \"unless the review is openly available\", the identifier \"does not contain identifiable data\" that \"can be traced back to the subject of the review\". AIP's reviews aren't open: none has a review URL. The hash doesn't reveal the paper, but it does reveal **which anonymous reviewers reviewed the same manuscript**, and anyone with the public data file can see that.\n- This is a recommendation (\"we recommend\"), not a validation rule, so ORCID's API accepts the identifiers. Source: [ORCID peer review workflow](https://info.orcid.org/documentation/workflows/peer-review-workflow/).\n\n**3. The co-reviewer network** (AIP, 2020–2026)\n- 27,816 reviewers are linked to at least one co-reviewer, out of 46,809 AIP reviewers on ORCID. There are 32,350 distinct pairs.\n- **One large component holds 61% of them** (17,035 reviewers). The rest form 4,350 small groups, mostly pairs.\n- The median reviewer is linked to 1 other reviewer, the 90th percentile to 5, and the maximum to 49.\n- The clustering coefficient of the large component is 0.16.\n\n**4. Are co-reviewers also co-authors?** I counted a pair as co-authors if both ORCID records list the same DOI.\n\n| | Pairs where both list DOIs | Co-authors ever | Co-authors before the review | 3 or more shared papers |\n|---|---|---|---|---|\n| Co-reviewers of the same manuscript | 35,520 | **4.2%** (1,496) | **3.9%** | 868 |\n| Random pair, same journal and year | 35,250 | 0.19% (68) | 0.19% | 28 |\n\n- **The co-authorship almost always comes first:** 92% of the co-authoring pairs had published together by the review year.\n- **One explanation I can't yet rule out is shared reports.** Some systems let a reviewer add a co-reviewer, such as a supervisor and their student writing one report together, and both may be credited with the same identifier. That would produce exactly this pattern without any problem of independence. The other explanation is editors choosing two reviewers from the same group.\n- **The counts are per pair per round, so revision repeats count twice.** They inflate the co-reviewer and random rows in the same way, so the 22 times ratio should hold, but I'll recompute it on distinct pairs before it goes in the post.\n\n**5. Before any of this is published.** The network is made of anonymous reviewers. Even with only aggregate figures, the post would show that ORCID's public data can be used to link people who were promised anonymity. I'd suggest:\n- **Publish aggregates only.** No individuals, and no network picture that could be zoomed into names.\n- **Don't publish how to rebuild it.** Describe the finding, but leave out a ready-made method for reconstructing the network.\n- **Consider telling AIP and ORCID first.** It's a responsible-disclosure situation: it's easy for AIP to fix, by issuing an identifier per review, and ORCID may want to tighten the guidance.\n\nThat's your decision, especially given your Digital Science role. The pair table is in the sandbox (`aip_pairs_2026`), and an edge list is in the scratchpad (`aip_edges_private.csv`). Neither will go in the repo.\n\nThe SQL and aggregate CSVs are in `analysis/peerreview/`: `aip_items.sql`, `aip_hash_check`, `aip_pairs.sql`, `aip_repeat_pairs` and `aip_coauthor`. The largest scan was 8.4 GB, for the reviewers' DOIs.",
+"images": []
+},
+{
+"date": "2026-12-12",
+"ts": "22:30",
+"kind": "prompt",
+"label": null,
+"user": "ok, on Privacy if a reveiwer can be traced to a manuscript, the only thing that makes it an anonymous reveiw is if the manuscript id cannot be resolved to a paper. is this the case?",
+"ncom": 0,
+"mins": 1.2,
+"work": {
+"bq": 3,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 0
+},
+"notes": 1,
+"reply": "Within the public data, no: AIP's identifiers can't be resolved to a paper. But resolving to a paper isn't the only way anonymity can fail here.\n\n**Why they can't be resolved from ORCID**\n- **The format looks random.** Each identifier appears to be a 128-bit value, such as a hash or UUID, base64-encoded with the `+` and `/` characters removed. None decodes to readable text, and none has a recognisable structure.\n- **The values appear nowhere else.** I searched every work identifier and every other source's review identifiers in the 2026 file, about 14.7 GB, and found no matches.\n- **AIP gives no other link to the paper.** It writes no works to ORCID, its review items have no URL, and they carry no details of what was reviewed. Only AIP holds the key from identifier to manuscript.\n\nSo in your terms the reviews are still anonymous: the identifier can't be resolved to a paper.\n\n**What would weaken that**\n1. **A hash of the manuscript number could be reversed.** If the value is a fixed hash of the manuscript number, rather than a random UUID, then anyone who can guess the numbering scheme could try every candidate number. Manuscript numbers are short and sequential, so there wouldn't be many to try. I can't tell which it is from the format, and I haven't tried, because that would be an attempt to de-anonymise reviewers. Only AIP can say.\n2. **The identifier links reviewers to each other.** Even with the paper unknown, the public data shows that particular named researchers reviewed the same manuscript. If one of them is later identified as a reviewer of a specific paper, for example because they mention it or the journal switches to open review, the others are exposed too. ORCID's guidance seems aimed at this: the identifier shouldn't contain data \"that can be traced back to the subject of the review\".\n3. **Other details narrow it down.** Each item gives the journal, the completion year and the day it was written to ORCID. Combined with a co-reviewer pair's shared research area and the papers that journal published a few months later, that could narrow a manuscript to a small set of candidates. That would be an inference, not a lookup.\n\n**So**\n- **Resolving to a paper:** not possible from public data, unless the hash is a reversible hash of the manuscript number. That question goes to AIP.\n- **Keeping reviewers' identities from each other and the public:** this is already lost. Anyone with the data file can see which reviewers worked on the same submission, and that's the part that breaks ORCID's recommendation.\n- **For the post:** the finding stands, but it's a weakness in how AIP shares data rather than a leak of anonymised reviews. \"AIP's identifiers reveal who co-reviewed with whom\" is accurate. \"AIP's anonymised reviews can be traced to papers\" isn't supported.\n\nThe query and result are `aip_rid_elsewhere.sql` and `.csv` (no matches) in `analysis/peerreview/`. The 2,000-identifier sample used for the format check is in the scratchpad at `(scratchpad)/aip_rid_sample.csv`.",
+"images": []
+},
+{
+"date": "2026-12-12",
+"ts": "22:34",
+"kind": "prompt",
+"label": null,
+"user": "recompute the co-authorship ratio on distinct pairs",
+"ncom": 0,
+"mins": 0.5,
+"work": {
+"bq": 1,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 1
+},
+"notes": 0,
+"reply": "Counting each pair of reviewers once, so revision rounds no longer count twice, the ratio barely moves: co-reviewers are **22 times more likely** to be co-authors than random reviewers of the same journal.\n\n| | Distinct pairs | Both list DOIs | Co-authors ever | Co-authors by first co-review | 3+ shared papers |\n|---|---|---|---|---|---|\n| Co-reviewers of the same manuscript | 32,350 | 28,443 | **3.96%** (1,127) | **3.64%** (1,034) | 582 |\n| Random pair, same journal and year | 32,350 | 28,340 | 0.18% (52) | 0.18% (51) | 20 |\n\n- **The rates fall slightly from the per-round count**, from 4.2% to 4.0% for co-reviewers and from 0.19% to 0.18% for random pairs. So pairs who re-review revisions are a little more likely than average to be co-authors.\n- **92% of co-authoring pairs had published together by the year they first co-reviewed**, so the co-authorship mostly comes before the review rather than after.\n- **582 pairs share three or more papers.** These are close collaborators, not people who once shared a big author list.\n- **The pairs are unweighted:** each one counts as one pair however many manuscripts it reviewed together. The random partner is the one drawn for the pair's first shared identifier.\n\nThe same caveat still applies. Some of these may be one report written by two people, such as a supervisor and a student credited as co-reviewers, rather than two independent reviews. The data can't tell them apart. So for the post I'd describe it as \"co-reviewers are 22 times more likely than chance to be co-authors\". I wouldn't present it as evidence that editors pick conflicted reviewers.\n\n`aip_coauthor.sql` now counts distinct pairs, and its output is in `aip_coauthor.csv` in `analysis/peerreview/`. The query scanned 8.4 GB.",
+"images": []
+},
+{
+"date": "2026-12-12",
+"ts": "22:36",
+"kind": "prompt",
+"label": null,
+"user": "ok, now build the peer review blog post. It was going to be a simple blog post about benchmarking Peer Review, but now it needs to be one about different Peer Reveiw registration practices as detected in the data.... start with an artifact that I can comment on",
+"ncom": 0,
+"mins": 3.7,
+"work": {
+"bq": 3,
+"files": 1,
+"publish": 3,
+"browser": 0,
+"other": 2
+},
+"notes": 1,
+"reply": "I've drafted the post as a page you can comment on. It's now framed around the six registration practices the data shows, with the benchmark as the opening.\n\n(private draft)\n\n**How it runs**\n\n- **Opening:** about one in four reviews is open. In 2025 there were 5.07M open reviews against 6.10M peer-reviewed articles. That's 27.8% at three reviews per article, or 41.6% at two. A short box explains why it uses three, citing Publons' model and our median of 2.9.\n- **Practice 1, two routes:**\n  - Publisher integrations sit at or above 90% of expected: Elsevier, ACS and PLOS.\n  - Publishers that rely on Web of Science sit at 4–46%: Frontiers, SAGE, Taylor & Francis and IEEE.\n  - The trend chart shows when feeds started (Elsevier in 2023), Springer Nature falling from 53% to 36%, and Taylor & Francis's integration starting in 2025.\n- **Practice 2, rejected manuscripts:** a histogram of reviews per article for the integration journals, and the top journals at 10–13 reviews per published article.\n- **Practice 3, review rounds:** the same-journal timing chart, plus the AIP evidence that a revision gets a new identifier.\n- **Practice 4, dates:** most sources send the completion year only.\n- **Practice 5, identifiers:**\n  - Unique per review everywhere except AIP.\n  - AIP's identifiers can't be resolved to a paper, but they do link co-reviewers.\n  - Co-reviewers are co-authors 22 times as often as chance.\n- **Practice 6, double reporting:** 1.31M duplicates removed.\n- **Ending:** what an opt-out default changes, and what registration practice would need to standardise.\n\nEvery analysis has an expandable SQL panel, with the sandbox tables renamed `your-project.your_dataset`.\n\n**Decisions for you:**\n\n1. **The AIP section.** It reports aggregates only. I've withheld the SQL that builds the co-reviewer pairs, with a note saying why. If you want to tell AIP or ORCID before publishing, this section is the one to hold back.\n2. **Disclosure.** Dimensions is a Digital Science product, and the post uses it for the article counts. There's no disclosure line yet, the same open decision as on the affiliations post.\n3. **The headline.** It says \"about one in four\" (27.8%). If you'd rather lead with the 2020–2025 figure, that's 19.7%, about one in five.\n\nI haven't looked at the rendered page, so check the charts, especially the end labels on the line charts, which could overlap. The page is built from a template and the CSVs by `build.py` in `(scratchpad)/pr_post/`, so I'll make your comments' changes there and republish to the same link.",
+"images": []
+},
+{
+"date": "2026-12-13",
+"ts": "06:18",
+"kind": "comment",
+"label": "Reviews of rejected manuscripts are on the record",
+"user": "this practice observation needs to be above practice 2, and practice 2 needs to demonstrate that it has accounted for it",
+"ncom": 1,
+"mins": 1.6,
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 4,
+"browser": 0,
+"other": 5
+},
+"notes": 0,
+"reply": "I've made your change to the draft and republished it to the same link: the rounds section is now Practice 2, and the rejected-manuscripts section (now Practice 3) uses figures with re-reviews taken out.\n\n(private draft)\n\n**Practice 2: review rounds**\n- **Re-review estimate:** this section now estimates how much of each publisher's count is re-reviews of revisions. For each publisher I drew a baseline between the short-gap and long-gap shares of a reviewer's next review being for the same journal, and counted the same-journal pairs above it at 15–182 days.\n- **Results:** Elsevier about 8%, OUP 6%, ACS 0.9% and MDPI 0.8%.\n- **Publishers I couldn't test:** Springer Nature, Wiley and PLOS write reviews to ORCID in batches, so they can't be tested this way. The table says so, and their counts are left as recorded.\n- **Why the benchmark is unchanged:** a new paragraph explains that the benchmark keeps re-reviews, because its three reviews per article already includes a second round.\n\n**Practice 3: rejected manuscripts**\n- **Adjusted figures:** the histogram, median and top-journal table all use reviews per article with re-reviews removed.\n- **Median:** falls from 2.9 to 2.7 across the 1,133 integration journals. 342 of them belong to publishers I couldn't test and stay unadjusted, as the caption says.\n- **Top journals:** keep their places. EAAI goes from 12.7 to 11.7 and European Heart Journal from 10.0 to 9.4. The table shows both columns.\n\nThe adjustment script is `analysis/peerreview/rounds_adjust.py`, and it's now in the rounds section's SQL panel. I've replied on your comment thread and marked it resolved.",
+"images": []
+},
+{
+"date": "2026-12-13",
+"ts": "06:46",
+"kind": "comment",
+"label": "Two routes, two very different results",
+"user": "the chart below does not support that assertion. see mdpi for instance",
+"ncom": 1,
+"mins": 0.7,
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 3,
+"browser": 0,
+"other": 2
+},
+"notes": 0,
+"reply": "You were right about MDPI. The draft no longer says that having an integration means near-complete coverage, and I've republished it to the same link and resolved your thread.\n\n(private draft)\n\nThe changes:\n\n- **Section heading:** \"An integration does not guarantee coverage\", replacing \"Two routes, two very different results\".\n- **Opening paragraph:** it still describes the two routes. It now adds that what matters is how much of a publisher's reviewing its integration actually writes.\n- **Chart commentary:** this now splits integrations in two.\n  - Three write close to every review: Elsevier, ACS and PLOS, at or above 90% of expected.\n  - Four reach far less. In 2025, through their own feeds, MDPI covers about 23% of expected reviews, Springer Nature 32%, OUP 25% and Wiley 16%, with Web of Science adding more on top.\n- **New paragraph:** the data can't show why the partial feeds are partial. Reviewers may decline, only some journals may be connected, or reviews may be written only on request. An opt-out default could matter most in two places: the partial integrations and the Web of Science publishers.\n- **Opt-out section:** this now says that three publishers' integrations behave much like opt-out, not \"publishers with their own integrations\". The partial integrations are now listed as a second place where a default could close the gap.",
+"images": []
+},
+{
+"date": "2026-12-13",
+"ts": "09:02",
+"kind": "comment",
+"label": "When a feed starts, the numbers jump",
+"user": "I think this needs to be the first point as every analysis that follows needs to be adjusted for it",
+"ncom": 1,
+"mins": 1.6,
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 3,
+"browser": 0,
+"other": 7
+},
+"notes": 2,
+"reply": "Review rounds is now Practice 1, the first section after the introduction. Every figure after it has re-reviews removed. It's republished as version 4 at the same link, and I've resolved your thread: (private draft)\n\nThe automatic reply on your thread asked whether to show adjusted figures or keep the benchmark as recorded. I didn't wait for an answer. Adjusted figures are now the main numbers, with the recorded figure given once alongside.\n\n**What the adjustment changes:**\n\n- **Method:** Elsevier, OUP, ACS and MDPI have their integration reviews reduced by their estimated re-review shares (8.3%, 6.3%, 0.9% and 0.8%). Springer Nature, Wiley and PLOS write reviews in batches, so they can't be tested and stay as recorded. Web of Science reviews also stay as recorded. A new script, `analysis/peerreview/rounds_apply.py`, writes the adjusted figures to two new CSVs.\n- **2025 headline:** 26.5% (27.8% as recorded), or 39.7% at two reviews per article (41.6% as recorded). That is 4.84M distinct reviews, 80.0% through integrations. \"About one in four\" still holds.\n- **Elsevier, 2025:** 104% (113% as recorded). OUP's feed drops to about 24% of expected.\n- **\"Why three?\" box:** it now uses the adjusted median for complete integrations, 2.7 reviews per article. It also notes that on ORCID, reviews of rejected manuscripts fill most of the gap that second rounds fill in the Publons model.\n\n**Text changes:**\n\n- **Rounds section:** the AIP evidence now stands on its own instead of pointing ahead to Practice 5. It gives the 7,082 repeat pairs of reviewers: 99% at the same journal, 86% within 90 days.\n- **Linking paragraph:** a new one says the adjustment comes first because it changes what every later figure counts. It names which publishers are adjusted and says untested ones may be a little high.\n- **Rest of the post:** the intro, chart captions, SQL panels, the opt-out section (\"at or near expected\") and the method notes all mention the adjustment.\n- **Numbering:** coverage is now Practice 2 and rejected manuscripts stay Practice 3. Practices 4–6 keep their numbers.",
+"images": []
+},
+{
+"date": "2026-12-13",
+"ts": "09:42",
+"kind": "comment",
+"label": "Reviews created and completed in 2024–2025 through publishers' own integrations, timed by when they were written to ORCID,…",
+"user": "this graph is discontinous data so it shouldn't be lines",
+"ncom": 1,
+"mins": 0.5,
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 3,
+"browser": 0,
+"other": 2
+},
+"notes": 0,
+"reply": "I've redrawn the Practice 1 rounds chart as grouped bars and resolved your comment that the data is discontinuous: (private draft) (version 5).\n\nEach gap band (1–7 days up to 366+ days) now has one bar per publisher: Elsevier, OUP, ACS and MDPI. The chart has a legend and an x-axis label, and hovering a bar shows its value. I haven't checked the layout in a browser, so it's worth a quick look, particularly on a phone.",
+"images": []
+},
+{
+"date": "2026-12-24",
+"ts": "07:15",
+"kind": "prompt",
+"label": null,
+"user": "I'm struggling to come to terms with the impleication that all peer reviewers for Elsevier journals have an ORCID. can you find any policy shift or documentation on this?",
+"ncom": 0,
+"mins": 1.9,
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 5
+},
+"notes": 0,
+"reply": "No. Elsevier's own documentation says review deposit to ORCID is **opt-in**, so our data doesn't imply that every Elsevier reviewer has an ORCID record. The 104% comes from the denominator, which assumes three reviews per *published* article. That badly understates how much reviewing a high-rejection publisher does.\n\n**What Elsevier and Editorial Manager document**\n- **Rollout:** Elsevier announced ORCID review deposit in January 2023 and said it was \"gradually enabling this feature in EM for all our journals\" ([Elsevier Connect, 9 Jan 2023](https://www.elsevier.com/connect/recognition-innovation-enabling-peer-review-activity-integration-with-orcid)). This matches the 2023 jump in our data.\n- **Consent:** each reviewer is asked on the review form. A reviewer can make their answer the default for that journal. In the pilot, \"over 40% of reviewers agreed\" to have reviews sent to ORCID (same page).\n- **No journal-level pre-consent:** a journal can only set the question to \"No\" or \"Please Select\" by default, never \"Yes\". The question \"cannot be answered via proxy\" ([EM help](https://emhelp.editorialmanager.com/robohelp/Configure_ORCID_Peer_Review_Deposit.htm)).\n- **Not all journals:** the support page says a journal may have \"opted not to enable this functionality\" ([Elsevier support, updated Oct 2026](https://www.elsevier.support/publishing/answer/orcid-peer-review-deposit)).\n- **I found no policy requiring reviewers to have an ORCID iD.**\n\n**Why the ratio passes 100%**\n- **Volume:** Elsevier says it received 4.2 million submissions in 2025 and published 795,000 ([research integrity page](https://www.elsevier.com/about/research-integrity/rigorous-standards-and-processes)). Our Dimensions count for Elsevier in 2025 is 809k, so the article side checks out.\n- **Rough estimate (my assumptions):** say 40–50% of submissions are desk-rejected and the rest get about 2.7 reviews each. That is roughly 5.5–6.5M reviews, before revision rounds.\n- **Coverage:** against that, our 2.5M is about 40%, close to the pilot's opt-in rate.\n- **Reviewer cross-check:** our data has 862k distinct Elsevier reviewers across all years. Elsevier reports a pool of 1.7–1.9 million reviewers, so we see about half.\n\n**Two findings that support other sections of the post**\n- **Practice 1 (rounds):** EM has a \"Revision Review Policy\" setting. A journal can give one ORCID activity per submission or \"a separate ORCID Review Activity for each eligible individual review\". This is a documented, journal-level choice, and it explains why rounds show up at Elsevier and OUP (both on EM) and not elsewhere.\n- **Practice 4 (dates):** EM defaults the completion date to \"Year Only\", which explains Elsevier's 4.4% full-date rate.\n\n**What this means for the post**\nThe benchmark works for publishers with typical acceptance rates. For selective, high-volume publishers it overstates coverage. Elsevier's \"104%\" is really nearer 40% of the reviewing it does, so \"already behave much as an opt-out system would\" is wrong for Elsevier. This probably applies to ACS and PLOS too, though I haven't checked their figures.\n\nI'd fix this in three places:\n- Add a submission-based cross-check for publishers that publish submission counts.\n- Reword the \"near-complete feeds\" paragraph and the opening of the opt-out section.\n- Cite the EM settings in Practices 1 and 4.\n\nShall I make those edits to the draft?",
+"images": []
+},
+{
+"date": "2026-12-24",
+"ts": "07:21",
+"kind": "prompt",
+"label": null,
+"user": "yes, make those edits and check ACS and PLOS too",
+"ncom": 0,
+"mins": 6.9,
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 2,
+"browser": 0,
+"other": 14
+},
+"notes": 1,
+"reply": "I finished searching the whole disk, and the draft's template and build script aren't anywhere on the machine, so they really are lost. The live draft page still has all of this session's edits. Rebuilding the local source from it is on the status file's Next list.",
+"images": []
+},
+{
+"date": "2026-12-24",
+"ts": "09:22",
+"kind": "prompt",
+"label": null,
+"user": "ok -- you are aware there is a git repo?",
+"ncom": 0,
+"mins": 0.2,
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 1
+},
+"notes": 0,
+"reply": "Yes. `orcid-2026-changes` is the public repo, but the peer review draft was never in it. I don't have the history of why, but there's a reason to keep it out: the AIP section is sensitive and you haven't decided whether to tell AIP and ORCID first. I checked:\n\n- No peer review files are in any committed file, branch or stash.\n- The repo has the earlier posts and the shared `site/page_template.html`. Its checkout is still on the `mdpi-country-caveat` branch, which was merged in PR #8.\n\nSo the draft's template and `build.py` existed only in that session's temporary folder. I should have kept them somewhere durable from the start, such as `analysis/peerreview/post/` or a branch in the repo.\n\nTo recover, I'd rebuild the source from the live draft page into `analysis/peerreview/post/`, as a `template.html` with placeholders plus a `build.py` that reads the CSVs. It stays local until you decide on the AIP section. When you want the blog page, I'd port it to the repo's `site/build_page.py` pattern as `#blog-pr` on a new branch, with scrubbed SQL and aggregate CSVs only.\n\nShall I do the local rebuild now, or go straight to a repo branch?",
+"images": []
+},
+{
+"date": "2026-12-24",
+"ts": "09:23",
+"kind": "prompt",
+"label": null,
+"user": "yes do the local rebuild",
+"ncom": 0,
+"mins": 2.5,
+"work": {
+"bq": 0,
+"files": 2,
+"publish": 0,
+"browser": 0,
+"other": 3
+},
+"notes": 0,
+"reply": "I've rebuilt the draft's source in `analysis/peerreview/post/`, a durable project folder:\n\n- **`template.html`**: the full current text of the post, with placeholders where the charts, tables and numbers go, and markers for the SQL panels.\n- **`build.py`**: reads the CSVs in `analysis/peerreview/`, draws the charts and fills in the template. The rounds chart is now the grouped-bar version, and the new submissions table is filled from `submissions_check.csv`.\n- **`peer_review_registration.html`**: the built page, 77 KB.\n\nThe build runs cleanly. I spot-checked it against the live draft and the generated pieces match:\n\n- the headline figures (26.5%, 4,842,138 and 80.0%)\n- Elsevier's 104% bar and the first bar of the rounds chart\n- the histogram median (2.7 against 2.9) and the 342 unadjusted journals\n- the submissions table rows\n\nIt is not a byte-for-byte comparison of the whole page, because I couldn't save the live page to disk to diff it.\n\nOne small change: SQL panels with no queries now read \"SQL (1 script)\" rather than \"SQL (0 queries, 1 script)\". The live draft already shows it that way.\n\nFrom now on, changes go into the template, then a build, then a republish to the same link. I haven't republished, so the live draft is unchanged. The status file and memory now point to this folder.",
+"images": []
+},
+{
+"date": "2026-12-24",
+"ts": "09:53",
+"kind": "prompt",
+"label": null,
+"user": "republish it to the artifact",
+"ncom": 0,
+"mins": 0.4,
+"work": {
+"bq": 0,
+"files": 2,
+"publish": 3,
+"browser": 0,
+"other": 2
+},
+"notes": 0,
+"reply": "The draft is now updated from the rebuilt local source, at the same link: (private draft)\n\nThe content should match the previous version. The page itself has three small changes:\n\n- The build now writes a complete HTML page with its own doctype and viewport line. The old publishing tool used to add these itself.\n- The page has a short search description.\n- The server reported that it wraps the page in its own basic style. The page's own styles override it, so nothing should look different.\n\nFrom now on, edits go into `analysis/peerreview/post/template.html`. I then run `build.py` and update the draft from the page it builds.",
+"images": []
+},
+{
+"date": "2026-12-24",
+"ts": "09:57",
+"kind": "comment",
+"label": "Some publishers record each round of review",
+"user": "what does batch write mean in this context?",
+"ncom": 1,
+"mins": 0.5,
+"work": {
+"bq": 0,
+"files": 1,
+"publish": 3,
+"browser": 0,
+"other": 2
+},
+"notes": 0,
+"reply": "\"Batch writes\" means the publisher doesn't send each review to ORCID when it's completed. It sends a reviewer's completed reviews together, periodically. PLOS documents this: it posts reviews \"in batches at the end of each month\".\n\nThat's why Springer Nature, Wiley and PLOS can't be tested for review rounds:\n\n- The rounds test drops reviews written to ORCID on the same day.\n- The dates left are batch dates, not review dates, so the short gaps where re-reviews would show up are almost empty.\n- Under 5% of next reviews within a week are for the same journal (PLOS 0%, Springer Nature 2%).\n\nFor Springer Nature and Wiley this is inferred from that pattern alone; I haven't found documentation saying they batch.\n\nI've added the explanation, with the PLOS source, to the Practice 1 paragraph in the template. I rebuilt the page, updated the draft and replied in your thread: (private draft)\n\nThe thread is still open in case you want to follow up there.",
+"images": []
+},
+{
+"date": "2026-12-24",
+"ts": "10:00",
+"kind": "comment",
+"label": "The benchmark: about one in four reviews is open",
+"user": "estimated re-reviews",
+"ncom": 1,
+"mins": 0.3,
+"work": {
+"bq": 0,
+"files": 1,
+"publish": 4,
+"browser": 0,
+"other": 1
+},
+"notes": 0,
+"reply": "The benchmark paragraph now says \"with estimated re-reviews removed\". I changed it in the template, rebuilt the page and updated the draft, then replied in your thread and resolved it: (private draft)\n\nI changed only the sentence you commented on. Several captions and the method notes still say just \"re-reviews removed\", including the benchmark chart's own caption. I can change those to \"estimated\" as well if you want it to read the same throughout.",
+"images": []
+},
+{
+"date": "2026-12-24",
+"ts": "10:03",
+"kind": "comment",
+"label": "Three reviews per peer-reviewed article, re-reviews removed. Bars are capped at 120%. A review reported by both routes counts…",
+"user": "ratio of expected reviews for published articles",
+"ncom": 1,
+"mins": 0.3,
+"work": {
+"bq": 0,
+"files": 1,
+"publish": 3,
+"browser": 0,
+"other": 1
+},
+"notes": 0,
+"reply": "I've retitled the publisher chart in Practice 2 as you asked: \"Open reviews as a ratio of expected reviews for published articles, 2025, by publisher and route\". The change is in the template, and the draft is updated at the same link: (private draft)\n\nTwo other chart titles still say \"share of expected reviews\": the all-publishers benchmark chart and the by-year publisher chart. I've offered in your thread to change those to match, so I've left it open.",
+"images": []
+},
+{
+"date": "2026-12-24",
+"ts": "10:04",
+"kind": "comment",
+"label": "Three reviews per peer-reviewed article, re-reviews removed. Bars are capped at 120%. A review reported by both routes counts…",
+"user": "I don't think we can report percentages as peer reviews can be of rejected publications, and the baseline is only published.",
+"ncom": 1,
+"mins": 1.5,
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 3,
+"browser": 0,
+"other": 4
+},
+"notes": 0,
+"reply": "I've taken percentages out of the benchmark across the whole post, not just the chart you commented on. Every benchmark figure is now open reviews per published article. The draft is updated at the same link: (private draft)\n\n- **Headline:** 0.79 open reviews per published article in 2025, or 0.83 counting re-reviews as recorded. That is up from 0.17 in 2018. The section is now titled \"fewer than one open review per published article\".\n- **Charts:** all three benchmark charts now show reviews per article. The publisher chart has a dashed line at three per article as a reference only. In 2025, Elsevier is at 3.1, ACS 2.9, PLOS 2.7, IEEE 1.4, MDPI 1.3, Springer Nature 1.1 and Frontiers 0.1.\n- **Text:** a new paragraph explains why reviews per published article is not a coverage rate. The \"Why three?\" box is now \"What would a complete record show?\". The publisher, feed and opt-out paragraphs and the method notes use ratios throughout.\n\nThree kinds of percentage remain, none of them measured against published articles:\n\n- the share of reviews arriving through each route\n- the estimated re-review shares\n- the submissions cross-check, whose base is estimated total reviews, rejections included\n\nI've asked in your thread whether the cross-check should stay as a percentage or become a ratio too, so I've left it open.",
+"images": []
+},
+{
+"date": "2026-12-24",
+"ts": "10:06",
+"kind": "comment",
+"label": "Three reviews per peer-reviewed article, re-reviews removed. Bars are capped at 120%. A review reported by both routes counts…",
+"user": "yes change to match",
+"ncom": 1,
+"mins": 0.2,
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 3,
+"browser": 0,
+"other": 0
+},
+"notes": 0,
+"reply": "Your \"change to match\" was already covered by the switch to reviews per published article. All three benchmark charts are now titled \"Open reviews per published article\": the all-publishers chart, the 2025 chart by publisher and route, and the by-year chart. I've replied in that thread and resolved it.\n\nOne question is still open in the other thread: should the submissions cross-check stay as a percentage of estimated reviews (rejections included), or become a ratio too?",
+"images": []
+},
+{
+"date": "2026-12-24",
+"ts": "10:07",
+"kind": "comment",
+"label": "Estimated re-reviews removed. The dashed line marks three reviews per article, Publons' estimate for a published paper. A rev…",
+"user": "can we find a slightly better wording for this as it still implies that the reviews are for published articles which may not be the case",
+"ncom": 1,
+"mins": 0.8,
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 3,
+"browser": 0,
+"other": 2
+},
+"notes": 0,
+"reply": "I've reworded the measure across the draft so it no longer implies the reviews are of published articles. It now reads \"ratio of open reviews to published articles\", or \"review-to-article ratio\" for short. The draft is updated at the same link: (private draft)\n\n- **Titles:** every benchmark chart and the Practice 3 histogram start \"Ratio of open reviews to published articles\". The section title is now \"fewer open reviews than published articles\".\n- **Lead stat:** it now says reviews are counted whether or not the manuscript reviewed was published.\n- **Benchmark paragraph:** it adds that the two are counted side by side, and the reviews need not be of those articles.\n- **Elsewhere:** the prose, box, captions and the Practice 3 table header give ratios, such as \"Elsevier 3.1\" and \"a ratio of 0.2 in 2022\".\n\nI left \"per article\" in the submissions cross-check table on purpose. There, the expected reviews behind each published article include reviews of rejected submissions.\n\nI've replied in your thread and left it open, since the wording is your call.",
+"images": []
+},
+{
+"date": "2026-12-24",
+"ts": "10:18",
+"kind": "prompt",
+"label": null,
+"user": "commit the post source",
+"ncom": 0,
+"mins": 0.4,
+"work": {
+"bq": 0,
+"files": 0,
+"publish": 0,
+"browser": 0,
+"other": 2
+},
+"notes": 0,
+"reply": "",
+"images": []
+},
+{
+"date": "2026-12-24",
+"ts": "10:18",
+"kind": "prompt",
+"label": null,
+"user": "also create the prompt history for the the blog as per the other posts",
+"ncom": 0,
+"mins": 6.4,
+"work": {
+"bq": 0,
+"files": 3,
+"publish": 0,
+"browser": 0,
+"other": 37
+},
+"notes": 4,
+"reply": "I've committed the post source and its prompt history as one local commit, `1d34d4c`, on a new branch, `peer-review-post`, in `orcid-2026-changes`. I haven't pushed it, because the repo is public and you haven't decided about the AIP section yet. I also haven't opened the rebuilt page in a browser. The new prompt history uses the same code as the other three.\n\n**Post source, in the new `peerreview/` folder**\n- `post/`: the template and build script. The build now finds files in the repo layout as well as the local analysis folder, and it hides any sandbox project name in the SQL panels.\n- `sql/`: 18 queries, with sandbox tables written as `your-project.your_dataset.`. I left out `aip_pairs.sql`, the query that rebuilds the anonymous co-reviewer network, as the post already says.\n- `scripts/` and `data/`: the four Python scripts and 21 aggregate CSVs. The only ORCID-style iDs in them belong to organisations' source accounts.\n- `README.md`: findings, layout and definitions, in the same form as `mdpi/`. The root README lists the new folder.\n- I checked the commit for the sandbox and bucket names, local paths, the figshare link, your work email and private artifact links. None are in the new material. The only match is the word \"figshare\", without the link, in prompt histories that are already public.\n\n**Prompt history, `#prompts-pr` on the Prompts tab**\n- **Lost exporter:** the script that made the earlier histories was lost with the old temporary folder. I wrote a new one, `analysis/peerreview/post/export_prompts.py`, which reads the session transcript. I kept it out of the repo because its clean-up rules name the private details they remove.\n- **Contents:** 30 entries from 12 to 24 December. That is 19 typed prompts, 10 comments on the draft and one terminal command. They involved 42 BigQuery queries and about 48 minutes of Claude working time. I counted working time from the gaps between Claude's messages, leaving out gaps of over 10 minutes. That may not match how the earlier histories measured it.\n- **Last two turns:** \"commit the post source\" shows my progress note as its reply, and \"also create the prompt history\" has no reply yet. I can re-run the export just before you push.\n- **The page:** I added the session to `data/prompts.json`, linked it from the Prompts tab and rebuilt `docs/index.html`.\n\n**Before you push**\nThe prompt history includes the whole AIP discussion: the network, the co-authorship figures, and my advice to consider telling AIP and ORCID first. It goes public the moment the branch is pushed, so it's part of the same decision.\n\nThe status file is updated.",
+"images": []
+}
+],
+"total": {
+"bq": 42,
+"files": 11,
+"publish": 40,
+"browser": 0,
+"other": 118
+},
+"minutes": 51
 }
 }

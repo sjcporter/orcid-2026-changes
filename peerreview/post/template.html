@@ -1,0 +1,238 @@
+<title>Peer Review Registration</title>
+<meta name="claude:search" content="A draft blog post on how publishers register peer review on ORCID, from the ORCID 2026 public data file and Dimensions. It benchmarks open reviews against published articles, checks the largest integrations against submissions, and describes six registration practices, from review rounds and dating to shared identifiers. Charts, tables and SQL panels in a single reading column.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: a single reading column for the post, with charts and tables allowed to run a little wider. */
+:root {
+  --paper: #f6f7f5; --panel: #eceeea; --ink: #1b2430; --muted: #5b6573; --rule: #d5d9d3;
+  --integ: #1e6b8c; --wos: #c98a2b; --s2: #7a4e9e; --s4: #2e8b57; --s5: #8a939e; --hl: #fbf1dc;
+  --display: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #14191f; --panel: #1d242c; --ink: #e6e9ec; --muted: #9aa4af; --rule: #2e3742;
+  --integ: #5fb0d3; --wos: #e3a84c; --s2: #b48ad8; --s4: #5cc08a; --s5: #8f99a4; --hl: #3a3020; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #14191f; --panel: #1d242c; --ink: #e6e9ec; --muted: #9aa4af; --rule: #2e3742;
+  --integ: #5fb0d3; --wos: #e3a84c; --s2: #b48ad8; --s4: #5cc08a; --s5: #8f99a4; --hl: #3a3020; color-scheme: dark }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.6; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 48px 96px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
+.kicker { font-family: var(--display); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--integ); font-weight: 700; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; margin: 0; text-wrap: balance; }
+.dek { font-size: 21px; color: var(--muted); margin: 0; text-wrap: pretty; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.2; margin: 56px 0 12px; text-wrap: balance; }
+h3 { font-family: var(--display); font-size: 17px; margin: 28px 0 6px; }
+p { margin: 0 0 16px; max-width: 68ch; }
+.lead-stat { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin: 28px 0 8px;
+  border-top: 2px solid var(--ink); padding-top: 18px; }
+.lead-stat div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.lead-stat b { font-family: var(--display); font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+.lead-stat span { font-size: 15px; color: var(--muted); line-height: 1.4; }
+figure { margin: 24px 0 8px; }
+figcaption { font-family: var(--display); font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+.fig-title { font-family: var(--display); font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.chart { width: 100%; height: auto; display: block; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart text { font-family: var(--display); }
+.chart .tick { font-size: 12px; fill: var(--muted); }
+.chart .cat { font-size: 13px; fill: var(--ink); }
+.chart .val { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.chart .lab { font-size: 12.5px; font-weight: 700; }
+.chart .ln { fill: none; stroke-width: 2.5; }
+.chart .integ { fill: var(--integ); } .chart .wos { fill: var(--wos); }
+.a1 { stroke: var(--integ); fill: var(--integ); } .a1t { fill: var(--integ); }
+.a2 { stroke: var(--s2); fill: var(--s2); } .a2t { fill: var(--s2); }
+.a3 { stroke: var(--wos); fill: var(--wos); } .a3t { fill: var(--wos); }
+.a4 { stroke: var(--s4); fill: var(--s4); } .a4t { fill: var(--s4); }
+.a5 { stroke: var(--s5); fill: var(--s5); } .a5t { fill: var(--s5); }
+.chart path.ln { fill: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 18px; font-family: var(--display); font-size: 13px; color: var(--muted); margin-top: 4px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.tbl { overflow-x: auto; margin: 16px 0 8px; }
+table { border-collapse: collapse; width: 100%; font-family: var(--display); font-size: 14px; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.hl td { background: var(--hl); }
+.practice { font-family: var(--display); font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 56px 0 -40px; }
+details.sql { margin: 14px 0 8px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+details.sql summary { cursor: pointer; font-family: var(--display); font-size: 13px; font-weight: 700; color: var(--integ); padding: 10px 0; }
+details.sql summary:focus-visible { outline: 2px solid var(--integ); outline-offset: 2px; }
+details.sql pre { background: var(--panel); padding: 14px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; margin: 0 0 14px; }
+.sqlname { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 8px 0 4px; }
+.sqlnote { font-size: 15px; color: var(--muted); }
+.box { background: var(--panel); padding: 18px 20px; margin: 24px 0; }
+.box p:last-child { margin-bottom: 0; }
+ul, ol { padding-left: 22px; margin: 0 0 16px; max-width: 68ch; }
+li { margin-bottom: 6px; }
+.small { font-size: 15px; color: var(--muted); }
+a { color: var(--integ); }
+@media (max-width: 520px) { body { font-size: 17px; } .lead-stat b { font-size: 32px; } }
+</style>
+
+<div class="wrap">
+<header>
+  <span class="kicker">ORCID Public Data File 2026</span>
+  <h1>How publishers register peer review on ORCID</h1>
+  <p class="dek">ORCID is moving peer review recognition from opt-in to opt-out over the next year. Before that happens, here is a benchmark of how much peer review is visible on ORCID today, and what the data shows about how differently publishers record it.</p>
+</header>
+
+<p>Every peer review item on an ORCID record is written by an organisation. Researchers cannot add reviews themselves, and in the 2026 public data file not one of the 26.6 million review items is self-asserted. Each item arrives either through a publisher's own integration or through Web of Science (formerly Publons), where the reviewer opts in. That makes the peer review section a record of publishers' registration practices as much as of reviewing.</p>
+
+<p>We matched every review on a public ORCID record to its journal through the journal's print or electronic ISSN (97.8% matched), removed reviews reported twice and re-reviews of revised manuscripts, and compared them with the number of peer-reviewed articles each journal published, using Dimensions.</p>
+
+<div class="lead-stat">
+  <div><b>{{RPA25}}</b><span>open ORCID reviews completed in 2025 for each peer-reviewed article published that year, whether or not the manuscript reviewed was published; each review counted once, not each round</span></div>
+  <div><b>{{OPEN25}}</b><span>open reviews completed in 2025, against {{ART25}} peer-reviewed articles</span></div>
+  <div><b>{{P25_INT}}%</b><span>of those 2025 reviews came through a publisher's own integration</span></div>
+</div>
+
+<p class="practice">Practice 1</p>
+<h2>Some publishers record each round of review</h2>
+<p>ORCID has no concept of a review round. Each item is "the review", with its own identifier. But a revised manuscript sent back to the same reviewer produces a second completed review in the editorial system, and some publishers write that to ORCID as a second item.</p>
+<p>We tested this by putting each reviewer's reviews in date order and asking how often the next review is for the same journal. A revision would show up as an excess of same-journal pairs one to three months apart, which is when revised manuscripts come back.</p>
+
+<figure>
+  <div class="fig-title">Share of a reviewer's next review that is for the same journal, by gap in days</div>
+  {{C_ROUNDS}}
+  <div class="legend"><span><i style="background:var(--integ)"></i>Elsevier</span><span><i style="background:var(--s2)"></i>OUP</span><span><i style="background:var(--wos)"></i>ACS</span><span><i style="background:var(--s5)"></i>MDPI</span></div>
+  <figcaption>Reviews created and completed in 2024–2025 through publishers' own integrations, timed by when they were written to ORCID, because most publishers send only the year of completion (Practice 4). Same-day pairs are left out.</figcaption>
+</figure>
+
+<p>Elsevier and OUP show the hump: the chance that the next review is for the same journal rises to over 50% at one to three months, then falls back. ACS and MDPI show no hump. AIP Publishing gives direct evidence. Its review identifiers mark the submission rather than the review, so two reviewers of the same manuscript carry the same identifier (Practice 5 looks at what else this reveals). When the same two reviewers turn up together again at the same journal under a new identifier, that is most likely the revised manuscript coming back: 7,082 such repeat pairs exist, 99% at the same journal and 86% within 90 days of the first. So at some publishers each round is a separate review on ORCID.</p>
+<p>This is a setting, not an accident. Editorial Manager, the system Elsevier and OUP use, lets each journal choose between "one ORCID Review Activity per Submission" and a separate activity "for each eligible individual review submitted" (<a href="https://emhelp.editorialmanager.com/robohelp/Configure_ORCID_Peer_Review_Deposit.htm">Editorial Manager help</a>). Two journals on the same system can therefore count the same reviewing differently.</p>
+<p>To size it, we drew a baseline for each publisher from the short-gap and long-gap shares, and counted the same-journal pairs above that line at 15–182 days as re-reviews. That puts re-reviews at about 8% of Elsevier's items and 6% of OUP's, and under 1% of ACS's and MDPI's. Springer Nature, Wiley and PLOS write reviews to ORCID in batches: rather than sending each review when it is completed, they send a reviewer's completed reviews together, periodically (PLOS chose to post reviews "in batches at the end of each month", <a href="https://info.orcid.org/integrating-orcid-for-reviewers-at-plos">ORCID</a>). Reviews written on the same day are left out of the test, and the dates that remain are the batch dates, not the review dates. These publishers show almost no same-journal pairs under four weeks, so they can't be tested this way, and we leave their counts unadjusted.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Publisher</th><th class="n">Pairs of consecutive reviews</th><th class="n">Estimated re-reviews</th></tr></thead>
+  <tbody>{{RA_ROWS}}</tbody>
+</table></div>
+<p>This has to be settled first, because it changes what every later figure counts. From here on, Elsevier's, OUP's, ACS's and MDPI's integration reviews are reduced by these shares, so the benchmark and the per-journal figures count distinct reviews, not rounds. Springer Nature, Wiley and PLOS are left as recorded; if they also write rounds as separate items, their figures are a little high. Web of Science reviews are left as recorded too.</p>
+<!--SQL:pr_rounds_test.sql,aip_repeat_pairs.sql,rounds_adjust.py|The re-review share is estimated from pr_rounds_test.sql output by rounds_adjust.py: a straight-line baseline from the 1–14 day to the 183–365 day same-journal share, with pairs above it at 15–182 days counted as re-reviews. aip_repeat_pairs.sql reads a table of pairs of co-reviewers, built by a query that is withheld (see Practice 5).-->
+
+<h2>The benchmark: fewer open reviews than published articles</h2>
+<p>For 2025, with estimated re-reviews removed, ORCID holds {{OPEN25}} open reviews against {{ART25}} peer-reviewed articles published that year, a review-to-article ratio of {{RPA25}} ({{RPA25R}} counting re-reviews as recorded). That is up from {{RPA18}} in {{Y0}}, and the biggest step came in 2023, when Elsevier's integration began writing reviews.</p>
+<p>We report the ratio of open reviews to published articles, not a percentage of reviews. The two are counted side by side: the reviews need not be of those articles. Reviews are also written for manuscripts that are rejected or published elsewhere, and those have no article in the count, so published data gives no true total of reviews to divide by. The ratio can be compared across publishers and years, but it is not a coverage rate: a selective publisher can show a ratio of three and still leave most of its reviews off ORCID (Practice 2).</p>
+
+<figure>
+  <div class="fig-title">Ratio of open ORCID peer reviews to published articles, all publishers</div>
+  {{C_TOTAL}}
+  <figcaption>Reviews by year of completion, estimated re-reviews removed (Practice 1); peer-reviewed journal articles in Dimensions by year of publication.</figcaption>
+</figure>
+
+<div class="box">
+  <p><b>What would a complete record show?</b> Most publishers set a minimum of two reviewers. But a minimum is not an average. Publons' <i>Global State of Peer Review</i> (2018) found 2.7 completed reviews per manuscript sent for review, and its own model assumes three reviews for each published paper (two in the first round, one in the second). On ORCID, second rounds are a small part of the count (Practice 1), but reviews of rejected manuscripts are not (Practice 3), and they fill much of the same gap. The journals in our data where at least 90% of open reviews come through the publisher's own integration have a median review-to-article ratio of {{MED_ADJ}}, with re-reviews removed. So a complete record would show a ratio of at least two to three, and more where many submissions are reviewed and rejected. We use three as a reference line, not as a denominator.</p>
+</div>
+<!--SQL:pr_items.sql,dim_journals.sql,pr_dedup.sql,pr_total_years.sql,rounds_apply.py|rounds_apply.py reduces each testable publisher's integration reviews by its re-review share from Practice 1.-->
+
+<p class="practice">Practice 2</p>
+<h2>An integration does not guarantee coverage</h2>
+<p>Reviews reach ORCID by two routes: a publisher's own integration, or Web of Science, where the reviewer opts in. Having an integration does not by itself mean coverage is complete. What matters is how much of a publisher's reviewing its integration actually writes.</p>
+
+<figure>
+  <div class="fig-title">Ratio of open reviews to published articles, 2025, by publisher and route</div>
+  {{C_PUB}}
+  <div class="legend"><span><i style="background:var(--integ)"></i>Publisher's own integration</span><span><i style="background:var(--wos)"></i>Web of Science</span></div>
+  <figcaption>Estimated re-reviews removed. The dashed line marks a ratio of three, Publons' estimate of the reviews behind each published paper. A review reported by both routes counts once, credited to the publisher.</figcaption>
+</figure>
+
+<p>Three publishers' integrations have ratios close to three: Elsevier 3.1, ACS 2.9 and PLOS 2.7, almost entirely through their own feeds. That is not the same as writing every review. All three are selective, so many of their reviews are of manuscripts that are never published, and the benchmark counts only published articles. Checked against submissions (below), they cover perhaps half of their reviewing. Four others run integrations that write far fewer. In 2025, MDPI's feed alone has a ratio of 0.7, Springer Nature's 1.0, OUP's 0.7 and Wiley's 0.5, with Web of Science adding more on top. IEEE, Taylor &amp; Francis and SAGE rely almost entirely on Web of Science, at ratios of 0.7 to 1.4, and Frontiers is at 0.1.</p>
+<p>The data can't show why the partial feeds are partial: reviewers may be asked and decline, only some journals may be connected, or reviews may be written only on request. But it does show that an opt-out default could make the largest difference in two places, the partial integrations and the publishers that depend on Web of Science.</p>
+
+<h3>Checked against submissions, no integration is complete</h3>
+<p>Elsevier received 4.2 million submissions in 2025 and published 795,000, or 5.3 submissions for every published article (<a href="https://www.elsevier.com/about/research-integrity/rigorous-standards-and-processes">Elsevier</a>; Dimensions counts 809,000 Elsevier articles for 2025). Neither Elsevier nor any other publisher says how many submissions are sent out for review. If 40–60% are, with Publons' 2.7 reviews each, a published Elsevier article stands for 5.7 to 8.6 completed reviews. ORCID holds 3.1 per article, or 36–55% of them.</p>
+<p>That fits what Elsevier itself reported. Its 2023 announcement said that in the pilot "over 40% of reviewers agreed" to have reviews sent to ORCID (<a href="https://www.elsevier.com/connect/recognition-innovation-enabling-peer-review-activity-integration-with-orcid">Elsevier, January 2023</a>). Deposit is opt-in: reviewers are asked on the review form, and a journal can preset the answer only to "No" or to no answer, never to "Yes". It is also enabled journal by journal, and some Elsevier journals have chosen not to (<a href="https://www.elsevier.support/publishing/answer/orcid-peer-review-deposit">Elsevier support</a>). Elsevier reports a pool of 1.7 to 1.9 million reviewers; 862,000 distinct reviewers have an open Elsevier review on ORCID for 2020–2025.</p>
+<p>PLOS reported uptake of "about 35% of our reviewers" when its integration launched in 2019 (<a href="https://info.orcid.org/integrating-orcid-for-reviewers-at-plos">ORCID</a>). PLOS ONE, most of PLOS's output, accepted 31% of submissions in its latest published cohort, January–June 2023 (<a href="https://journals.plos.org/plosone/s/journal-information">PLOS ONE</a>). The same arithmetic puts PLOS's coverage at 51–77%, and lower if its more selective journals are taken into account. ACS publishes neither submissions nor acceptance rates, and its documentation does not say whether reviewers are asked for consent. At the unofficial 25% acceptance often quoted for its large journals, coverage would be 45–67%; that figure is an illustration, not a finding.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Publisher</th><th>Basis</th><th class="n">Submissions per article</th><th class="n">Expected reviews per article</th><th class="n">Open reviews per article, 2025</th><th class="n">Coverage</th></tr></thead>
+  <tbody>{{SUB_ROWS}}</tbody>
+</table></div>
+<p>These are rough figures: the share of submissions sent to review is assumed, and 2.7 reviews per reviewed manuscript is an industry-wide average from 2018. But on any reasonable assumption, the publishers that look complete against published articles are reaching around half of their reviewing.</p>
+<!--SQL:submissions_check.py-->
+
+<h3>When a feed starts, the numbers jump</h3>
+<p>Feeds start and change at identifiable moments. Elsevier went from a ratio of 0.2 in 2022 to 3.1 in 2025 as it switched on ORCID deposit in Editorial Manager, journal by journal, from January 2023. PLOS climbed after its feed began in 2019. Springer Nature is the exception: its ratio has fallen from 1.6 in 2021 to 1.1 in 2025 while the route stayed the same. Taylor &amp; Francis began writing reviews through its own integration in 2025, and 9% of its reviews already come that way.</p>
+
+<figure>
+  <div class="fig-title">Ratio of open reviews to published articles, by year</div>
+  {{C_FEEDS}}
+  <figcaption>Estimated re-reviews removed.</figcaption>
+</figure>
+<!--SQL:pr_publishers.sql,pr_publisher_years.sql,rounds_apply.py-->
+
+<p class="practice">Practice 3</p>
+<h2>Reviews of rejected manuscripts are on the record</h2>
+<p>Some journals show review-to-article ratios far above three, even after re-reviews of revisions are taken out. That is not double counting. ORCID records the review activity, not the outcome, and a publisher asks to post a review once it is completed, whatever the editorial decision. Reviews of manuscripts that were rejected, or later published elsewhere, sit on reviewers' records but have no published article in the journal to count against.</p>
+
+<figure>
+  <div class="fig-title">Ratio of open reviews to published articles, re-reviews removed, journals where at least 90% of open reviews come through the publisher's integration</div>
+  {{C_HIST}}
+  <figcaption>Number of journals, 2024–2025, journals with at least 500 peer-reviewed articles (1,133 journals). Integration reviews are reduced by the publisher's estimated re-review share; {{UNADJ}} journals from publishers that can't be tested (mostly Springer Nature and Wiley) are left as recorded. Median ratio {{MED_ADJ}}, against {{MED_RAW}} before the adjustment.</figcaption>
+</figure>
+
+<p>The journals at the top are selective. They are mostly in cardiology, engineering and artificial intelligence:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Journal</th><th>Publisher</th><th class="n">Articles 2024–25</th><th class="n">Review-to-article ratio, as recorded</th><th class="n">Re-reviews removed</th></tr></thead>
+  <tbody>{{JR_ROWS}}</tbody>
+</table></div>
+<p>Few of these journals publish acceptance rates. The last official figure for European Heart Journal was about 12%. Its ratio of about nine, after re-reviews are removed, fit a journal that sends a large share of its submissions out to review and accepts few of them. Without submission data these numbers can't be turned into rejection rates. But they do mean that, for publishers with the largest integrations, a reviewer's ORCID record shows much more reviewing than the published literature suggests.</p>
+<!--SQL:pr_journals.sql|Reviews per article are adjusted by rounds_adjust.py and the re-review shares in Practice 1: integration reviews x (1 - share).-->
+
+<p class="practice">Practice 4</p>
+<h2>Most reviews are dated to the year only</h2>
+<p>A peer review item has a completion date, but most publishers send only the year. MDPI and IGI Global send the full date; OUP sends the month; Elsevier and Springer Nature's Nature Publishing Group feed send a full date on fewer than one in ten items; everyone else sends the year alone. Editorial Manager's ORCID deposit sends "Year Only" unless a journal changes the setting, which explains most of the pattern. That limits what can be measured from the data, from reviewing speed to the order of review rounds.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Source</th><th class="n">Review items</th><th class="n">With month</th><th class="n">With day</th></tr></thead>
+  <tbody>{{DATE_ROWS}}</tbody>
+</table></div>
+<!--SQL:pr_date_precision.sql-->
+
+<p class="practice">Practice 5</p>
+<h2>One publisher's identifiers link reviewers to each other</h2>
+<p>ORCID asks for "a unique, preferably resolvable identifier provided by the source of the review itself", and recommends that, unless the review is open, it should not contain anything that can be traced back to the subject of the review. Almost every publisher follows this: Elsevier, Springer Nature, ACS, MDPI, Wiley, PLOS and the others give each review its own identifier, and no identifier appears on more than one reviewer's record.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Source</th><th>Identifier type</th><th class="n">Identifiers</th><th class="n">On more than one record</th></tr></thead>
+  <tbody>{{ID_ROWS}}</tbody>
+</table></div>
+<p>AIP Publishing is the exception. A quarter of its identifiers appear on two to six reviewers' records. Every shared identifier belongs to a single journal, almost always in a single year, and each reviewer's item is written on the day their own review is done. The identifier marks the submission, not the review.</p>
+<p>The identifiers themselves look random (128-bit values), appear nowhere else in ORCID, and AIP writes no works to ORCID, so they can't be resolved to a paper from public data. But they do reveal which researchers reviewed the same manuscript. Among AIP's reviewers on ORCID, 27,816 are linked to at least one co-reviewer, and 61% of them form one connected network.</p>
+
+<figure>
+  <div class="fig-title">Pairs of reviewers who are also co-authors</div>
+  {{C_CO}}
+  <figcaption>AIP Publishing, 2020–2026. Distinct pairs of reviewers, where both records list at least one DOI; co-authors share a DOI on both ORCID records. The random pair keeps one reviewer and draws the other from AIP reviewers of the same journal and year.</figcaption>
+</figure>
+<p>Co-reviewers of the same submission are 22 times as likely as chance to be co-authors: {{CO_PCT}}% against {{CO_BASE}}% ({{CO_N}} of {{CO_PAIRS}} pairs), and nine in ten of them had published together before the review. Some of this may be a single report written by two people, such as a supervisor and a student, rather than two independent reviews; the data cannot tell the two apart.</p>
+<!--SQL:pr_id_sharing.sql,aip_hash_check.sql,aip_rid_elsewhere.sql,aip_coauthor.sql|The query that builds the table of co-reviewer pairs is withheld: it would let anyone rebuild the network of anonymous reviewers. aip_hash_check.sql and aip_coauthor.sql read tables built from AIP's review items (aip_items.sql) and from those pairs.-->
+
+<p class="practice">Practice 6</p>
+<h2>The same review, reported twice</h2>
+<p>A reviewer who has both a publisher feed and a Web of Science profile can receive the same review twice. The data file doesn't identify the manuscript, so the two copies can't be matched exactly. Instead, for each reviewer, journal and year, we counted each source's reviews and kept the larger count. That removed 1.31 million duplicates from 26.0 million matched items, leaving 24.7 million distinct reviews.</p>
+
+<h2>What an opt-out default will change</h2>
+<p>No publisher's integration yet behaves like an opt-out system. Elsevier, ACS and PLOS have ratios close to three, but checked against submissions they reach roughly half of their reviewing, and Elsevier and PLOS both ask each reviewer to opt in. A default could roughly double what these publishers already send. The change will matter even more elsewhere. Where reviews depend on reviewers opting in through Web of Science, coverage is low: IEEE, Taylor &amp; Francis, SAGE and Frontiers together published 2.4 million peer-reviewed articles in 2020–2025, and their ratios of open reviews to those articles are between 0.1 and 1.1. And where a publisher's own integration reaches only part of its reviewing, as at MDPI, Springer Nature, OUP and Wiley (ratios of 0.5 to 1.0 through their feeds in 2025), a default could close much of the gap.</p>
+<p>The data also shows what an opt-out world needs beyond a new default. If ORCID's peer review section is to support comparison across publishers, registration practice matters as much as volume:</p>
+<ul>
+  <li><b>One identifier per review.</b> An identifier per submission links anonymous co-reviewers to each other.</li>
+  <li><b>A completion date, not just a year.</b> Without it, review rounds, speed and timing can't be studied.</li>
+  <li><b>A clear rule on rounds.</b> Whether a re-review of a revision is a new review should be the same everywhere.</li>
+  <li><b>Matching across routes.</b> When a publisher and Web of Science both report a review, they should be recognisable as the same review.</li>
+</ul>
+
+<h2>Method and caveats</h2>
+<ul class="small">
+  <li>Data: ORCID Public Data File 2026 (public records only) and Dimensions publications. Reviews are matched to journals through the review group's ISSN against Dimensions' print and electronic ISSNs; 97.8% of review items match.</li>
+  <li>Peer-reviewed articles are Dimensions journal articles classified as research or review articles, plus journal articles with no classification. Dimensions has no "peer review" document type.</li>
+  <li>The benchmark is the ratio of open reviews to published articles. A review counts in the year it was completed and an article in the year it was published, so it is a ratio over the same years, not a match of reviews to papers. It is not a coverage rate: reviews of rejected manuscripts have no article in the count.</li>
+  <li>Re-reviews of revised manuscripts are removed from Elsevier, OUP, ACS and MDPI integration reviews using the shares estimated in Practice 1. Publishers that write reviews in batches can't be tested and are left as recorded.</li>
+  <li>Reviews on private records, and reviewers without an ORCID iD, are not visible, so the counts are a minimum.</li>
+  <li>The benchmark counts published articles, not submissions, so it understates the reviewing at selective publishers. The submissions cross-check in Practice 2 assumes that 40–60% of submissions are sent to review and uses Publons' 2.7 reviews per reviewed manuscript; Elsevier's and PLOS ONE's figures are their own, and the ACS figure is an unofficial estimate.</li>
+  <li>Duplicates are removed by keeping, for each reviewer, journal and year, the larger of the counts from each source. A reviewer who genuinely reviewed several papers for one journal in a year is counted correctly; copies of one review reported in different years by different sources are not removed.</li>
+  <li>The rounds test uses the date each item was written to ORCID, because most sources send only the year. Springer Nature and PLOS appear to write reviews in batches, which rules them out of the test.</li>
+  <li>AIP Publishing results are reported only in aggregate. No individual reviewers, pairs or network images are shown.</li>
+</ul>
+</div>

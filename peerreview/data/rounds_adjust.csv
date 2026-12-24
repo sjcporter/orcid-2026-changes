@@ -1,0 +1,8 @@
+publisher,pairs,short_pct,long_pct,rereview_share_pct,testable
+American Chemical Society (ACS),304230,13.6,31.0,0.9,True
+Elsevier,3822466,23.3,35.8,8.3,True
+MDPI,145362,20.6,11.4,0.8,True
+Oxford University Press (OUP),66633,47.0,46.2,6.3,True
+Public Library of Science (PLoS),50138,0.0,41.5,,False
+Springer Nature,521140,2.1,38.5,,False
+Wiley,184995,5.3,17.0,,False
