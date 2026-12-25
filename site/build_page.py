@@ -215,6 +215,10 @@ D["mdpi_stats"] = [["1.38M", "public ORCID records MDPI writes to", "4.04M works
 # Prompt history behind the dashboard and the posts (exported from the Claude Code session, private links removed).
 D["prompts"] = json.load(open("data/prompts.json"))
 html = open("site/page_template.html").read().replace("/*DATA*/null", json.dumps(D, separators=(",", ":")))
+# Peer review follow-up (peerreview/): the fifth post is built by its own script, from its template, CSVs and SQL.
+import runpy
+PR = runpy.run_path("peerreview/post/build.py", run_name="site")
+html = html.replace("/*PR_CSS*/", PR["SITE_CSS"]).replace("<!--PR_POST-->", PR["SITE_ARTICLE"])
 
 
 NOTES = {"completeness_urls.sql": "Backs \"only 6% of records list any website\": 6.1%, 5.9% and 6.0% in the 2024, 2025 and 2026 releases. Trimmed from a wider record-completeness query to the column used here.",

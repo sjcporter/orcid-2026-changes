@@ -1,5 +1,6 @@
 """Build the peer review registration draft post (HTML) from the analysis CSVs and SQL files.
-Edit template.html, run this, then publish peer_review_registration.html to the draft artifact."""
+Edit template.html, run this, then publish peer_review_registration.html to the draft artifact.
+site/build_page.py also loads this file for SITE_CSS and SITE_ARTICLE, the post as it appears on the site (#blog-pr)."""
 import csv, html, os, re, statistics
 HERE = os.path.dirname(os.path.abspath(__file__))
 A = os.path.dirname(HERE)  # analysis/peerreview
@@ -210,5 +211,38 @@ HTML = ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">\n'
         + head + '</head><body>\n<div class="wrap">' + body + '</body></html>\n')
 assert '{{' not in HTML, re.findall(r'\{\{\w+\}\}', HTML)
 assert not SANDBOX.search(HTML)
-open(OUT, 'w').write(HTML)
-print('wrote', OUT, len(HTML)//1024, 'KB')
+
+# The same post as it appears on the site (#blog-pr): the body as an <article>, and the CSS scoped to #blogPr so it
+# does not touch the rest of the page. The site supplies fonts and the paper, panel, ink, muted and rule colours.
+def _vars(block, names):
+    return '; '.join(f'--{n}: {v}' for n, v in re.findall(r'--([\w-]+):\s*([^;]+)', block) if n in names)
+def _scope(rules, pre='#blogPr'):
+    out = []
+    for sel, decl in re.findall(r'([^{}]+)\{([^{}]*)\}', rules):
+        sels = [x.strip() for x in sel.split(',')]
+        out.append(', '.join(pre if x == 'body' else f'{pre} {x}' for x in sels) + ' {' + decl + '}')
+    return '\n'.join(out)
+_css = re.sub(r'/\*.*?\*/', '', re.search(r'<style>(.*?)</style>', head, re.S).group(1), flags=re.S)
+_light = re.search(r':root \{(.*?)\}', _css, re.S).group(1)
+_dark = re.search(r':root\[data-theme="dark"\] \{(.*?)\}', _css, re.S).group(1)
+_own = ('integ', 'wos', 's2', 's4', 's5', 'hl')
+_rules = _css[_css.index('.wrap {'):]
+_rules = _rules[_rules.index('}') + 1:]
+_media = re.search(r'@media \(max-width: 520px\) \{(.*)\}\s*$', _rules, re.S)
+_rules = _rules[:_media.start()]
+SITE_CSS = ('#blogPr { --paper: var(--bg); --panel: var(--surface); ' + _vars(_light, _own) + '; display: block; max-width: 760px; font-size: 18px; line-height: 1.6; }\n'
+            '#blogPr[hidden] { display: none; }\n'
+            '@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #blogPr { ' + _vars(_dark, _own) + ' } }\n'
+            ':root[data-theme="dark"] #blogPr { ' + _vars(_dark, _own) + ' }\n'
+            + _scope(_rules.replace('header {', '.prhead {')) + '\n'
+            '@media (max-width: 520px) {\n' + _scope(_media.group(1)) + '\n}\n')
+_b = body.rstrip()
+assert _b.endswith('</div>')
+SITE_ARTICLE = ('<article class="post" id="blogPr" hidden>\n'
+                + _b[:-len('</div>')].replace('<header>', '<div class="prhead">', 1).replace('</header>', '</div>', 1)
+                + '</article>')
+assert not SANDBOX.search(SITE_ARTICLE)
+
+if __name__ == '__main__':
+    open(OUT, 'w').write(HTML)
+    print('wrote', OUT, len(HTML)//1024, 'KB')

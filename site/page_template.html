@@ -158,6 +158,7 @@ details.sql .note { color: var(--muted); }
 .pairpick { display: flex; gap: .6rem; align-items: center; font-size: .92rem; color: var(--muted); }
 .pairpick select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .3rem .5rem; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/*PR_CSS*/
 </style>
 
 <main>
@@ -376,7 +377,7 @@ details.sql .note { color: var(--muted); }
   </div>
 
   <div class="panel" id="panel-blog" role="tabpanel" aria-labelledby="tab-blog" hidden>
-    <nav class="postnav" aria-label="Posts"><a href="#blog-mdpi" data-post="blogMdpi">MDPI on ORCID</a><a href="#blog-aff" data-post="blogAff">How could ORCID be used more effectively in affiliations matching?</a><a href="#blog-nsw" data-post="blogNsw">NSW universities and their research network</a><a href="#blog" data-post="blogText">Thirty million researchers: the 2026 release</a></nav>
+    <nav class="postnav" aria-label="Posts"><a href="#blog-pr" data-post="blogPr">How publishers register peer review on ORCID</a><a href="#blog-mdpi" data-post="blogMdpi">MDPI on ORCID</a><a href="#blog-aff" data-post="blogAff">How could ORCID be used more effectively in affiliations matching?</a><a href="#blog-nsw" data-post="blogNsw">NSW universities and their research network</a><a href="#blog" data-post="blogText">Thirty million researchers: the 2026 release</a></nav>
     <article class="post" id="blogText">
       <div class="eyebrow">ORCID Public Data File 2026</div>
       <h1>Thirty million researchers, and who writes their records</h1>
@@ -492,6 +493,7 @@ WHERE REGEXP_CONTAINS(LOWER(u.url), r'bsky\.(app|social)')</code></pre>
       </ul>
       <p>The ORCID Public Data File is released by ORCID under CC0.</p>
     </article>
+    <!--PR_POST-->
     <article class="post" id="blogMdpi" hidden>
       <div class="eyebrow">ORCID Public Data File 2026 · Follow-up</div>
       <h1>MDPI on ORCID: the biggest publisher integration, and what it adds</h1>
@@ -969,7 +971,7 @@ if (window.Chart) {
 } else {
   document.querySelectorAll(".canvas-wrap").forEach(w => { w.style.height = "auto"; w.innerHTML = '<p class="notes">The chart library did not load. The tables on this page carry the same figures.</p>'; });
 }
-// Tabs: #blog, #blog-nsw, #blog-aff and #blog-mdpi open a post, #prompts, #prompts-nsw, #prompts-mdpi and #prompts-pr a prompt history; any other hash (a dashboard section) opens the dashboard and scrolls to it.
+// Tabs: #blog, #blog-nsw, #blog-aff, #blog-mdpi and #blog-pr open a post, #prompts, #prompts-nsw, #prompts-mdpi and #prompts-pr a prompt history; any other hash (a dashboard section) opens the dashboard and scrolls to it.
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 function show(id, focus) {
   tabs.forEach(t => { const on = t.id === id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
@@ -984,7 +986,7 @@ tabs.forEach((t, i) => {
   t.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) tabs[(i + d + tabs.length) % tabs.length].click(), tabs[(i + d + tabs.length) % tabs.length].focus(); });
 });
 let post = "blogText";
-const POST_HASH = { blogText: "blog", blogNsw: "blog-nsw", blogAff: "blog-aff", blogMdpi: "blog-mdpi" };
+const POST_HASH = { blogText: "blog", blogNsw: "blog-nsw", blogAff: "blog-aff", blogMdpi: "blog-mdpi", blogPr: "blog-pr" };
 const SESS_HASH = { release: "prompts", nsw: "prompts-nsw", mdpi: "prompts-mdpi", pr: "prompts-pr" };
 function showPost(id) {
   post = id;
