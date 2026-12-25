@@ -1,0 +1,21 @@
+k,v,n
+gap between consecutive shared ids (days),a 0-30,1542
+gap between consecutive shared ids (days),b 31-90,5198
+gap between consecutive shared ids (days),c 91-180,644
+gap between consecutive shared ids (days),d 181-365,203
+gap between consecutive shared ids (days),e 366+,205
+items per reviewer per id,1,160633
+items per reviewer per id,2,135
+items per reviewer per id,3,4
+items per reviewer per id,5,4
+pairs by number of shared ids,1,25268
+pairs by number of shared ids,2,6505
+pairs by number of shared ids,3,470
+pairs by number of shared ids,4,88
+pairs by number of shared ids,5,19
+repeat pairs: one journal,false,74
+repeat pairs: one journal,true,7008
+repeat pairs: year span,0,5864
+repeat pairs: year span,1,1076
+repeat pairs: year span,2,91
+repeat pairs: year span,3,51
