@@ -163,6 +163,72 @@ details.sql .note { color: var(--muted); }
 .pairpick { display: flex; gap: .6rem; align-items: center; font-size: .92rem; color: var(--muted); }
 .pairpick select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .3rem .5rem; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+#blogPr { --paper: var(--bg); --panel: var(--surface); --integ: #1e6b8c; --wos: #c98a2b; --s2: #7a4e9e; --s4: #2e8b57; --s5: #8a939e; --hl: #fbf1dc; display: block; max-width: 760px; font-size: 18px; line-height: 1.6; }
+#blogPr[hidden] { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #blogPr { --integ: #5fb0d3; --wos: #e3a84c; --s2: #b48ad8; --s4: #5cc08a; --s5: #8f99a4; --hl: #3a3020 } }
+:root[data-theme="dark"] #blogPr { --integ: #5fb0d3; --wos: #e3a84c; --s2: #b48ad8; --s4: #5cc08a; --s5: #8f99a4; --hl: #3a3020 }
+#blogPr .prhead { display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
+#blogPr .kicker { font-family: var(--display); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--integ); font-weight: 700; }
+#blogPr h1 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; margin: 0; text-wrap: balance; }
+#blogPr .dek { font-size: 21px; color: var(--muted); margin: 0; text-wrap: pretty; }
+#blogPr h2 { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.2; margin: 56px 0 12px; text-wrap: balance; }
+#blogPr h3 { font-family: var(--display); font-size: 17px; margin: 28px 0 6px; }
+#blogPr p { margin: 0 0 16px; max-width: 68ch; }
+#blogPr .lead-stat { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin: 28px 0 8px;
+  border-top: 2px solid var(--ink); padding-top: 18px; }
+#blogPr .lead-stat div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+#blogPr .lead-stat b { font-family: var(--display); font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+#blogPr .lead-stat span { font-size: 15px; color: var(--muted); line-height: 1.4; }
+#blogPr figure { margin: 24px 0 8px; }
+#blogPr figcaption { font-family: var(--display); font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+#blogPr .fig-title { font-family: var(--display); font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+#blogPr .chart { width: 100%; height: auto; display: block; }
+#blogPr .chart .grid { stroke: var(--rule); stroke-width: 1; }
+#blogPr .chart text { font-family: var(--display); }
+#blogPr .chart .tick { font-size: 12px; fill: var(--muted); }
+#blogPr .chart .cat { font-size: 13px; fill: var(--ink); }
+#blogPr .chart .val { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+#blogPr .chart .lab { font-size: 12.5px; font-weight: 700; }
+#blogPr .chart .ln { fill: none; stroke-width: 2.5; }
+#blogPr .chart .integ { fill: var(--integ); }
+#blogPr .chart .wos { fill: var(--wos); }
+#blogPr .a1 { stroke: var(--integ); fill: var(--integ); }
+#blogPr .a1t { fill: var(--integ); }
+#blogPr .a2 { stroke: var(--s2); fill: var(--s2); }
+#blogPr .a2t { fill: var(--s2); }
+#blogPr .a3 { stroke: var(--wos); fill: var(--wos); }
+#blogPr .a3t { fill: var(--wos); }
+#blogPr .a4 { stroke: var(--s4); fill: var(--s4); }
+#blogPr .a4t { fill: var(--s4); }
+#blogPr .a5 { stroke: var(--s5); fill: var(--s5); }
+#blogPr .a5t { fill: var(--s5); }
+#blogPr .chart path.ln { fill: none; }
+#blogPr .legend { display: flex; flex-wrap: wrap; gap: 18px; font-family: var(--display); font-size: 13px; color: var(--muted); margin-top: 4px; }
+#blogPr .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+#blogPr .tbl { overflow-x: auto; margin: 16px 0 8px; }
+#blogPr table { border-collapse: collapse; width: 100%; font-family: var(--display); font-size: 14px; }
+#blogPr th, #blogPr td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+#blogPr th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+#blogPr td.n, #blogPr th.n { text-align: right; font-variant-numeric: tabular-nums; }
+#blogPr tr.hl td { background: var(--hl); }
+#blogPr .practice { font-family: var(--display); font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 56px 0 -40px; }
+#blogPr details.sql { margin: 14px 0 8px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+#blogPr details.sql summary { cursor: pointer; font-family: var(--display); font-size: 13px; font-weight: 700; color: var(--integ); padding: 10px 0; }
+#blogPr details.sql summary:focus-visible { outline: 2px solid var(--integ); outline-offset: 2px; }
+#blogPr details.sql pre { background: var(--panel); padding: 14px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; margin: 0 0 14px; }
+#blogPr .sqlname { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 8px 0 4px; }
+#blogPr .sqlnote { font-size: 15px; color: var(--muted); }
+#blogPr .box { background: var(--panel); padding: 18px 20px; margin: 24px 0; }
+#blogPr .box p:last-child { margin-bottom: 0; }
+#blogPr ul, #blogPr ol { padding-left: 22px; margin: 0 0 16px; max-width: 68ch; }
+#blogPr li { margin-bottom: 6px; }
+#blogPr .small { font-size: 15px; color: var(--muted); }
+#blogPr a { color: var(--integ); }
+@media (max-width: 520px) {
+#blogPr { font-size: 17px; }
+#blogPr .lead-stat b { font-size: 32px; }
+}
+
 </style>
 
 </head>
@@ -821,7 +887,7 @@ FROM n GROUP BY 1 ORDER BY new_profiles DESC LIMIT 20</code></pre></div></detail
   </div>
 
   <div class="panel" id="panel-blog" role="tabpanel" aria-labelledby="tab-blog" hidden>
-    <nav class="postnav" aria-label="Posts"><a href="#blog-mdpi" data-post="blogMdpi">MDPI on ORCID</a><a href="#blog-aff" data-post="blogAff">How could ORCID be used more effectively in affiliations matching?</a><a href="#blog-nsw" data-post="blogNsw">NSW universities and their research network</a><a href="#blog" data-post="blogText">Thirty million researchers: the 2026 release</a></nav>
+    <nav class="postnav" aria-label="Posts"><a href="#blog-pr" data-post="blogPr">How publishers register peer review on ORCID</a><a href="#blog-mdpi" data-post="blogMdpi">MDPI on ORCID</a><a href="#blog-aff" data-post="blogAff">How could ORCID be used more effectively in affiliations matching?</a><a href="#blog-nsw" data-post="blogNsw">NSW universities and their research network</a><a href="#blog" data-post="blogText">Thirty million researchers: the 2026 release</a></nav>
     <article class="post" id="blogText">
       <div class="eyebrow">ORCID Public Data File 2026</div>
       <h1>Thirty million researchers, and who writes their records</h1>
@@ -1211,6 +1277,499 @@ GROUP BY e.uni ORDER BY research_staff DESC</code></pre></div></details>
       </ul>
       <p>The ORCID Public Data File is released by ORCID under CC0.</p>
     </article>
+    <article class="post" id="blogPr" hidden>
+
+<div class="prhead">
+  <span class="kicker">ORCID Public Data File 2026</span>
+  <h1>How publishers register peer review on ORCID</h1>
+  <p class="dek">ORCID is moving peer review recognition from opt-in to opt-out over the next year. Before that happens, here is a benchmark of how much peer review is visible on ORCID today, and what the data shows about how differently publishers record it.</p>
+</div>
+
+<p>Every peer review item on an ORCID record is written by an organisation. Researchers cannot add reviews themselves, and in the 2026 public data file not one of the 26.6 million review items is self-asserted. Each item arrives either through a publisher's own integration or through Web of Science (formerly Publons), where the reviewer opts in. That makes the peer review section a record of publishers' registration practices as much as of reviewing.</p>
+
+<p>We matched every review on a public ORCID record to its journal through the journal's print or electronic ISSN (97.8% matched), removed reviews reported twice and re-reviews of revised manuscripts, and compared them with the number of peer-reviewed articles each journal published, using Dimensions.</p>
+
+<div class="lead-stat">
+  <div><b>0.79</b><span>open ORCID reviews completed in 2025 for each peer-reviewed article published that year, whether or not the manuscript reviewed was published; each review counted once, not each round</span></div>
+  <div><b>4,842,138</b><span>open reviews completed in 2025, against 6,095,080 peer-reviewed articles</span></div>
+  <div><b>80.0%</b><span>of those 2025 reviews came through a publisher's own integration</span></div>
+</div>
+
+<p class="practice">Practice 1</p>
+<h2>Some publishers record each round of review</h2>
+<p>ORCID has no concept of a review round. Each item is "the review", with its own identifier. But a revised manuscript sent back to the same reviewer produces a second completed review in the editorial system, and some publishers write that to ORCID as a second item.</p>
+<p>We tested this by putting each reviewer's reviews in date order and asking how often the next review is for the same journal. A revision would show up as an excess of same-journal pairs one to three months apart, which is when revised manuscripts come back.</p>
+
+<figure>
+  <div class="fig-title">Share of a reviewer's next review that is for the same journal, by gap in days</div>
+  <svg viewBox="0 0 680 280" role="img" class="chart"><line x1="44" x2="670" y1="240.0" y2="240.0" class="grid"/><text x="36" y="244.0" class="tick" text-anchor="end">0%</text><line x1="44" x2="670" y1="207.4" y2="207.4" class="grid"/><text x="36" y="211.4" class="tick" text-anchor="end">10%</text><line x1="44" x2="670" y1="174.9" y2="174.9" class="grid"/><text x="36" y="178.9" class="tick" text-anchor="end">20%</text><line x1="44" x2="670" y1="142.3" y2="142.3" class="grid"/><text x="36" y="146.3" class="tick" text-anchor="end">30%</text><line x1="44" x2="670" y1="109.7" y2="109.7" class="grid"/><text x="36" y="113.7" class="tick" text-anchor="end">40%</text><line x1="44" x2="670" y1="77.1" y2="77.1" class="grid"/><text x="36" y="81.1" class="tick" text-anchor="end">50%</text><line x1="44" x2="670" y1="44.6" y2="44.6" class="grid"/><text x="36" y="48.6" class="tick" text-anchor="end">60%</text><line x1="44" x2="670" y1="12.0" y2="12.0" class="grid"/><text x="36" y="16.0" class="tick" text-anchor="end">70%</text><rect x="51.8" y="170.9" width="14.1" height="69.1" class="a1"><title>Elsevier 1-7: 21.2%</title></rect><rect x="67.5" y="91.5" width="14.1" height="148.5" class="a2"><title>OUP 1-7: 45.6%</title></rect><rect x="83.1" y="198.6" width="14.1" height="41.4" class="a3"><title>ACS 1-7: 12.7%</title></rect><rect x="98.8" y="174.5" width="14.1" height="65.5" class="a5"><title>MDPI 1-7: 20.1%</title></rect><text x="83.1" y="260" class="tick" text-anchor="middle">1-7</text><rect x="130.1" y="151.4" width="14.1" height="88.6" class="a1"><title>Elsevier 8-14: 27.2%</title></rect><rect x="145.7" y="80.1" width="14.1" height="159.9" class="a2"><title>OUP 8-14: 49.1%</title></rect><rect x="161.4" y="190.5" width="14.1" height="49.5" class="a3"><title>ACS 8-14: 15.2%</title></rect><rect x="177.0" y="170.6" width="14.1" height="69.4" class="a5"><title>MDPI 8-14: 21.3%</title></rect><text x="161.4" y="260" class="tick" text-anchor="middle">8-14</text><rect x="208.3" y="119.2" width="14.1" height="120.8" class="a1"><title>Elsevier 15-28: 37.1%</title></rect><rect x="224.0" y="69.0" width="14.1" height="171.0" class="a2"><title>OUP 15-28: 52.5%</title></rect><rect x="239.6" y="179.4" width="14.1" height="60.6" class="a3"><title>ACS 15-28: 18.6%</title></rect><rect x="255.3" y="170.9" width="14.1" height="69.1" class="a5"><title>MDPI 15-28: 21.2%</title></rect><text x="239.6" y="260" class="tick" text-anchor="middle">15-28</text><rect x="286.6" y="77.5" width="14.1" height="162.5" class="a1"><title>Elsevier 29-56: 49.9%</title></rect><rect x="302.2" y="48.8" width="14.1" height="191.2" class="a2"><title>OUP 29-56: 58.7%</title></rect><rect x="317.9" y="164.4" width="14.1" height="75.6" class="a3"><title>ACS 29-56: 23.2%</title></rect><rect x="333.5" y="181.4" width="14.1" height="58.6" class="a5"><title>MDPI 29-56: 18.0%</title></rect><text x="317.9" y="260" class="tick" text-anchor="middle">29-56</text><rect x="364.8" y="70.3" width="14.1" height="169.7" class="a1"><title>Elsevier 57-91: 52.1%</title></rect><rect x="380.5" y="46.2" width="14.1" height="193.8" class="a2"><title>OUP 57-91: 59.5%</title></rect><rect x="396.1" y="149.5" width="14.1" height="90.5" class="a3"><title>ACS 57-91: 27.8%</title></rect><rect x="411.8" y="188.9" width="14.1" height="51.1" class="a5"><title>MDPI 57-91: 15.7%</title></rect><text x="396.1" y="260" class="tick" text-anchor="middle">57-91</text><rect x="443.1" y="90.8" width="14.1" height="149.2" class="a1"><title>Elsevier 92-182: 45.8%</title></rect><rect x="458.7" y="57.6" width="14.1" height="182.4" class="a2"><title>OUP 92-182: 56.0%</title></rect><rect x="474.4" y="139.7" width="14.1" height="100.3" class="a3"><title>ACS 92-182: 30.8%</title></rect><rect x="490.0" y="196.4" width="14.1" height="43.6" class="a5"><title>MDPI 92-182: 13.4%</title></rect><text x="474.4" y="260" class="tick" text-anchor="middle">92-182</text><rect x="521.3" y="123.4" width="14.1" height="116.6" class="a1"><title>Elsevier 183-365: 35.8%</title></rect><rect x="537.0" y="89.5" width="14.1" height="150.5" class="a2"><title>OUP 183-365: 46.2%</title></rect><rect x="552.6" y="139.0" width="14.1" height="101.0" class="a3"><title>ACS 183-365: 31.0%</title></rect><rect x="568.3" y="202.9" width="14.1" height="37.1" class="a5"><title>MDPI 183-365: 11.4%</title></rect><text x="552.6" y="260" class="tick" text-anchor="middle">183-365</text><rect x="599.6" y="143.6" width="14.1" height="96.4" class="a1"><title>Elsevier 366+: 29.6%</title></rect><rect x="615.2" y="106.8" width="14.1" height="133.2" class="a2"><title>OUP 366+: 40.9%</title></rect><rect x="630.9" y="154.7" width="14.1" height="85.3" class="a3"><title>ACS 366+: 26.2%</title></rect><rect x="646.5" y="213.0" width="14.1" height="27.0" class="a5"><title>MDPI 366+: 8.3%</title></rect><text x="630.9" y="260" class="tick" text-anchor="middle">366+</text><text x="357.0" y="276" class="tick" text-anchor="middle">days between a reviewer's consecutive reviews</text></svg>
+  <div class="legend"><span><i style="background:var(--integ)"></i>Elsevier</span><span><i style="background:var(--s2)"></i>OUP</span><span><i style="background:var(--wos)"></i>ACS</span><span><i style="background:var(--s5)"></i>MDPI</span></div>
+  <figcaption>Reviews created and completed in 2024–2025 through publishers' own integrations, timed by when they were written to ORCID, because most publishers send only the year of completion (Practice 4). Same-day pairs are left out.</figcaption>
+</figure>
+
+<p>Elsevier and OUP show the hump: the chance that the next review is for the same journal rises to over 50% at one to three months, then falls back. ACS and MDPI show no hump. AIP Publishing gives direct evidence. Its review identifiers mark the submission rather than the review, so two reviewers of the same manuscript carry the same identifier (Practice 5 looks at what else this reveals). When the same two reviewers turn up together again at the same journal under a new identifier, that is most likely the revised manuscript coming back: 7,082 such repeat pairs exist, 99% at the same journal and 86% within 90 days of the first. So at some publishers each round is a separate review on ORCID.</p>
+<p>This is a setting, not an accident. Editorial Manager, the system Elsevier and OUP use, lets each journal choose between "one ORCID Review Activity per Submission" and a separate activity "for each eligible individual review submitted" (<a href="https://emhelp.editorialmanager.com/robohelp/Configure_ORCID_Peer_Review_Deposit.htm">Editorial Manager help</a>). Two journals on the same system can therefore count the same reviewing differently.</p>
+<p>To size it, we drew a baseline for each publisher from the short-gap and long-gap shares, and counted the same-journal pairs above that line at 15–182 days as re-reviews. That puts re-reviews at about 8% of Elsevier's items and 6% of OUP's, and under 1% of ACS's and MDPI's. Springer Nature, Wiley and PLOS write reviews to ORCID in batches: rather than sending each review when it is completed, they send a reviewer's completed reviews together, periodically (PLOS chose to post reviews "in batches at the end of each month", <a href="https://info.orcid.org/integrating-orcid-for-reviewers-at-plos">ORCID</a>). Reviews written on the same day are left out of the test, and the dates that remain are the batch dates, not the review dates. These publishers show almost no same-journal pairs under four weeks, so they can't be tested this way, and we leave their counts unadjusted.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Publisher</th><th class="n">Pairs of consecutive reviews</th><th class="n">Estimated re-reviews</th></tr></thead>
+  <tbody><tr><td>Elsevier</td><td class="n">3,822,466</td><td class="n">8.3%</td></tr><tr><td>OUP</td><td class="n">66,633</td><td class="n">6.3%</td></tr><tr><td>ACS</td><td class="n">304,230</td><td class="n">0.9%</td></tr><tr><td>MDPI</td><td class="n">145,362</td><td class="n">0.8%</td></tr><tr><td>PLOS</td><td class="n">50,138</td><td class="n">can’t be tested (batch writes)</td></tr><tr><td>Springer Nature</td><td class="n">521,140</td><td class="n">can’t be tested (batch writes)</td></tr><tr><td>Wiley</td><td class="n">184,995</td><td class="n">can’t be tested (batch writes)</td></tr></tbody>
+</table></div>
+<p>This has to be settled first, because it changes what every later figure counts. From here on, Elsevier's, OUP's, ACS's and MDPI's integration reviews are reduced by these shares, so the benchmark and the per-journal figures count distinct reviews, not rounds. Springer Nature, Wiley and PLOS are left as recorded; if they also write rounds as separate items, their figures are a little high. Web of Science reviews are left as recorded too.</p>
+<details class="sql"><summary>SQL (2 queries, 1 script)</summary><p class="sqlnote">The re-review share is estimated from pr_rounds_test.sql output by rounds_adjust.py: a straight-line baseline from the 1–14 day to the 183–365 day same-journal share, with pairs above it at 15–182 days counted as re-reviews. aip_repeat_pairs.sql reads a table of pairs of co-reviewers, built by a query that is withheld (see Practice 5).</p><p class="sqlname">pr_rounds_test.sql</p><pre><code>-- Review-rounds test. For each reviewer&#x27;s live integration review items (created and completed 2024-2025, Web of Science excluded),
+-- ordered by the date the item was written to ORCID: how often is the next review for the same journal, by gap?
+-- Revision rounds would show as an excess of same-journal pairs at gaps of a few weeks, above the share at long gaps.
+-- Pairs created on the same day are left out (bulk loads).
+WITH m AS (
+  SELECT issn, ARRAY_AGG(STRUCT(jid, title, publisher) ORDER BY n DESC LIMIT 1)[OFFSET(0)] j FROM (
+    SELECT x issn, jid, title, publisher, (SELECT SUM(articles + unclassified) FROM UNNEST(by_year)) n
+    FROM `your-project.your_dataset.pr_dim_journals`, UNNEST(issns) x)
+  GROUP BY issn),
+i AS (
+  SELECT p.id, p.src, m.j.jid, m.j.title, m.j.publisher, p.created
+  FROM `your-project.your_dataset.pr_items_dated_2026` p JOIN m USING (issn)
+  WHERE p.src NOT IN (&#x27;APP-1DSJAQCZ1PW1VN5X&#x27;, &#x27;APP-PIPD3W8Z8DY9GESR&#x27;) AND p.src != p.id
+    AND p.yr BETWEEN 2024 AND 2025 AND p.created BETWEEN &#x27;2024-01-01&#x27; AND &#x27;2025-12-31&#x27;),
+pairs AS (
+  SELECT id, publisher, title, jid,
+    LEAD(jid) OVER w next_jid, DATE_DIFF(LEAD(created) OVER w, created, DAY) gap
+  FROM i WINDOW w AS (PARTITION BY id ORDER BY created, jid))
+SELECT IF(@ehj, title, publisher) grp,
+  CASE WHEN gap &lt;= 7 THEN &#x27;01 1-7d&#x27; WHEN gap &lt;= 14 THEN &#x27;02 8-14d&#x27; WHEN gap &lt;= 28 THEN &#x27;03 15-28d&#x27; WHEN gap &lt;= 56 THEN &#x27;04 29-56d&#x27;
+       WHEN gap &lt;= 91 THEN &#x27;05 57-91d&#x27; WHEN gap &lt;= 182 THEN &#x27;06 92-182d&#x27; WHEN gap &lt;= 365 THEN &#x27;07 183-365d&#x27; ELSE &#x27;08 366d+&#x27; END gap_band,
+  COUNT(1) pairs, ROUND(100 * COUNTIF(next_jid = jid) / COUNT(1), 1) pct_same_journal
+FROM pairs
+WHERE gap &gt;= 1 AND (NOT @ehj OR title = &#x27;European Heart Journal&#x27;)
+  AND (@ehj OR publisher IN (&#x27;Elsevier&#x27;, &#x27;Springer Nature&#x27;, &#x27;American Chemical Society (ACS)&#x27;, &#x27;Oxford University Press (OUP)&#x27;,
+                            &#x27;MDPI&#x27;, &#x27;Public Library of Science (PLoS)&#x27;, &#x27;Wiley&#x27;))
+GROUP BY 1, 2 ORDER BY 1, 2</code></pre><p class="sqlname">aip_repeat_pairs.sql</p><pre><code>-- AIP co-reviewer pairs that share more than one review identifier: same journal? how far apart?
+-- Revisions issued new identifiers would give repeats in the same journal within a few months; repeat partnerships would spread across journals and years.
+WITH p AS (
+  SELECT a, b, COUNT(DISTINCT rid) n, COUNT(DISTINCT issn) journals, MAX(yr) - MIN(yr) span
+  FROM `your-project.your_dataset.aip_pairs_2026` GROUP BY 1, 2),
+c AS (  -- created dates of the two reviewers&#x27; items for each shared identifier
+  SELECT p.a, p.b, p.rid, MIN(i.created) created
+  FROM `your-project.your_dataset.aip_pairs_2026` p
+  JOIN `your-project.your_dataset.aip_review_items_2026` i ON i.rid = p.rid AND i.id IN (p.a, p.b)
+  GROUP BY 1, 2, 3),
+g AS (
+  SELECT a, b, DATE_DIFF(created, LAG(created) OVER (PARTITION BY a, b ORDER BY created), DAY) gap FROM c)
+SELECT &#x27;pairs by number of shared ids&#x27; k, CAST(LEAST(n, 5) AS STRING) v, COUNT(1) n FROM p GROUP BY 2
+UNION ALL SELECT &#x27;repeat pairs: one journal&#x27;, CAST(journals = 1 AS STRING), COUNT(1) FROM p WHERE n &gt; 1 GROUP BY 2
+UNION ALL SELECT &#x27;repeat pairs: year span&#x27;, CAST(LEAST(span, 3) AS STRING), COUNT(1) FROM p WHERE n &gt; 1 GROUP BY 2
+UNION ALL SELECT &#x27;gap between consecutive shared ids (days)&#x27;,
+  CASE WHEN gap &lt;= 30 THEN &#x27;a 0-30&#x27; WHEN gap &lt;= 90 THEN &#x27;b 31-90&#x27; WHEN gap &lt;= 180 THEN &#x27;c 91-180&#x27; WHEN gap &lt;= 365 THEN &#x27;d 181-365&#x27; ELSE &#x27;e 366+&#x27; END, COUNT(1)
+  FROM g WHERE gap IS NOT NULL GROUP BY 2
+UNION ALL SELECT &#x27;items per reviewer per id&#x27;, CAST(k AS STRING), COUNT(1) FROM (
+  SELECT id, rid, COUNT(1) k FROM `your-project.your_dataset.aip_review_items_2026` GROUP BY 1, 2) GROUP BY 2
+ORDER BY 1, 2</code></pre><p class="sqlname">rounds_adjust.py</p><pre><code>&quot;&quot;&quot;Estimate the share of each publisher&#x27;s integration review items that are re-reviews of a revision (pr_rounds_publishers.csv).
+For consecutive reviews by the same reviewer, the share whose next review is for the same journal drifts with the gap
+(reviewer habit). Baseline: a straight line from the 1-14 day share to the 183-365 day share. Re-reviews show as same-journal
+pairs above that line at 15-182 days, when revised manuscripts come back. Excess pairs / all pairs estimates the share of items
+that are re-reviews. Publishers that write reviews in batches (almost no same-journal pairs under 28 days) can&#x27;t be tested.&quot;&quot;&quot;
+import csv, collections
+rows = list(csv.DictReader(open(&#x27;pr_rounds_publishers.csv&#x27;)))
+by = collections.defaultdict(dict)
+for r in rows:
+    by[r[&#x27;grp&#x27;]][r[&#x27;gap_band&#x27;][:2]] = (float(r[&#x27;pct_same_journal&#x27;]), int(r[&#x27;pairs&#x27;]))
+out = []
+for pub, b in by.items():
+    total = sum(n for _, n in b.values())
+    short_n = b[&#x27;01&#x27;][1] + b[&#x27;02&#x27;][1]
+    short = (b[&#x27;01&#x27;][0] * b[&#x27;01&#x27;][1] + b[&#x27;02&#x27;][0] * b[&#x27;02&#x27;][1]) / short_n
+    long_ = b[&#x27;07&#x27;][0]
+    batch = b[&#x27;01&#x27;][0] &lt; 5
+    excess = 0.0
+    for k, x in ((&#x27;03&#x27;, 3), (&#x27;04&#x27;, 4), (&#x27;05&#x27;, 5), (&#x27;06&#x27;, 6)):
+        base = short + (long_ - short) * (x - 1.5) / (7 - 1.5)
+        excess += max(0.0, b[k][0] - base) / 100 * b[k][1]
+    share = &#x27;&#x27; if batch else round(100 * excess / total, 1)
+    out.append({&#x27;publisher&#x27;: pub, &#x27;pairs&#x27;: total, &#x27;short_pct&#x27;: round(short, 1), &#x27;long_pct&#x27;: long_,
+                &#x27;rereview_share_pct&#x27;: share, &#x27;testable&#x27;: not batch})
+    print(pub, out[-1])
+with open(&#x27;rounds_adjust.csv&#x27;, &#x27;w&#x27;, newline=&#x27;&#x27;) as fh:
+    w = csv.DictWriter(fh, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)</code></pre></details>
+
+<h2>The benchmark: fewer open reviews than published articles</h2>
+<p>For 2025, with estimated re-reviews removed, ORCID holds 4,842,138 open reviews against 6,095,080 peer-reviewed articles published that year, a review-to-article ratio of 0.79 (0.83 counting re-reviews as recorded). That is up from 0.17 in 2018, and the biggest step came in 2023, when Elsevier's integration began writing reviews.</p>
+<p>We report the ratio of open reviews to published articles, not a percentage of reviews. The two are counted side by side: the reviews need not be of those articles. Reviews are also written for manuscripts that are rejected or published elsewhere, and those have no article in the count, so published data gives no true total of reviews to divide by. The ratio can be compared across publishers and years, but it is not a coverage rate: a selective publisher can show a ratio of three and still leave most of its reviews off ORCID (Practice 2).</p>
+
+<figure>
+  <div class="fig-title">Ratio of open ORCID peer reviews to published articles, all publishers</div>
+  <svg viewBox="0 0 680 300" role="img" class="chart"><line x1="44" x2="530" y1="266.0" y2="266.0" class="grid"/><text x="36" y="270.0" class="tick" text-anchor="end">0</text><line x1="44" x2="530" y1="216.0" y2="216.0" class="grid"/><text x="36" y="220.0" class="tick" text-anchor="end">0.2</text><line x1="44" x2="530" y1="166.0" y2="166.0" class="grid"/><text x="36" y="170.0" class="tick" text-anchor="end">0.4</text><line x1="44" x2="530" y1="116.0" y2="116.0" class="grid"/><text x="36" y="120.0" class="tick" text-anchor="end">0.6</text><line x1="44" x2="530" y1="66.0" y2="66.0" class="grid"/><text x="36" y="70.0" class="tick" text-anchor="end">0.8</text><line x1="44" x2="530" y1="16.0" y2="16.0" class="grid"/><text x="36" y="20.0" class="tick" text-anchor="end">1.0</text><text x="44.0" y="288" class="tick" text-anchor="middle">2018</text><text x="113.4" y="288" class="tick" text-anchor="middle">2019</text><text x="182.9" y="288" class="tick" text-anchor="middle">2020</text><text x="252.3" y="288" class="tick" text-anchor="middle">2021</text><text x="321.7" y="288" class="tick" text-anchor="middle">2022</text><text x="391.1" y="288" class="tick" text-anchor="middle">2023</text><text x="460.6" y="288" class="tick" text-anchor="middle">2024</text><text x="530.0" y="288" class="tick" text-anchor="middle">2025</text><path d="M44.0,222.8 L113.4,205.9 L182.9,176.1 L252.3,163.2 L321.7,163.1 L391.1,117.7 L460.6,74.4 L530.0,67.4" class="ln a1"/><circle cx="530.0" cy="67.4" r="3.5" class="dot a1"/><text x="538" y="71.4" class="lab a1t">All publishers 0.79</text></svg>
+  <figcaption>Reviews by year of completion, estimated re-reviews removed (Practice 1); peer-reviewed journal articles in Dimensions by year of publication.</figcaption>
+</figure>
+
+<div class="box">
+  <p><b>What would a complete record show?</b> Most publishers set a minimum of two reviewers. But a minimum is not an average. Publons' <i>Global State of Peer Review</i> (2018) found 2.7 completed reviews per manuscript sent for review, and its own model assumes three reviews for each published paper (two in the first round, one in the second). On ORCID, second rounds are a small part of the count (Practice 1), but reviews of rejected manuscripts are not (Practice 3), and they fill much of the same gap. The journals in our data where at least 90% of open reviews come through the publisher's own integration have a median review-to-article ratio of 2.7, with re-reviews removed. So a complete record would show a ratio of at least two to three, and more where many submissions are reviewed and rejected. We use three as a reference line, not as a denominator.</p>
+</div>
+<details class="sql"><summary>SQL (4 queries, 1 script)</summary><p class="sqlnote">rounds_apply.py reduces each testable publisher&#x27;s integration reviews by its re-review share from Practice 1.</p><p class="sqlname">pr_items.sql</p><pre><code>-- Every peer review item on public ORCID records, 2026 file: reviewer, journal ISSN (from the review group), completion year, source.
+CREATE OR REPLACE TABLE `your-project.your_dataset.pr_items_2026` AS
+SELECT t.orcid_identifier.path id,
+  REGEXP_EXTRACT(UPPER(r.review_group_id), r&#x27;(\d{4}-?\d{3}[\dX])&#x27;) issn_raw,
+  LOWER(r.review_group_id) review_group_id,
+  SAFE_CAST(r.completion_date.year AS INT64) yr,
+  IFNULL(r.source.source_client_id.path, r.source.source_orcid.path) src,
+  r.source.source_name src_name,
+  r.reviewer_role, r.review_type,
+  r.convening_organization.name convening_org
+FROM `ds-open-datasets.orcid.summaries_2026` t, UNNEST(t.activities.peer_reviews.groups) g0, UNNEST(g0.groups) w, UNNEST(w.records) r</code></pre><p class="sqlname">dim_journals.sql</p><pre><code>-- Dimensions journals: print and electronic ISSNs, publisher and peer-reviewed articles a year, 2015-2026.
+-- articles = research and review articles; unclassified = journal articles with no document classification, counted separately so both versions can be shown.
+CREATE OR REPLACE TABLE `your-project.your_dataset.pr_dim_journals` AS
+WITH p AS (
+  SELECT journal.id jid, ANY_VALUE(journal.title) title, year,
+    APPROX_TOP_COUNT(publisher.name, 1)[SAFE_OFFSET(0)].value publisher,
+    -- print and electronic ISSNs, from both the journal and source fields; IFNULL because an all-NULL ARRAY_AGG is NULL, not empty
+    IFNULL(ARRAY_AGG(DISTINCT REPLACE(UPPER(journal.issn), &#x27;-&#x27;, &#x27;&#x27;) IGNORE NULLS), []) issn,
+    IFNULL(ARRAY_AGG(DISTINCT REPLACE(UPPER(journal.eissn), &#x27;-&#x27;, &#x27;&#x27;) IGNORE NULLS), []) eissn,
+    IFNULL(ARRAY_AGG(DISTINCT REPLACE(UPPER(source.issn), &#x27;-&#x27;, &#x27;&#x27;) IGNORE NULLS), []) sissn,
+    IFNULL(ARRAY_AGG(DISTINCT REPLACE(UPPER(source.eissn), &#x27;-&#x27;, &#x27;&#x27;) IGNORE NULLS), []) seissn,
+    COUNTIF(document_type.classification IN (&#x27;RESEARCH_ARTICLE&#x27;, &#x27;REVIEW_ARTICLE&#x27;)) articles,
+    COUNTIF(document_type.classification IS NULL) unclassified
+  FROM `dimensions-ai.data_analytics.publications`
+  WHERE type = &#x27;article&#x27; AND (document_type.classification IN (&#x27;RESEARCH_ARTICLE&#x27;, &#x27;REVIEW_ARTICLE&#x27;) OR document_type.classification IS NULL)
+    AND journal.id IS NOT NULL AND year BETWEEN 2015 AND 2026
+  GROUP BY jid, year)
+, j AS (
+  SELECT jid, ANY_VALUE(title) title,
+    APPROX_TOP_COUNT(publisher, 1)[SAFE_OFFSET(0)].value publisher,
+    ARRAY_CONCAT_AGG(ARRAY_CONCAT(issn, eissn, sissn, seissn)) issns_all,
+    ARRAY_AGG(STRUCT(year, articles, unclassified) ORDER BY year) by_year
+  FROM p GROUP BY jid)
+SELECT jid, title, publisher, ARRAY(SELECT DISTINCT x FROM UNNEST(issns_all) x) issns, by_year FROM j</code></pre><p class="sqlname">pr_dedup.sql</p><pre><code>-- ORCID peer reviews matched to Dimensions journals by ISSN, with double assertions removed.
+-- The same review can be on a record twice: once from the publisher&#x27;s integration and once from Web of Science (Publons).
+-- The data file doesn&#x27;t identify the manuscript, so for each reviewer, journal and completion year we count each source&#x27;s
+-- reviews and keep the largest: 3 from the publisher and 2 from Web of Science count as 3.
+CREATE OR REPLACE TABLE `your-project.your_dataset.pr_dedup_2026` AS
+WITH m AS (  -- ISSN to journal; where an ISSN is on more than one journal, the one with most articles
+  SELECT issn, ARRAY_AGG(jid ORDER BY n DESC LIMIT 1)[OFFSET(0)] jid FROM (
+    SELECT x issn, jid, (SELECT SUM(articles + unclassified) FROM UNNEST(by_year)) n
+    FROM `your-project.your_dataset.pr_dim_journals`, UNNEST(issns) x)
+  GROUP BY issn),
+i AS (
+  SELECT p.id, m.jid, p.yr,
+    CASE WHEN p.src IN (&#x27;APP-1DSJAQCZ1PW1VN5X&#x27;, &#x27;APP-PIPD3W8Z8DY9GESR&#x27;) THEN &#x27;wos&#x27;
+         WHEN p.src = p.id THEN &#x27;self&#x27; ELSE &#x27;integration&#x27; END route,
+    p.src
+  FROM `your-project.your_dataset.pr_items_2026` p
+  JOIN m ON m.issn = REPLACE(p.issn_raw, &#x27;-&#x27;, &#x27;&#x27;)),
+s AS (SELECT id, jid, yr, route, src, COUNT(1) n FROM i GROUP BY 1, 2, 3, 4, 5)
+SELECT id, jid, yr, MAX(n) reviews,
+  SUM(IF(route = &#x27;integration&#x27;, n, 0)) n_integration, SUM(IF(route = &#x27;wos&#x27;, n, 0)) n_wos, SUM(IF(route = &#x27;self&#x27;, n, 0)) n_self,
+  SUM(n) items
+FROM s GROUP BY 1, 2, 3</code></pre><p class="sqlname">pr_total_years.sql</p><pre><code>-- All publishers: open ORCID reviews per expected review (3 x peer-reviewed journal articles incl. unclassified), by year.
+WITH a AS (SELECT y.year, SUM(y.articles + y.unclassified) n FROM `your-project.your_dataset.pr_dim_journals`, UNNEST(by_year) y WHERE y.year BETWEEN 2018 AND 2025 GROUP BY 1),
+r AS (SELECT yr year, SUM(reviews) n, SUM(IF(n_integration &gt; 0, reviews, 0)) integ FROM `your-project.your_dataset.pr_dedup_2026` WHERE yr BETWEEN 2018 AND 2025 GROUP BY 1)
+SELECT year, a.n articles, r.n open_reviews, ROUND(100 * r.n / (3 * a.n), 1) pct_open_3, ROUND(100 * r.n / (2 * a.n), 1) pct_open_2, ROUND(100 * r.integ / r.n, 1) pct_via_integration
+FROM a JOIN r USING (year) ORDER BY year</code></pre><p class="sqlname">rounds_apply.py</p><pre><code>&quot;&quot;&quot;Apply the re-review shares (rounds_adjust.csv) to the benchmark: each testable publisher&#x27;s integration reviews are
+reduced by its re-review share. Publishers that can&#x27;t be tested (batch writes) and Web of Science reviews are left as recorded.
+Writes pr_publisher_years_adj.csv and pr_total_years_adj.csv.&quot;&quot;&quot;
+import csv
+share = {r[&#x27;publisher&#x27;]: float(r[&#x27;rereview_share_pct&#x27;]) / 100 for r in csv.DictReader(open(&#x27;rounds_adjust.csv&#x27;)) if r[&#x27;rereview_share_pct&#x27;]}
+py = list(csv.DictReader(open(&#x27;pr_publisher_years.csv&#x27;)))
+removed = {}
+for r in py:
+    rev = float(r[&#x27;open_reviews&#x27;]); integ = rev * float(r[&#x27;pct_via_integration&#x27;] or 0) / 100
+    cut = integ * share.get(r[&#x27;publisher&#x27;], 0)
+    removed[r[&#x27;year&#x27;]] = removed.get(r[&#x27;year&#x27;], 0) + cut
+    r[&#x27;open_reviews_adj&#x27;] = round(rev - cut)
+    r[&#x27;pct_open_adj&#x27;] = round(100 * (rev - cut) / (3 * float(r[&#x27;articles&#x27;])), 1)
+    r[&#x27;pct_via_integration_adj&#x27;] = round(100 * (integ - cut) / (rev - cut), 1) if rev &gt; cut else 0
+with open(&#x27;pr_publisher_years_adj.csv&#x27;, &#x27;w&#x27;, newline=&#x27;&#x27;) as fh:
+    w = csv.DictWriter(fh, fieldnames=list(py[0])); w.writeheader(); w.writerows(py)
+ty = list(csv.DictReader(open(&#x27;pr_total_years.csv&#x27;)))
+for r in ty:
+    rev = float(r[&#x27;open_reviews&#x27;]); cut = removed.get(r[&#x27;year&#x27;], 0); integ = rev * float(r[&#x27;pct_via_integration&#x27;]) / 100
+    r[&#x27;open_reviews_adj&#x27;] = round(rev - cut)
+    r[&#x27;pct_open_3_adj&#x27;] = round(100 * (rev - cut) / (3 * float(r[&#x27;articles&#x27;])), 1)
+    r[&#x27;pct_open_2_adj&#x27;] = round(100 * (rev - cut) / (2 * float(r[&#x27;articles&#x27;])), 1)
+    r[&#x27;pct_via_integration_adj&#x27;] = round(100 * (integ - cut) / (rev - cut), 1)
+    print(r[&#x27;year&#x27;], r[&#x27;pct_open_3&#x27;], &#x27;-&gt;&#x27;, r[&#x27;pct_open_3_adj&#x27;], r[&#x27;pct_open_2&#x27;], &#x27;-&gt;&#x27;, r[&#x27;pct_open_2_adj&#x27;], round(cut))
+with open(&#x27;pr_total_years_adj.csv&#x27;, &#x27;w&#x27;, newline=&#x27;&#x27;) as fh:
+    w = csv.DictWriter(fh, fieldnames=list(ty[0])); w.writeheader(); w.writerows(ty)</code></pre></details>
+
+<p class="practice">Practice 2</p>
+<h2>An integration does not guarantee coverage</h2>
+<p>Reviews reach ORCID by two routes: a publisher's own integration, or Web of Science, where the reviewer opts in. Having an integration does not by itself mean coverage is complete. What matters is how much of a publisher's reviewing its integration actually writes.</p>
+
+<figure>
+  <div class="fig-title">Ratio of open reviews to published articles, 2025, by publisher and route</div>
+  <svg viewBox="0 0 680 324" role="img" class="chart"><line x1="170.0" x2="170.0" y1="8" y2="294" class="grid"/><text x="170.0" y="312" class="tick" text-anchor="middle">0</text><line x1="295.0" x2="295.0" y1="8" y2="294" class="grid"/><text x="295.0" y="312" class="tick" text-anchor="middle">1</text><line x1="420.0" x2="420.0" y1="8" y2="294" class="grid"/><text x="420.0" y="312" class="tick" text-anchor="middle">2</text><line x1="545.0" x2="545.0" y1="8" y2="294" class="grid"/><text x="545.0" y="312" class="tick" text-anchor="middle">3</text><text x="160" y="25" class="cat" text-anchor="end">Elsevier</text><rect x="170" y="12" width="385.6" height="16" class="integ"/><rect x="555.6" y="12" width="3.9" height="16" class="wos"/><text x="565.5" y="25" class="val">3.1</text><text x="160" y="51" class="cat" text-anchor="end">ACS</text><rect x="170" y="38" width="360.9" height="16" class="integ"/><rect x="530.9" y="38" width="2.2" height="16" class="wos"/><text x="539.1" y="51" class="val">2.9</text><text x="160" y="77" class="cat" text-anchor="end">PLOS</text><rect x="170" y="64" width="323.6" height="16" class="integ"/><rect x="493.6" y="64" width="14.9" height="16" class="wos"/><text x="514.5" y="77" class="val">2.7</text><text x="160" y="103" class="cat" text-anchor="end">IEEE</text><rect x="170" y="90" width="0.2" height="16" class="integ"/><rect x="170.2" y="90" width="171.7" height="16" class="wos"/><text x="347.9" y="103" class="val">1.4</text><text x="160" y="129" class="cat" text-anchor="end">MDPI</text><rect x="170" y="116" width="85.1" height="16" class="integ"/><rect x="255.1" y="116" width="73.9" height="16" class="wos"/><text x="335.0" y="129" class="val">1.3</text><text x="160" y="155" class="cat" text-anchor="end">Springer Nature</text><rect x="170" y="142" width="119.4" height="16" class="integ"/><rect x="289.4" y="142" width="17.1" height="16" class="wos"/><text x="312.5" y="155" class="val">1.1</text><text x="160" y="181" class="cat" text-anchor="end">OUP</text><rect x="170" y="168" width="89.2" height="16" class="integ"/><rect x="259.2" y="168" width="29.1" height="16" class="wos"/><text x="294.3" y="181" class="val">0.9</text><text x="160" y="207" class="cat" text-anchor="end">Wiley</text><rect x="170" y="194" width="58.3" height="16" class="integ"/><rect x="228.3" y="194" width="53.2" height="16" class="wos"/><text x="287.5" y="207" class="val">0.9</text><text x="160" y="233" class="cat" text-anchor="end">Taylor &amp; Francis</text><rect x="170" y="220" width="8.6" height="16" class="integ"/><rect x="178.6" y="220" width="86.5" height="16" class="wos"/><text x="271.0" y="233" class="val">0.8</text><text x="160" y="259" class="cat" text-anchor="end">SAGE</text><rect x="170" y="246" width="5.0" height="16" class="integ"/><rect x="175.0" y="246" width="85.9" height="16" class="wos"/><text x="266.9" y="259" class="val">0.7</text><text x="160" y="285" class="cat" text-anchor="end">Frontiers</text><rect x="170" y="272" width="0.1" height="16" class="integ"/><rect x="170.1" y="272" width="13.8" height="16" class="wos"/><text x="189.9" y="285" class="val">0.1</text><line x1="545.0" x2="545.0" y1="8" y2="294" class="grid" style="stroke:var(--ink)" stroke-dasharray="4 4"/><text x="549.0" y="288" class="tick">3 per article</text></svg>
+  <div class="legend"><span><i style="background:var(--integ)"></i>Publisher's own integration</span><span><i style="background:var(--wos)"></i>Web of Science</span></div>
+  <figcaption>Estimated re-reviews removed. The dashed line marks a ratio of three, Publons' estimate of the reviews behind each published paper. A review reported by both routes counts once, credited to the publisher.</figcaption>
+</figure>
+
+<p>Three publishers' integrations have ratios close to three: Elsevier 3.1, ACS 2.9 and PLOS 2.7, almost entirely through their own feeds. That is not the same as writing every review. All three are selective, so many of their reviews are of manuscripts that are never published, and the benchmark counts only published articles. Checked against submissions (below), they cover perhaps half of their reviewing. Four others run integrations that write far fewer. In 2025, MDPI's feed alone has a ratio of 0.7, Springer Nature's 1.0, OUP's 0.7 and Wiley's 0.5, with Web of Science adding more on top. IEEE, Taylor &amp; Francis and SAGE rely almost entirely on Web of Science, at ratios of 0.7 to 1.4, and Frontiers is at 0.1.</p>
+<p>The data can't show why the partial feeds are partial: reviewers may be asked and decline, only some journals may be connected, or reviews may be written only on request. But it does show that an opt-out default could make the largest difference in two places, the partial integrations and the publishers that depend on Web of Science.</p>
+
+<h3>Checked against submissions, no integration is complete</h3>
+<p>Elsevier received 4.2 million submissions in 2025 and published 795,000, or 5.3 submissions for every published article (<a href="https://www.elsevier.com/about/research-integrity/rigorous-standards-and-processes">Elsevier</a>; Dimensions counts 809,000 Elsevier articles for 2025). Neither Elsevier nor any other publisher says how many submissions are sent out for review. If 40–60% are, with Publons' 2.7 reviews each, a published Elsevier article stands for 5.7 to 8.6 completed reviews. ORCID holds 3.1 per article, or 36–55% of them.</p>
+<p>That fits what Elsevier itself reported. Its 2023 announcement said that in the pilot "over 40% of reviewers agreed" to have reviews sent to ORCID (<a href="https://www.elsevier.com/connect/recognition-innovation-enabling-peer-review-activity-integration-with-orcid">Elsevier, January 2023</a>). Deposit is opt-in: reviewers are asked on the review form, and a journal can preset the answer only to "No" or to no answer, never to "Yes". It is also enabled journal by journal, and some Elsevier journals have chosen not to (<a href="https://www.elsevier.support/publishing/answer/orcid-peer-review-deposit">Elsevier support</a>). Elsevier reports a pool of 1.7 to 1.9 million reviewers; 862,000 distinct reviewers have an open Elsevier review on ORCID for 2020–2025.</p>
+<p>PLOS reported uptake of "about 35% of our reviewers" when its integration launched in 2019 (<a href="https://info.orcid.org/integrating-orcid-for-reviewers-at-plos">ORCID</a>). PLOS ONE, most of PLOS's output, accepted 31% of submissions in its latest published cohort, January–June 2023 (<a href="https://journals.plos.org/plosone/s/journal-information">PLOS ONE</a>). The same arithmetic puts PLOS's coverage at 51–77%, and lower if its more selective journals are taken into account. ACS publishes neither submissions nor acceptance rates, and its documentation does not say whether reviewers are asked for consent. At the unofficial 25% acceptance often quoted for its large journals, coverage would be 45–67%; that figure is an illustration, not a finding.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Publisher</th><th>Basis</th><th class="n">Submissions per article</th><th class="n">Expected reviews per article</th><th class="n">Open reviews per article, 2025</th><th class="n">Coverage</th></tr></thead>
+  <tbody><tr><td>Elsevier</td><td>Elsevier, 2025 submissions and articles</td><td class="n">5.3</td><td class="n">5.7–8.6</td><td class="n">3.1</td><td class="n">36–55%</td></tr><tr><td>PLOS</td><td>PLOS ONE acceptance rate, 2023 cohort</td><td class="n">3.2</td><td class="n">3.5–5.3</td><td class="n">2.7</td><td class="n">51–77%</td></tr><tr><td>ACS</td><td>Unofficial estimate, illustration only</td><td class="n">4.0</td><td class="n">4.3–6.5</td><td class="n">2.9</td><td class="n">45–67%</td></tr></tbody>
+</table></div>
+<p>These are rough figures: the share of submissions sent to review is assumed, and 2.7 reviews per reviewed manuscript is an industry-wide average from 2018. But on any reasonable assumption, the publishers that look complete against published articles are reaching around half of their reviewing.</p>
+<details class="sql"><summary>SQL (1 script)</summary><p class="sqlname">submissions_check.py</p><pre><code>&quot;&quot;&quot;Cross-check the published-article benchmark against what publishers say about submissions.
+Expected reviews per published article = (submissions per published article) x (share sent to review) x 2.7,
+where 2.7 is Publons&#x27; completed reviews per manuscript sent for review (Global State of Peer Review, 2018).
+The share sent to review is not published, so a range of 40-60% is used. Observed = recorded open reviews per
+published article in 2025, re-reviews removed (pr_publisher_years_adj.csv).
+Sources: Elsevier, 4.2M submissions and 795k published in 2025 (elsevier.com research integrity page);
+PLOS ONE acceptance 30.74%, Jan-Jun 2023 cohort (journals.plos.org/plosone/s/journal-information);
+ACS publishes neither figure; 25% is an unofficial estimate for its large journals, shown for illustration only.&quot;&quot;&quot;
+import csv
+REVIEWS_PER_REVIEWED = 2.7
+SENT = (0.4, 0.6)
+pubs = {&#x27;Elsevier&#x27;: (&#x27;Elsevier&#x27;, 4.2e6 / 795e3, &#x27;Elsevier, 2025 submissions and articles&#x27;),
+        &#x27;Public Library of Science (PLoS)&#x27;: (&#x27;PLOS&#x27;, 1 / 0.3074, &#x27;PLOS ONE acceptance rate, 2023 cohort&#x27;),
+        &#x27;American Chemical Society (ACS)&#x27;: (&#x27;ACS&#x27;, 1 / 0.25, &#x27;unofficial estimate, illustration only&#x27;)}
+obs = {r[&#x27;publisher&#x27;]: r for r in csv.DictReader(open(&#x27;pr_publisher_years_adj.csv&#x27;)) if r[&#x27;year&#x27;] == &#x27;2025&#x27;}
+out = []
+for p, (name, subs_per_pub, basis) in pubs.items():
+    o = float(obs[p][&#x27;open_reviews_adj&#x27;]) / float(obs[p][&#x27;articles&#x27;])
+    exp_lo, exp_hi = (subs_per_pub * s * REVIEWS_PER_REVIEWED for s in SENT)
+    out.append({&#x27;publisher&#x27;: name, &#x27;basis&#x27;: basis, &#x27;submissions_per_article&#x27;: round(subs_per_pub, 2),
+                &#x27;observed_per_article&#x27;: round(o, 2), &#x27;expected_low&#x27;: round(exp_lo, 1), &#x27;expected_high&#x27;: round(exp_hi, 1),
+                &#x27;coverage_low_pct&#x27;: round(100 * o / exp_hi), &#x27;coverage_high_pct&#x27;: round(100 * o / exp_lo)})
+    print(out[-1])
+with open(&#x27;submissions_check.csv&#x27;, &#x27;w&#x27;, newline=&#x27;&#x27;) as fh:
+    w = csv.DictWriter(fh, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)</code></pre></details>
+
+<h3>When a feed starts, the numbers jump</h3>
+<p>Feeds start and change at identifiable moments. Elsevier went from a ratio of 0.2 in 2022 to 3.1 in 2025 as it switched on ORCID deposit in Editorial Manager, journal by journal, from January 2023. PLOS climbed after its feed began in 2019. Springer Nature is the exception: its ratio has fallen from 1.6 in 2021 to 1.1 in 2025 while the route stayed the same. Taylor &amp; Francis began writing reviews through its own integration in 2025, and 9% of its reviews already come that way.</p>
+
+<figure>
+  <div class="fig-title">Ratio of open reviews to published articles, by year</div>
+  <svg viewBox="0 0 680 300" role="img" class="chart"><line x1="44" x2="510" y1="266.0" y2="266.0" class="grid"/><text x="36" y="270.0" class="tick" text-anchor="end">0</text><line x1="44" x2="510" y1="230.3" y2="230.3" class="grid"/><text x="36" y="234.3" class="tick" text-anchor="end">0.5</text><line x1="44" x2="510" y1="194.6" y2="194.6" class="grid"/><text x="36" y="198.6" class="tick" text-anchor="end">1</text><line x1="44" x2="510" y1="158.9" y2="158.9" class="grid"/><text x="36" y="162.9" class="tick" text-anchor="end">1.5</text><line x1="44" x2="510" y1="123.1" y2="123.1" class="grid"/><text x="36" y="127.1" class="tick" text-anchor="end">2</text><line x1="44" x2="510" y1="87.4" y2="87.4" class="grid"/><text x="36" y="91.4" class="tick" text-anchor="end">2.5</text><line x1="44" x2="510" y1="51.7" y2="51.7" class="grid"/><text x="36" y="55.7" class="tick" text-anchor="end">3</text><line x1="44" x2="510" y1="16.0" y2="16.0" class="grid"/><text x="36" y="20.0" class="tick" text-anchor="end">3.5</text><text x="44.0" y="288" class="tick" text-anchor="middle">2018</text><text x="110.6" y="288" class="tick" text-anchor="middle">2019</text><text x="177.1" y="288" class="tick" text-anchor="middle">2020</text><text x="243.7" y="288" class="tick" text-anchor="middle">2021</text><text x="310.3" y="288" class="tick" text-anchor="middle">2022</text><text x="376.9" y="288" class="tick" text-anchor="middle">2023</text><text x="443.4" y="288" class="tick" text-anchor="middle">2024</text><text x="510.0" y="288" class="tick" text-anchor="middle">2025</text><path d="M44.0,253.7 L110.6,251.2 L177.1,248.8 L243.7,249.4 L310.3,249.1 L376.9,153.1 L443.4,64.2 L510.0,43.5" class="ln a1"/><circle cx="510.0" cy="43.5" r="3.5" class="dot a1"/><path d="M44.0,245.3 L110.6,214.4 L177.1,154.8 L243.7,152.3 L310.3,165.7 L376.9,167.9 L443.4,177.3 L510.0,188.0" class="ln a2"/><circle cx="510.0" cy="188.0" r="3.5" class="dot a2"/><path d="M44.0,252.8 L110.6,224.1 L177.1,156.3 L243.7,130.9 L310.3,115.5 L376.9,87.3 L443.4,50.5 L510.0,72.6" class="ln a4"/><circle cx="510.0" cy="72.6" r="3.5" class="dot a4"/><path d="M44.0,255.2 L110.6,253.0 L177.1,242.0 L243.7,234.9 L310.3,226.0 L376.9,215.8 L443.4,214.6 L510.0,211.7" class="ln a3"/><circle cx="510.0" cy="211.7" r="3.5" class="dot a3"/><path d="M44.0,254.3 L110.6,255.5 L177.1,254.6 L243.7,255.6 L310.3,255.8 L376.9,257.4 L443.4,257.1 L510.0,258.1" class="ln a5"/><circle cx="510.0" cy="258.1" r="3.5" class="dot a5"/><text x="518" y="47.5" class="lab a1t">Elsevier 3.1</text><text x="518" y="76.6" class="lab a4t">PLOS 2.7</text><text x="518" y="192.0" class="lab a2t">Springer Nature 1.1</text><text x="518" y="215.7" class="lab a3t">Taylor &amp; Francis 0.8</text><text x="518" y="262.1" class="lab a5t">Frontiers 0.1</text></svg>
+  <figcaption>Estimated re-reviews removed.</figcaption>
+</figure>
+<details class="sql"><summary>SQL (2 queries, 1 script)</summary><p class="sqlname">pr_publishers.sql</p><pre><code>-- Benchmark: open ORCID peer review assertions as a share of expected reviews, by publisher, 2020-2025.
+-- Expected reviews = reviewers per paper x peer-reviewed articles published 2020-2025 (Dimensions journal articles).
+--   classified = research and review articles; all = classified plus journal articles with no classification.
+-- Open reviews = reviews on public ORCID records completed 2020-2025, double assertions removed (pr_dedup.sql).
+-- Each review is credited to the route that reported it: the publisher&#x27;s (or another) integration first, then Web of Science.
+WITH a AS (
+  SELECT publisher, SUM(y.articles) classified, SUM(y.articles + y.unclassified) all_articles
+  FROM `your-project.your_dataset.pr_dim_journals`, UNNEST(by_year) y
+  WHERE y.year BETWEEN 2020 AND 2025 GROUP BY 1),
+r AS (
+  SELECT j.publisher, SUM(d.reviews) reviews,
+    SUM(IF(d.n_integration &gt; 0, d.reviews, 0)) via_integration,
+    SUM(IF(d.n_integration = 0 AND d.n_wos &gt; 0, d.reviews, 0)) via_wos,
+    COUNT(DISTINCT d.id) reviewers
+  FROM `your-project.your_dataset.pr_dedup_2026` d
+  JOIN `your-project.your_dataset.pr_dim_journals` j USING (jid)
+  WHERE d.yr BETWEEN 2020 AND 2025 GROUP BY 1)
+SELECT a.publisher, a.classified, a.all_articles, IFNULL(r.reviews, 0) open_reviews,
+  ROUND(100 * IFNULL(r.reviews, 0) / (2 * a.classified), 1) pct_2rev_classified,
+  ROUND(100 * IFNULL(r.reviews, 0) / (2 * a.all_articles), 1) pct_2rev_all,
+  ROUND(100 * IFNULL(r.reviews, 0) / (3 * a.all_articles), 1) pct_3rev_all,
+  ROUND(100 * r.via_integration / NULLIF(r.reviews, 0), 1) pct_via_integration, r.via_wos, r.reviewers
+FROM a LEFT JOIN r USING (publisher)
+ORDER BY a.all_articles DESC LIMIT 25</code></pre><p class="sqlname">pr_publisher_years.sql</p><pre><code>-- Open ORCID peer review assertions per expected review, by publisher and year, 2018-2025.
+-- Expected reviews = 3 x peer-reviewed journal articles (research, review and unclassified articles in Dimensions).
+-- Reviews by completion year, articles by publication year. Double assertions removed (pr_dedup.sql).
+WITH pubs AS (SELECT * FROM UNNEST([&#x27;Elsevier&#x27;, &#x27;Springer Nature&#x27;, &#x27;MDPI&#x27;, &#x27;Wiley&#x27;, &#x27;Taylor &amp; Francis&#x27;,
+  &#x27;Institute of Electrical and Electronics Engineers (IEEE)&#x27;, &#x27;SAGE Publications&#x27;, &#x27;Frontiers&#x27;, &#x27;American Chemical Society (ACS)&#x27;,
+  &#x27;Oxford University Press (OUP)&#x27;, &#x27;Public Library of Science (PLoS)&#x27;]) publisher),
+a AS (
+  SELECT publisher, y.year, SUM(y.articles + y.unclassified) articles
+  FROM `your-project.your_dataset.pr_dim_journals` JOIN pubs USING (publisher), UNNEST(by_year) y
+  WHERE y.year BETWEEN 2018 AND 2025 GROUP BY 1, 2),
+r AS (
+  SELECT j.publisher, d.yr year, SUM(d.reviews) reviews, SUM(IF(d.n_integration &gt; 0, d.reviews, 0)) via_integration
+  FROM `your-project.your_dataset.pr_dedup_2026` d
+  JOIN `your-project.your_dataset.pr_dim_journals` j USING (jid) JOIN pubs ON pubs.publisher = j.publisher
+  WHERE d.yr BETWEEN 2018 AND 2025 GROUP BY 1, 2)
+SELECT publisher, year, articles, IFNULL(reviews, 0) open_reviews, ROUND(100 * IFNULL(reviews, 0) / (3 * articles), 1) pct_open,
+  ROUND(100 * IFNULL(via_integration, 0) / NULLIF(reviews, 0), 1) pct_via_integration
+FROM a LEFT JOIN r USING (publisher, year) ORDER BY publisher, year</code></pre><p class="sqlname">rounds_apply.py</p><pre><code>&quot;&quot;&quot;Apply the re-review shares (rounds_adjust.csv) to the benchmark: each testable publisher&#x27;s integration reviews are
+reduced by its re-review share. Publishers that can&#x27;t be tested (batch writes) and Web of Science reviews are left as recorded.
+Writes pr_publisher_years_adj.csv and pr_total_years_adj.csv.&quot;&quot;&quot;
+import csv
+share = {r[&#x27;publisher&#x27;]: float(r[&#x27;rereview_share_pct&#x27;]) / 100 for r in csv.DictReader(open(&#x27;rounds_adjust.csv&#x27;)) if r[&#x27;rereview_share_pct&#x27;]}
+py = list(csv.DictReader(open(&#x27;pr_publisher_years.csv&#x27;)))
+removed = {}
+for r in py:
+    rev = float(r[&#x27;open_reviews&#x27;]); integ = rev * float(r[&#x27;pct_via_integration&#x27;] or 0) / 100
+    cut = integ * share.get(r[&#x27;publisher&#x27;], 0)
+    removed[r[&#x27;year&#x27;]] = removed.get(r[&#x27;year&#x27;], 0) + cut
+    r[&#x27;open_reviews_adj&#x27;] = round(rev - cut)
+    r[&#x27;pct_open_adj&#x27;] = round(100 * (rev - cut) / (3 * float(r[&#x27;articles&#x27;])), 1)
+    r[&#x27;pct_via_integration_adj&#x27;] = round(100 * (integ - cut) / (rev - cut), 1) if rev &gt; cut else 0
+with open(&#x27;pr_publisher_years_adj.csv&#x27;, &#x27;w&#x27;, newline=&#x27;&#x27;) as fh:
+    w = csv.DictWriter(fh, fieldnames=list(py[0])); w.writeheader(); w.writerows(py)
+ty = list(csv.DictReader(open(&#x27;pr_total_years.csv&#x27;)))
+for r in ty:
+    rev = float(r[&#x27;open_reviews&#x27;]); cut = removed.get(r[&#x27;year&#x27;], 0); integ = rev * float(r[&#x27;pct_via_integration&#x27;]) / 100
+    r[&#x27;open_reviews_adj&#x27;] = round(rev - cut)
+    r[&#x27;pct_open_3_adj&#x27;] = round(100 * (rev - cut) / (3 * float(r[&#x27;articles&#x27;])), 1)
+    r[&#x27;pct_open_2_adj&#x27;] = round(100 * (rev - cut) / (2 * float(r[&#x27;articles&#x27;])), 1)
+    r[&#x27;pct_via_integration_adj&#x27;] = round(100 * (integ - cut) / (rev - cut), 1)
+    print(r[&#x27;year&#x27;], r[&#x27;pct_open_3&#x27;], &#x27;-&gt;&#x27;, r[&#x27;pct_open_3_adj&#x27;], r[&#x27;pct_open_2&#x27;], &#x27;-&gt;&#x27;, r[&#x27;pct_open_2_adj&#x27;], round(cut))
+with open(&#x27;pr_total_years_adj.csv&#x27;, &#x27;w&#x27;, newline=&#x27;&#x27;) as fh:
+    w = csv.DictWriter(fh, fieldnames=list(ty[0])); w.writeheader(); w.writerows(ty)</code></pre></details>
+
+<p class="practice">Practice 3</p>
+<h2>Reviews of rejected manuscripts are on the record</h2>
+<p>Some journals show review-to-article ratios far above three, even after re-reviews of revisions are taken out. That is not double counting. ORCID records the review activity, not the outcome, and a publisher asks to post a review once it is completed, whatever the editorial decision. Reviews of manuscripts that were rejected, or later published elsewhere, sit on reviewers' records but have no published article in the journal to count against.</p>
+
+<figure>
+  <div class="fig-title">Ratio of open reviews to published articles, re-reviews removed, journals where at least 90% of open reviews come through the publisher's integration</div>
+  <svg viewBox="0 0 680 260" role="img" class="chart"><line x1="44" x2="670" y1="220.0" y2="220.0" class="grid"/><text x="36" y="224.0" class="tick" text-anchor="end">0</text><line x1="44" x2="670" y1="169.0" y2="169.0" class="grid"/><text x="36" y="173.0" class="tick" text-anchor="end">100</text><line x1="44" x2="670" y1="118.0" y2="118.0" class="grid"/><text x="36" y="122.0" class="tick" text-anchor="end">200</text><line x1="44" x2="670" y1="67.0" y2="67.0" class="grid"/><text x="36" y="71.0" class="tick" text-anchor="end">300</text><line x1="44" x2="670" y1="16.0" y2="16.0" class="grid"/><text x="36" y="20.0" class="tick" text-anchor="end">400</text><rect x="54.4" y="181.8" width="48.7" height="38.2" class="integ"/><text x="78.8" y="175.8" class="val" text-anchor="middle">75</text><text x="78.8" y="240" class="tick" text-anchor="middle">0–1</text><rect x="124.0" y="120.5" width="48.7" height="99.5" class="integ"/><text x="148.3" y="114.5" class="val" text-anchor="middle">195</text><text x="148.3" y="240" class="tick" text-anchor="middle">1–2</text><rect x="193.5" y="1.2" width="48.7" height="218.8" class="integ"/><text x="217.9" y="-4.8" class="val" text-anchor="middle">429</text><text x="217.9" y="240" class="tick" text-anchor="middle">2–3</text><rect x="263.1" y="83.8" width="48.7" height="136.2" class="integ"/><text x="287.4" y="77.8" class="val" text-anchor="middle">267</text><text x="287.4" y="240" class="tick" text-anchor="middle">3–4</text><rect x="332.7" y="166.5" width="48.7" height="53.5" class="integ"/><text x="357.0" y="160.5" class="val" text-anchor="middle">105</text><text x="357.0" y="240" class="tick" text-anchor="middle">4–5</text><rect x="402.2" y="203.7" width="48.7" height="16.3" class="integ"/><text x="426.6" y="197.7" class="val" text-anchor="middle">32</text><text x="426.6" y="240" class="tick" text-anchor="middle">5–6</text><rect x="471.8" y="208.3" width="48.7" height="11.7" class="integ"/><text x="496.1" y="202.3" class="val" text-anchor="middle">23</text><text x="496.1" y="240" class="tick" text-anchor="middle">6–8</text><rect x="541.3" y="218.0" width="48.7" height="2.0" class="integ"/><text x="565.7" y="212.0" class="val" text-anchor="middle">4</text><text x="565.7" y="240" class="tick" text-anchor="middle">8–10</text><rect x="610.9" y="218.5" width="48.7" height="1.5" class="integ"/><text x="635.2" y="212.5" class="val" text-anchor="middle">3</text><text x="635.2" y="240" class="tick" text-anchor="middle">10+</text></svg>
+  <figcaption>Number of journals, 2024–2025, journals with at least 500 peer-reviewed articles (1,133 journals). Integration reviews are reduced by the publisher's estimated re-review share; 342 journals from publishers that can't be tested (mostly Springer Nature and Wiley) are left as recorded. Median ratio 2.7, against 2.9 before the adjustment.</figcaption>
+</figure>
+
+<p>The journals at the top are selective. They are mostly in cardiology, engineering and artificial intelligence:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Journal</th><th>Publisher</th><th class="n">Articles 2024–25</th><th class="n">Review-to-article ratio, as recorded</th><th class="n">Re-reviews removed</th></tr></thead>
+  <tbody><tr><td>Engineering Applications of Artificial Intelligence</td><td>Elsevier</td><td class="n">4,975</td><td class="n">12.7</td><td class="n">11.7</td></tr><tr><td>Journal of Thoracic and Cardiovascular Surgery</td><td>Elsevier</td><td class="n">575</td><td class="n">12.5</td><td class="n">11.5</td></tr><tr><td>European Journal of Cardio-thoracic Surgery</td><td>OUP</td><td class="n">702</td><td class="n">11.3</td><td class="n">10.6</td></tr><tr><td>European Heart Journal</td><td>OUP</td><td class="n">1,009</td><td class="n">10.0</td><td class="n">9.4</td></tr><tr><td>International Journal of Plasticity</td><td>Elsevier</td><td class="n">524</td><td class="n">9.8</td><td class="n">9.0</td></tr><tr><td>Computers &amp; Electrical Engineering</td><td>Elsevier</td><td class="n">1,466</td><td class="n">9.2</td><td class="n">8.4</td></tr><tr><td>Energy Strategy Reviews</td><td>Elsevier</td><td class="n">707</td><td class="n">9.0</td><td class="n">8.3</td></tr><tr><td>Information Processing &amp; Management</td><td>Elsevier</td><td class="n">649</td><td class="n">8.7</td><td class="n">7.9</td></tr></tbody>
+</table></div>
+<p>Few of these journals publish acceptance rates. The last official figure for European Heart Journal was about 12%. Its ratio of about nine, after re-reviews are removed, fit a journal that sends a large share of its submissions out to review and accepts few of them. Without submission data these numbers can't be turned into rejection rates. But they do mean that, for publishers with the largest integrations, a reviewer's ORCID record shows much more reviewing than the published literature suggests.</p>
+<details class="sql"><summary>SQL (1 query)</summary><p class="sqlnote">Reviews per article are adjusted by rounds_adjust.py and the re-review shares in Practice 1: integration reviews x (1 - share).</p><p class="sqlname">pr_journals.sql</p><pre><code>-- Journals furthest towards fully open peer review assertions, 2024-2025: open ORCID reviews per peer-reviewed article.
+-- Articles = research, review and unclassified journal articles (Dimensions); journals with at least 500 in 2024-2025.
+-- Double assertions removed (pr_dedup.sql). pct at 2 and 3 reviewers per article.
+WITH a AS (
+  SELECT jid, title, publisher, SUM(y.articles) classified, SUM(y.articles + y.unclassified) articles
+  FROM `your-project.your_dataset.pr_dim_journals`, UNNEST(by_year) y
+  WHERE y.year BETWEEN 2024 AND 2025 GROUP BY 1, 2, 3 HAVING articles &gt;= 500),
+r AS (
+  SELECT jid, SUM(reviews) reviews, SUM(IF(n_integration &gt; 0, reviews, 0)) via_integration, COUNT(DISTINCT id) reviewers
+  FROM `your-project.your_dataset.pr_dedup_2026` WHERE yr BETWEEN 2024 AND 2025 GROUP BY 1)
+SELECT title, publisher, classified, articles, IFNULL(reviews, 0) open_reviews, ROUND(IFNULL(reviews, 0) / articles, 2) reviews_per_article,
+  ROUND(100 * IFNULL(reviews, 0) / (2 * articles), 1) pct_2rev, ROUND(100 * IFNULL(reviews, 0) / (3 * articles), 1) pct_3rev,
+  ROUND(100 * via_integration / NULLIF(reviews, 0), 1) pct_via_integration, reviewers
+FROM a LEFT JOIN r USING (jid)
+ORDER BY reviews_per_article DESC</code></pre></details>
+
+<p class="practice">Practice 4</p>
+<h2>Most reviews are dated to the year only</h2>
+<p>A peer review item has a completion date, but most publishers send only the year. MDPI and IGI Global send the full date; OUP sends the month; Elsevier and Springer Nature's Nature Publishing Group feed send a full date on fewer than one in ten items; everyone else sends the year alone. Editorial Manager's ORCID deposit sends "Year Only" unless a journal changes the setting, which explains most of the pattern. That limits what can be measured from the data, from reviewing speed to the order of review rounds.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Source</th><th class="n">Review items</th><th class="n">With month</th><th class="n">With day</th></tr></thead>
+  <tbody><tr><td>Elsevier Editorial</td><td class="n">8,460,565</td><td class="n">4.4%</td><td class="n">4.4%</td></tr><tr><td>Web of Science (sync)</td><td class="n">8,076,120</td><td class="n">0.0%</td><td class="n">0.0%</td></tr><tr><td>Springer Nature (Editorial Manager)</td><td class="n">3,122,393</td><td class="n">0.0%</td><td class="n">0.0%</td></tr><tr><td>American Chemical Society</td><td class="n">1,918,510</td><td class="n">0.0%</td><td class="n">0.0%</td></tr><tr><td>Web of Science (profiles)</td><td class="n">1,163,667</td><td class="n">0.0%</td><td class="n">0.0%</td></tr><tr><td>MDPI</td><td class="n">1,057,345</td><td class="n">100.0%</td><td class="n">100.0%</td></tr><tr><td>Nature Publishing Group</td><td class="n">636,468</td><td class="n">8.2%</td><td class="n">8.2%</td></tr><tr><td>Wiley (Editorial Manager)</td><td class="n">493,809</td><td class="n">0.0%</td><td class="n">0.0%</td></tr><tr><td>PLOS</td><td class="n">284,736</td><td class="n">0.0%</td><td class="n">0.0%</td></tr><tr><td>AIP Publishing</td><td class="n">160,935</td><td class="n">0.0%</td><td class="n">0.0%</td></tr><tr><td>Oxford University Press</td><td class="n">148,674</td><td class="n">95.7%</td><td class="n">3.3%</td></tr><tr><td>BMJ</td><td class="n">133,949</td><td class="n">0.0%</td><td class="n">0.0%</td></tr></tbody>
+</table></div>
+<details class="sql"><summary>SQL (1 query)</summary><p class="sqlname">pr_date_precision.sql</p><pre><code>-- How precisely each source dates its peer review items: share with a completion month and day, 2026 file.
+SELECT IFNULL(r.source.source_client_id.path, r.source.source_orcid.path) src, ANY_VALUE(r.source.source_name) name, COUNT(1) items,
+  ROUND(100 * COUNTIF(r.completion_date.month IS NOT NULL) / COUNT(1), 1) pct_month,
+  ROUND(100 * COUNTIF(r.completion_date.day IS NOT NULL) / COUNT(1), 1) pct_day
+FROM `ds-open-datasets.orcid.summaries_2026` t, UNNEST(t.activities.peer_reviews.groups) g0, UNNEST(g0.groups) w, UNNEST(w.records) r
+GROUP BY 1 ORDER BY 3 DESC LIMIT 15</code></pre></details>
+
+<p class="practice">Practice 5</p>
+<h2>One publisher's identifiers link reviewers to each other</h2>
+<p>ORCID asks for "a unique, preferably resolvable identifier provided by the source of the review itself", and recommends that, unless the review is open, it should not contain anything that can be traced back to the subject of the review. Almost every publisher follows this: Elsevier, Springer Nature, ACS, MDPI, Wiley, PLOS and the others give each review its own identifier, and no identifier appears on more than one reviewer's record.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Source</th><th>Identifier type</th><th class="n">Identifiers</th><th class="n">On more than one record</th></tr></thead>
+  <tbody><tr><td>Elsevier Editorial</td><td>source-work-id</td><td class="n">8,460,548</td><td class="n">0.0%</td></tr><tr><td>Springer Nature (Editorial Manager)</td><td>source-work-id</td><td class="n">3,122,286</td><td class="n">0.0%</td></tr><tr><td>American Chemical Society</td><td>other-id</td><td class="n">1,904,519</td><td class="n">0.0%</td></tr><tr><td>MDPI</td><td>source-work-id</td><td class="n">1,056,656</td><td class="n">0.0%</td></tr><tr><td>Web of Science (sync)</td><td>other-id</td><td class="n">8,065,471</td><td class="n">0.03%</td></tr><tr class=hl><td>AIP Publishing</td><td>source-work-id</td><td class="n">124,772</td><td class="n">25.85%</td></tr><tr><td>GEMS</td><td>source-work-id</td><td class="n">43,534</td><td class="n">8.47%</td></tr><tr><td>F1000</td><td>doi</td><td class="n">29,090</td><td class="n">4.09%</td></tr></tbody>
+</table></div>
+<p>AIP Publishing is the exception. A quarter of its identifiers appear on two to six reviewers' records. Every shared identifier belongs to a single journal, almost always in a single year, and each reviewer's item is written on the day their own review is done. The identifier marks the submission, not the review.</p>
+<p>The identifiers themselves look random (128-bit values), appear nowhere else in ORCID, and AIP writes no works to ORCID, so they can't be resolved to a paper from public data. But they do reveal which researchers reviewed the same manuscript. Among AIP's reviewers on ORCID, 27,816 are linked to at least one co-reviewer, and 61% of them form one connected network.</p>
+
+<figure>
+  <div class="fig-title">Pairs of reviewers who are also co-authors</div>
+  <svg viewBox="0 0 480 240" role="img" class="chart"><line x1="44" x2="470" y1="200.0" y2="200.0" class="grid"/><text x="36" y="204.0" class="tick" text-anchor="end">0%</text><line x1="44" x2="470" y1="163.2" y2="163.2" class="grid"/><text x="36" y="167.2" class="tick" text-anchor="end">1%</text><line x1="44" x2="470" y1="126.4" y2="126.4" class="grid"/><text x="36" y="130.4" class="tick" text-anchor="end">2%</text><line x1="44" x2="470" y1="89.6" y2="89.6" class="grid"/><text x="36" y="93.6" class="tick" text-anchor="end">3%</text><line x1="44" x2="470" y1="52.8" y2="52.8" class="grid"/><text x="36" y="56.8" class="tick" text-anchor="end">4%</text><line x1="44" x2="470" y1="16.0" y2="16.0" class="grid"/><text x="36" y="20.0" class="tick" text-anchor="end">5%</text><rect x="76.0" y="54.3" width="149.1" height="145.7" class="integ"/><text x="150.5" y="48.3" class="val" text-anchor="middle">3.96</text><text x="150.5" y="220" class="tick" text-anchor="middle">Co-reviewers of one manuscript</text><rect x="288.9" y="193.4" width="149.1" height="6.6" class="wos"/><text x="363.5" y="187.4" class="val" text-anchor="middle">0.18</text><text x="363.5" y="220" class="tick" text-anchor="middle">Random pair, same journal and year</text></svg>
+  <figcaption>AIP Publishing, 2020–2026. Distinct pairs of reviewers, where both records list at least one DOI; co-authors share a DOI on both ORCID records. The random pair keeps one reviewer and draws the other from AIP reviewers of the same journal and year.</figcaption>
+</figure>
+<p>Co-reviewers of the same submission are 22 times as likely as chance to be co-authors: 3.96% against 0.18% (1,127 of 32,350 pairs), and nine in ten of them had published together before the review. Some of this may be a single report written by two people, such as a supervisor and a student, rather than two independent reviews; the data cannot tell the two apart.</p>
+<details class="sql"><summary>SQL (4 queries)</summary><p class="sqlnote">The query that builds the table of co-reviewer pairs is withheld: it would let anyone rebuild the network of anonymous reviewers. aip_hash_check.sql and aip_coauthor.sql read tables built from AIP&#x27;s review items (aip_items.sql) and from those pairs.</p><p class="sqlname">pr_id_sharing.sql</p><pre><code>-- Are peer review identifiers unique to one reviewer, or shared between reviewers of the same manuscript?
+-- For each source and identifier type: how many identifier values appear on more than one ORCID record. Aggregates only, no iDs.
+WITH x AS (
+  SELECT IFNULL(r.source.source_client_id.path, r.source.source_orcid.path) src, ANY_VALUE(r.source.source_name) name,
+    i.type, LOWER(i.value) v, COUNT(DISTINCT t.orcid_identifier.path) records, COUNT(1) items
+  FROM `ds-open-datasets.orcid.summaries_2026` t, UNNEST(t.activities.peer_reviews.groups) g0, UNNEST(g0.groups) w, UNNEST(w.records) r,
+    UNNEST(r.external_ids.identifiers) i
+  GROUP BY 1, 3, 4)
+SELECT src, ANY_VALUE(name) name, type, COUNT(1) values_n, SUM(items) items,
+  COUNTIF(records &gt; 1) shared_values, ROUND(100 * COUNTIF(records &gt; 1) / COUNT(1), 2) pct_shared,
+  COUNTIF(records = 2) on_2, COUNTIF(records = 3) on_3, COUNTIF(records BETWEEN 4 AND 10) on_4_10, COUNTIF(records &gt; 10) on_11plus, MAX(records) max_records
+FROM x GROUP BY 1, 3 HAVING items &gt; 30000 ORDER BY items DESC</code></pre><p class="sqlname">aip_hash_check.sql</p><pre><code>-- Do reviewers sharing an AIP review identifier also share the journal and completion year (as reviewers of one manuscript would)?
+WITH h AS (
+  SELECT rid, COUNT(DISTINCT id) reviewers, COUNT(DISTINCT issn) journals, COUNT(DISTINCT yr) years,
+    COUNT(DISTINCT CONCAT(CAST(yr AS STRING), &#x27;-&#x27;, IFNULL(mo, &#x27;&#x27;))) months, COUNT(DISTINCT created) created_days
+  FROM `your-project.your_dataset.aip_review_items_2026` GROUP BY 1)
+SELECT reviewers, COUNT(1) rids, ROUND(100 * COUNTIF(journals = 1) / COUNT(1), 1) pct_one_journal,
+  ROUND(100 * COUNTIF(years = 1) / COUNT(1), 1) pct_one_year, ROUND(100 * COUNTIF(months = 1) / COUNT(1), 1) pct_one_month,
+  ROUND(100 * COUNTIF(created_days = 1) / COUNT(1), 1) pct_same_created_day
+FROM h GROUP BY 1 ORDER BY 1</code></pre><p class="sqlname">aip_rid_elsewhere.sql</p><pre><code>-- Do AIP&#x27;s review identifiers appear anywhere else in the 2026 file (as a work identifier, or under another source&#x27;s reviews)?
+-- If the same value were used for the published article, the review could be resolved to the paper.
+WITH r AS (SELECT DISTINCT rid FROM `your-project.your_dataset.aip_review_items_2026`),
+works AS (
+  SELECT i.type, i.value, IFNULL(w.source.source_client_id.path, w.source.source_orcid.path) src
+  FROM `ds-open-datasets.orcid.summaries_2026` t, UNNEST(t.activities.works.groups) g, UNNEST(g.records) w, UNNEST(w.external_ids.identifiers) i),
+other_reviews AS (
+  SELECT i.type, i.value, IFNULL(x.source.source_client_id.path, x.source.source_orcid.path) src
+  FROM `ds-open-datasets.orcid.summaries_2026` t, UNNEST(t.activities.peer_reviews.groups) g0, UNNEST(g0.groups) g, UNNEST(g.records) x, UNNEST(x.external_ids.identifiers) i
+  WHERE IFNULL(x.source.source_client_id.path, x.source.source_orcid.path) != &#x27;0000-0001-8029-9599&#x27;)
+SELECT &#x27;works&#x27; section, type, src, COUNT(1) matches FROM works JOIN r ON r.rid = works.value GROUP BY 1, 2, 3
+UNION ALL SELECT &#x27;other reviews&#x27;, type, src, COUNT(1) FROM other_reviews JOIN r ON r.rid = other_reviews.value GROUP BY 1, 2, 3
+UNION ALL SELECT &#x27;AIP works items (any id)&#x27;, type, src, COUNT(1) FROM works WHERE src = &#x27;0000-0001-8029-9599&#x27; GROUP BY 1, 2, 3</code></pre><p class="sqlname">aip_coauthor.sql</p><pre><code>-- Are AIP co-reviewers of the same manuscript also co-authors? Shared DOIs on both ORCID records (DOIs lower-cased),
+-- compared with random same-journal, same-year reviewer pairs (aip_pairs.sql). One row per distinct pair, so revision rounds count once;
+-- &quot;before&quot; is measured against the first year the pair co-reviewed.
+-- &quot;Before&quot; = at least one shared work published in or before the review year. Pairs where either reviewer lists no DOI are reported separately.
+WITH ids AS (
+  SELECT a id FROM `your-project.your_dataset.aip_pairs_2026` UNION DISTINCT
+  SELECT b FROM `your-project.your_dataset.aip_pairs_2026` UNION DISTINCT
+  SELECT rb FROM `your-project.your_dataset.aip_pairs_2026`),
+w AS (
+  SELECT t.orcid_identifier.path id, LOWER(i.value) doi,
+    (SELECT MIN(SAFE_CAST(r.publication_date.year AS INT64)) FROM UNNEST(g.records) r) py
+  FROM `ds-open-datasets.orcid.summaries_2026` t JOIN ids ON ids.id = t.orcid_identifier.path,
+    UNNEST(t.activities.works.groups) g, UNNEST(g.external_ids.identifiers) i
+  WHERE i.type = &#x27;doi&#x27;),
+d AS (SELECT id, doi, MIN(py) py FROM w GROUP BY 1, 2),
+n AS (SELECT id FROM d GROUP BY 1),
+dp AS (  -- one row per distinct pair: the first year they co-reviewed, and the random partner drawn for that first identifier
+  SELECT a, b, ARRAY_AGG(STRUCT(yr, rb) ORDER BY yr, rid LIMIT 1)[OFFSET(0)] f
+  FROM `your-project.your_dataset.aip_pairs_2026` GROUP BY 1, 2),
+pr AS (
+  SELECT &#x27;co-reviewers&#x27; kind, a, b x, f.yr yr FROM dp
+  UNION ALL SELECT &#x27;random same journal-year&#x27;, a, f.rb, f.yr FROM dp),
+sh AS (
+  SELECT pr.kind, pr.a, pr.x, pr.yr, COUNT(1) shared,
+    COUNTIF(LEAST(IFNULL(d1.py, 9999), IFNULL(d2.py, 9999)) &lt;= pr.yr) shared_before
+  FROM pr JOIN d d1 ON d1.id = pr.a JOIN d d2 ON d2.id = pr.x AND d2.doi = d1.doi
+  GROUP BY 1, 2, 3, 4)
+SELECT pr.kind, COUNT(1) pairs,
+  COUNTIF(na.id IS NOT NULL AND nx.id IS NOT NULL) both_have_dois,
+  COUNTIF(sh.shared &gt; 0) coauthors_ever,
+  COUNTIF(sh.shared_before &gt; 0) coauthors_before_review,
+  COUNTIF(sh.shared &gt;= 3) coauthors_3plus,
+  ROUND(100 * COUNTIF(sh.shared &gt; 0) / COUNTIF(na.id IS NOT NULL AND nx.id IS NOT NULL), 2) pct_ever,
+  ROUND(100 * COUNTIF(sh.shared_before &gt; 0) / COUNTIF(na.id IS NOT NULL AND nx.id IS NOT NULL), 2) pct_before
+FROM pr
+LEFT JOIN sh USING (kind, a, x, yr)
+LEFT JOIN n na ON na.id = pr.a LEFT JOIN n nx ON nx.id = pr.x
+GROUP BY 1 ORDER BY 1</code></pre></details>
+
+<p class="practice">Practice 6</p>
+<h2>The same review, reported twice</h2>
+<p>A reviewer who has both a publisher feed and a Web of Science profile can receive the same review twice. The data file doesn't identify the manuscript, so the two copies can't be matched exactly. Instead, for each reviewer, journal and year, we counted each source's reviews and kept the larger count. That removed 1.31 million duplicates from 26.0 million matched items, leaving 24.7 million distinct reviews.</p>
+
+<h2>What an opt-out default will change</h2>
+<p>No publisher's integration yet behaves like an opt-out system. Elsevier, ACS and PLOS have ratios close to three, but checked against submissions they reach roughly half of their reviewing, and Elsevier and PLOS both ask each reviewer to opt in. A default could roughly double what these publishers already send. The change will matter even more elsewhere. Where reviews depend on reviewers opting in through Web of Science, coverage is low: IEEE, Taylor &amp; Francis, SAGE and Frontiers together published 2.4 million peer-reviewed articles in 2020–2025, and their ratios of open reviews to those articles are between 0.1 and 1.1. And where a publisher's own integration reaches only part of its reviewing, as at MDPI, Springer Nature, OUP and Wiley (ratios of 0.5 to 1.0 through their feeds in 2025), a default could close much of the gap.</p>
+<p>The data also shows what an opt-out world needs beyond a new default. If ORCID's peer review section is to support comparison across publishers, registration practice matters as much as volume:</p>
+<ul>
+  <li><b>One identifier per review.</b> An identifier per submission links anonymous co-reviewers to each other.</li>
+  <li><b>A completion date, not just a year.</b> Without it, review rounds, speed and timing can't be studied.</li>
+  <li><b>A clear rule on rounds.</b> Whether a re-review of a revision is a new review should be the same everywhere.</li>
+  <li><b>Matching across routes.</b> When a publisher and Web of Science both report a review, they should be recognisable as the same review.</li>
+</ul>
+
+<h2>Method and caveats</h2>
+<ul class="small">
+  <li>Data: ORCID Public Data File 2026 (public records only) and Dimensions publications. Reviews are matched to journals through the review group's ISSN against Dimensions' print and electronic ISSNs; 97.8% of review items match.</li>
+  <li>Peer-reviewed articles are Dimensions journal articles classified as research or review articles, plus journal articles with no classification. Dimensions has no "peer review" document type.</li>
+  <li>The benchmark is the ratio of open reviews to published articles. A review counts in the year it was completed and an article in the year it was published, so it is a ratio over the same years, not a match of reviews to papers. It is not a coverage rate: reviews of rejected manuscripts have no article in the count.</li>
+  <li>Re-reviews of revised manuscripts are removed from Elsevier, OUP, ACS and MDPI integration reviews using the shares estimated in Practice 1. Publishers that write reviews in batches can't be tested and are left as recorded.</li>
+  <li>Reviews on private records, and reviewers without an ORCID iD, are not visible, so the counts are a minimum.</li>
+  <li>The benchmark counts published articles, not submissions, so it understates the reviewing at selective publishers. The submissions cross-check in Practice 2 assumes that 40–60% of submissions are sent to review and uses Publons' 2.7 reviews per reviewed manuscript; Elsevier's and PLOS ONE's figures are their own, and the ACS figure is an unofficial estimate.</li>
+  <li>Duplicates are removed by keeping, for each reviewer, journal and year, the larger of the counts from each source. A reviewer who genuinely reviewed several papers for one journal in a year is counted correctly; copies of one review reported in different years by different sources are not removed.</li>
+  <li>The rounds test uses the date each item was written to ORCID, because most sources send only the year. Springer Nature and PLOS appear to write reviews in batches, which rules them out of the test.</li>
+  <li>AIP Publishing results are reported only in aggregate. No individual reviewers, pairs or network images are shown.</li>
+</ul>
+</article>
     <article class="post" id="blogMdpi" hidden>
       <div class="eyebrow">ORCID Public Data File 2026 · Follow-up</div>
       <h1>MDPI on ORCID: the biggest publisher integration, and what it adds</h1>
@@ -3469,7 +4028,7 @@ if (window.Chart) {
 } else {
   document.querySelectorAll(".canvas-wrap").forEach(w => { w.style.height = "auto"; w.innerHTML = '<p class="notes">The chart library did not load. The tables on this page carry the same figures.</p>'; });
 }
-// Tabs: #blog, #blog-nsw, #blog-aff and #blog-mdpi open a post, #prompts, #prompts-nsw, #prompts-mdpi and #prompts-pr a prompt history; any other hash (a dashboard section) opens the dashboard and scrolls to it.
+// Tabs: #blog, #blog-nsw, #blog-aff, #blog-mdpi and #blog-pr open a post, #prompts, #prompts-nsw, #prompts-mdpi and #prompts-pr a prompt history; any other hash (a dashboard section) opens the dashboard and scrolls to it.
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 function show(id, focus) {
   tabs.forEach(t => { const on = t.id === id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
@@ -3484,7 +4043,7 @@ tabs.forEach((t, i) => {
   t.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) tabs[(i + d + tabs.length) % tabs.length].click(), tabs[(i + d + tabs.length) % tabs.length].focus(); });
 });
 let post = "blogText";
-const POST_HASH = { blogText: "blog", blogNsw: "blog-nsw", blogAff: "blog-aff", blogMdpi: "blog-mdpi" };
+const POST_HASH = { blogText: "blog", blogNsw: "blog-nsw", blogAff: "blog-aff", blogMdpi: "blog-mdpi", blogPr: "blog-pr" };
 const SESS_HASH = { release: "prompts", nsw: "prompts-nsw", mdpi: "prompts-mdpi", pr: "prompts-pr" };
 function showPost(id) {
   post = id;
