@@ -21,4 +21,4 @@ Draft post on peer review items in the ORCID Public Data File 2026, ahead of ORC
 
 - **Open review**: a peer review item on a public ORCID record, matched to a journal through its review group ISSN against Dimensions' print and electronic ISSNs (97.8% match). The same review reported by a publisher and by Web of Science counts once: for each reviewer, journal and year, the larger of the sources' counts is kept.
 - **Peer-reviewed article**: a Dimensions journal article classified as a research or review article, or with no classification.
-- **Route**: a publisher's own integration, or Web of Science (Publons), where the reviewer opts in.
+- **Route**: a publisher's own integration, or Web of Science (Publons). On both, the reviewer opts in.
